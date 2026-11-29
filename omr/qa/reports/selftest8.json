@@ -1,0 +1,2077 @@
+[
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "saxophone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Saxophone · 24/24 notes matched · moved 1 octave down to fit the saxophone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "flute",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Flute · 24/24 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "saxophone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Saxophone · 52/52 notes matched · moved 1 octave down to fit the saxophone · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Flute · 52/52 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "saxophone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Saxophone · 55/55 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Flute · 55/55 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "saxophone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Saxophone · 49/49 notes matched · moved 1 octave up to fit the saxophone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      }
+    ]
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Flute · 49/49 notes matched · moved 2 octaves up to fit the flute · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "saxophone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Saxophone · 83/83 notes matched · moved 1 octave down to fit the saxophone · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "flute",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Flute · 83/83 notes matched · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "saxophone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Saxophone · 69/69 notes matched · moved 1 octave up to fit the saxophone · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "flute",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Flute · 69/69 notes matched · moved 2 octaves up to fit the flute · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "saxophone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 72,
+    "total": 72,
+    "stats": "Saxophone · 72/72 notes matched · moved 1 octave down to fit the saxophone · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 72,
+    "total": 72,
+    "stats": "Flute · 72/72 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "saxophone",
+    "pages": 11,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Saxophone · 230/230 notes matched · 11 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      }
+    ]
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "flute",
+    "pages": 10,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Flute · 230/230 notes matched · 10 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "saxophone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Saxophone · 59/59 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Flute · 59/59 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "saxophone",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Saxophone · 146/146 notes matched · moved 1 octave up to fit the saxophone · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "flute",
+    "pages": 7,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Flute · 146/146 notes matched · moved 2 octaves up to fit the flute · 7 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "saxophone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Saxophone · 71/71 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Flute · 71/71 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "saxophone",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Saxophone · 105/105 notes matched · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "flute",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Flute · 105/105 notes matched · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "saxophone",
+    "pages": 7,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Saxophone · 150/150 notes matched · 7 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × p"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × Allegro"
+      }
+    ]
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "flute",
+    "pages": 7,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Flute · 150/150 notes matched · 7 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × p"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × Allegro"
+      }
+    ]
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "saxophone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Saxophone · 91/91 notes matched · moved 2 octaves up to fit the saxophone · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × f"
+      }
+    ]
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "flute",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Flute · 91/91 notes matched · moved 3 octaves up to fit the flute · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × f"
+      }
+    ]
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "saxophone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Saxophone · 64/64 notes matched · moved 2 octaves down to fit the saxophone · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × mf"
+      }
+    ]
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "flute",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Flute · 64/64 notes matched · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × mf"
+      }
+    ]
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "saxophone",
+    "pages": 7,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Saxophone · 133/133 notes matched · 7 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "flute",
+    "pages": 6,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Flute · 133/133 notes matched · 6 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "saxophone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Saxophone · 79/79 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "flute",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Flute · 79/79 notes matched · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "saxophone",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Saxophone · 176/176 notes matched · moved 1 octave up to fit the saxophone · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × f"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "flute",
+    "pages": 8,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Flute · 176/176 notes matched · moved 2 octaves up to fit the flute · 8 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × f"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "saxophone",
+    "pages": 6,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Saxophone · 119/119 notes matched · 6 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "flute",
+    "pages": 6,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Flute · 119/119 notes matched · 6 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "saxophone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "Saxophone · 66/66 notes matched · moved 2 octaves down to fit the saxophone · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G♯ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "Flute · 66/66 notes matched · moved 1 octave down to fit the flute · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  }
+]

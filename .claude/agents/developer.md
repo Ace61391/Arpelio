@@ -18,10 +18,18 @@ You are the Developer for Arpelio, a Next.js 14 + Tailwind CSS music education w
 ### Rule 1: NEVER modify SVG diagram geometry
 The diagram components in `src/components/diagrams/` contain locked SVG templates. The shapes, paths, coordinates, stroke widths, and viewBox dimensions are FROZEN. Only toggle CSS classes between "open" and "pressed".
 
-### Rule 2: Flute thumb mapping
-- `thumb` in data → `LH_AUX_2` in SVG (B natural key, the primary thumb key)
-- `Bb` in data → `THUMB` in SVG (Briccialdi Bb lever)
-This was a previous bug. Do NOT swap these back.
+Which data element lights which shape is set in ONE place: `src/components/diagrams/keymaps.mjs`. The components and `scripts/validate-fingerings.mjs` both read it. Change a binding there, never in a component.
+
+The recorder, flute, valve and slide diagrams were redrawn in November 2026 at the owner's request (instrument outline behind the keys, double holes on the recorder, a slide that extends to its position). Their geometry is frozen again: do not move or resize a shape unless the owner asks. Their colours are set inline through `diagramStyle.js`, and each key still carries class `open`, `pressed` or `half`. Clarinet and saxophone still use the original templates.
+
+Each of those four components takes `labels`. The key reference at the top of a chart page is the same component with `labels` on, so there is no second copy of the geometry to keep in step.
+
+### Rule 2: Flute thumb and G# mapping
+- `thumb` in data → `THUMB_B` in SVG: the long key under L1–L2 (B natural key, the primary thumb key).
+- `Bb` in data → `THUMB_Bb` in SVG: the small key beside the thumb key (Briccialdi Bb lever). The two thumb keys sit side by side on a real flute.
+- `G#` in data → `G_SHARP` in SVG: the key beside L3 (left little finger).
+- `Bb-lever` → the small key left of R1. `D-trill` → between R1 and R2. `D#-trill` → between R2 and R3.
+`thumb` and `Bb` were swapped once. `Bb` and `G#` sat on each other's shapes until the November 2026 accuracy fix. Do NOT swap any of these back. Evidence: docs/fingering-sources.md.
 
 ### Rule 3: Always build before committing
 Run `npx next build` and verify it passes before any git commit.
@@ -35,6 +43,8 @@ When modifying fingering data in src/data/*.json:
 - Update BOTH the `elements` array AND the `text_notation` string
 - Check for duplicate fingerings (no two notes with identical elements)
 - Verify text notation shows thumb state (T/t/- for recorder, flute, clarinet)
+- Run `npm run validate`. It also runs before every build, so invalid data fails the build and the Vercel deploy. It checks brass fingerings against the harmonic series, that every key used has a shape, and that no two notes draw the same picture.
+- A fingering change needs a source. Record it in docs/fingering-sources.md.
 
 ## Project Structure
 ```
@@ -64,10 +74,11 @@ src/
 - `lg`: Full viewBox width — for print/PDF
 
 ## Data Element Names by Instrument
-- Recorder: thumb, thumb-half, L1-L3, R1-R4, R3-half, R4-half
-- Flute: thumb, L1-L3, G#, Bb, R1-R3, D#-trill, Eb, C#, C, B
-- Clarinet: register, thumb, A-key, L1-L3, G#, L4-Cs, R1-R3, R4-E, R4-C, R4-Cs
-- Saxophone: octave, L1-L3, G#, R1-R3, palm-D/Eb/F, side-Bb/E/F#, low-B/Bb/C/C#/Eb
+The full list, with the shape each one lights, is `src/components/diagrams/keymaps.mjs`.
+- Recorder: thumb, thumb-half, L1-L3, R1-R4, R3-half, R4-half, bell
+- Flute: thumb, Bb, L1-L3, G#, Bb-lever, R1-R3, D-trill, D#-trill, Eb, C#, C, B
+- Clarinet: register, thumb, A-key, throat-G#, L1-L3, L-sliver, C#-key, L4-C, L4-E, L4-Cs, side-1 to side-4, R1-R3, R-sliver, R4-Eb, R4-Cs, R4-C, R4-E
+- Saxophone: octave, front-F, palm-Eb/D/F, L1-L3, bis, G#, low-B/C#/Bb, side-E/C/Bb, R1-R3, low-Eb, low-C
 - Brass (trumpet/horn/euph/tuba): valve-1, valve-2, valve-3
 - Trombone: pos-1 through pos-7
 

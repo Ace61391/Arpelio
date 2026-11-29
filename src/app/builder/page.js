@@ -8,11 +8,13 @@ import StaffNote from '@/components/StaffNote';
 import FingeringDiagram from '@/components/FingeringDiagram';
 import { INSTRUMENTS, getInstrument } from '@/data/instruments';
 import { getFingeringsForInstrument } from '@/data/loader';
+import InstrumentTile from '@/components/InstrumentTile';
+import WorksheetIcon from '@/components/WorksheetIcon';
 
 const MODES = [
-  { id: 'reference', label: 'Reference Chart', desc: 'Study guide — filled diagrams with note names', icon: '📖' },
-  { id: 'identify', label: 'Quiz: Identify Note', desc: 'See filled diagram → write the note name', icon: '🔍' },
-  { id: 'fill', label: 'Quiz: Fill Chart', desc: 'See note on staff → fill blank diagram by hand', icon: '✏️' },
+  { id: 'reference', label: 'Reference Chart', desc: 'Study guide — filled diagrams with note names' },
+  { id: 'identify', label: 'Quiz: Identify Note', desc: 'See filled diagram → write the note name' },
+  { id: 'fill', label: 'Quiz: Fill Chart', desc: 'See note on staff → fill blank diagram by hand' },
 ];
 
 const MODE_IDS = MODES.map(m => m.id);
@@ -36,35 +38,58 @@ export default function BuilderPage() {
 
 function BuilderInner() {
   const searchParams = useSearchParams();
-  const [instrumentId, setInstrumentId] = useState(searchParams.get('instrument') || '');
+  const [instrumentId, setInstrumentId] = useState(() => {
+    const q = searchParams.get('instrument');
+    return INSTRUMENTS.some(i => i.id === q && !i.hidden) ? q : '';
+  });
   const [mode, setMode] = useState(normalizeMode(searchParams.get('mode')));
   const [selectedNotes, setSelectedNotes] = useState(new Set());
-  const [selectMode, setSelectMode] = useState('beginner');
   const [title, setTitle] = useState('');
   const [schoolName, setSchoolName] = useState('');
   const [showAnswerKey, setShowAnswerKey] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
 
   const instMeta = instrumentId ? getInstrument(instrumentId) : null;
   const fingerings = instrumentId ? getFingeringsForInstrument(instrumentId) : [];
 
-  const filteredNotes = useMemo(() => {
-    if (selectMode === 'all') return fingerings;
-    if (selectMode === 'beginner') return fingerings.filter(f => f.pedagogy?.beginner_note);
-    if (selectMode === '1st') return fingerings.filter(f => {
-      const o = (f.octave || f.register || '').toLowerCase();
-      return o.includes('1st') || o.includes('chalumeau') || o.includes('low');
+  // Notes grouped by octave/register, in the order they appear in the data.
+  const groups = useMemo(() => {
+    const out = [];
+    fingerings.forEach(f => {
+      const label = f.octave || f.register || 'Notes';
+      let g = out.find(x => x.label === label);
+      if (!g) { g = { label, notes: [] }; out.push(g); }
+      g.notes.push(f);
     });
-    if (selectMode === '2nd') return fingerings.filter(f => {
-      const o = (f.octave || f.register || '').toLowerCase();
-      return o.includes('2nd') || o.includes('clarion') || o.includes('mid');
-    });
-    return fingerings;
-  }, [fingerings, selectMode]);
+    return out;
+  }, [fingerings]);
 
+  const beginnerIds = useMemo(
+    () => fingerings.filter(f => f.pedagogy?.beginner_note).map(f => f.note.written),
+    [fingerings]
+  );
+
+  // The selection belongs to the instrument. It starts on the beginner notes and is only reset when the
+  // instrument changes — never when the worksheet type, title or answer key changes.
   useEffect(() => {
-    setSelectedNotes(new Set(filteredNotes.map(f => f.note.written)));
-  }, [filteredNotes, instrumentId, selectMode]);
+    if (!instrumentId) { setSelectedNotes(new Set()); return; }
+    setSelectedNotes(new Set(beginnerIds.length ? beginnerIds : fingerings.map(f => f.note.written)));
+  }, [instrumentId]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Links such as /builder?mode=fill reach this page without remounting it; follow them, and keep the notes.
+  const modeParam = searchParams.get('mode');
+  const instrumentParam = searchParams.get('instrument');
+  useEffect(() => { if (modeParam) setMode(normalizeMode(modeParam)); }, [modeParam]);
+  useEffect(() => {
+    if (instrumentParam && INSTRUMENTS.some(i => i.id === instrumentParam && !i.hidden)) setInstrumentId(instrumentParam);
+  }, [instrumentParam]);
+
+  const setGroup = (ids, on) => {
+    setSelectedNotes(prev => {
+      const next = new Set(prev);
+      ids.forEach(id => (on ? next.add(id) : next.delete(id)));
+      return next;
+    });
+  };
 
   const toggleNote = (noteId) => {
     setSelectedNotes(prev => {
@@ -75,6 +100,20 @@ function BuilderInner() {
   };
 
   const selectedFingerings = fingerings.filter(f => selectedNotes.has(f.note.written));
+
+  // On brass, one fingering plays several notes, so "which note is this?" has more than one right answer.
+  // The identify quiz therefore shows each fingering once and asks for every selected note that uses it.
+  const groupByFingering = mode === 'identify' && instMeta?.family === 'brass';
+  const cards = useMemo(() => {
+    if (!groupByFingering) return selectedFingerings.map(f => ({ f, notes: [f] }));
+    const out = [];
+    selectedFingerings.forEach(f => {
+      const key = [...f.primary.elements].sort().join(' ');
+      const hit = out.find(c => c.key === key);
+      if (hit) hit.notes.push(f); else out.push({ key, f, notes: [f] });
+    });
+    return out;
+  }, [selectedFingerings, groupByFingering]); // eslint-disable-line react-hooks/exhaustive-deps
   const clef = instMeta?.clef || 'treble';
 
   const handlePrint = () => {
@@ -92,34 +131,60 @@ function BuilderInner() {
           {/* Step 1: Choose instrument */}
           <div className="mb-8">
             <h2 className="text-sm font-bold text-[#7a8294] uppercase tracking-widest mb-3">1. Choose instrument</h2>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
               {INSTRUMENTS.filter(i => !i.hidden).map(inst => (
-                <button key={inst.id} onClick={() => { setInstrumentId(inst.id); setShowPreview(false); }}
-                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all border ${
+                <button key={inst.id} aria-pressed={instrumentId === inst.id}
+                  onClick={() => {
+                    // A title that names the old instrument would be wrong on the new one; any other title is kept.
+                    const names = [instMeta?.name, instMeta?.shortName].filter(Boolean).map(n => n.toLowerCase());
+                    if (inst.id !== instrumentId && names.some(n => title.toLowerCase().includes(n))) setTitle('');
+                    setInstrumentId(inst.id);
+                  }}
+                  className={`text-left p-3 rounded-xl transition-all border ${
                     instrumentId === inst.id
-                      ? 'border-accent bg-accent-light text-accent'
-                      : 'border-[#e5e8ed] bg-white text-[#4a5060] hover:border-[#d0d4dc]'
+                      ? 'border-accent bg-accent-light shadow-sm'
+                      : 'border-[#e5e8ed] bg-white hover:border-accent hover:-translate-y-0.5 hover:shadow-md'
                   }`}>
-                  {inst.shortName}
+                  <InstrumentTile inst={inst} compact selected={instrumentId === inst.id} />
                 </button>
               ))}
             </div>
           </div>
 
-          {instrumentId && (
-            <>
+          {/* Before an instrument is picked, show what comes next so the page does not read as empty */}
+          {!instrumentId && (
+            <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-sm" aria-label="Next steps">
+              {[
+                ['2', 'Choose a worksheet type', 'Reference chart, identify-the-note quiz, or fill-the-chart quiz.'],
+                ['3', 'Select notes', 'Start from beginner notes or one octave, then untick what you have not taught.'],
+                ['4', 'Print', 'Add a title, tick the answer key if you want one, and print or save as PDF.'],
+              ].map(([n, t, d]) => (
+                <li key={n} className="border border-dashed border-[#d0d4dc] rounded-xl p-4 bg-[#f8f9fb]">
+                  <div className="text-xs font-bold text-[#7a8294] uppercase tracking-widest mb-1">{n}. {t}</div>
+                  <div className="text-[#4a5060]">{d}</div>
+                </li>
+              ))}
+            </ol>
+          )}
+
+        </div>
+
+        {instrumentId && (
+          <div className="lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-8 lg:items-start print:block">
+            {/* Controls — stay in view on desktop while the worksheet updates beside them */}
+            <div className="print:hidden lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-2">
               {/* Step 2: Choose mode */}
               <div className="mb-8">
                 <h2 className="text-sm font-bold text-[#7a8294] uppercase tracking-widest mb-3">2. Choose worksheet type</h2>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
                   {MODES.map(m => (
-                    <button key={m.id} onClick={() => { setMode(m.id); setShowPreview(false); }}
+                    <button key={m.id} onClick={() => { setMode(m.id); }}
                       className={`text-left p-4 rounded-xl border transition-all ${
                         mode === m.id
                           ? 'border-accent bg-accent-light'
                           : 'border-[#e5e8ed] bg-white hover:border-[#d0d4dc]'
                       }`}>
-                      <div className="text-xl mb-1">{m.icon}</div>
+                      <div className={`mb-2 ${mode === m.id ? 'text-accent' : 'text-[#4a5060]'}`}><WorksheetIcon mode={m.id} /></div>
                       <div className={`text-sm font-bold ${mode === m.id ? 'text-accent' : 'text-[#1a1d23]'}`}>{m.label}</div>
                       <div className="text-xs text-[#7a8294] mt-1">{m.desc}</div>
                     </button>
@@ -130,46 +195,85 @@ function BuilderInner() {
               {/* Step 3: Select notes */}
               <div className="mb-8">
                 <h2 className="text-sm font-bold text-[#7a8294] uppercase tracking-widest mb-3">3. Select notes</h2>
-                <div className="flex gap-2 mb-4">
-                  {['beginner', '1st', '2nd', 'all'].map(s => (
-                    <button key={s} onClick={() => { setSelectMode(s); setShowPreview(false); }}
-                      className={`px-4 py-1.5 rounded-full text-xs font-semibold border ${
-                        selectMode === s
-                          ? 'border-accent bg-accent-light text-accent'
-                          : 'border-[#e5e8ed] text-[#7a8294]'
-                      }`}>
-                      {s === 'beginner' ? 'Beginner' : s === 'all' ? 'All notes' : `${s} octave`}
+                {/* Quick picks replace the selection; the groups below add to or trim it */}
+                <div className="flex flex-wrap items-center gap-2 mb-4">
+                  <span className="text-xs text-[#7a8294] mr-1">Quick pick:</span>
+                  {beginnerIds.length > 0 && (
+                    <button onClick={() => setSelectedNotes(new Set(beginnerIds))}
+                      className="px-3 py-2 rounded-full text-sm font-semibold border border-[#e5e8ed] text-[#4a5060] hover:border-accent hover:text-accent">
+                      Beginner
                     </button>
-                  ))}
+                  )}
+                  <button onClick={() => setSelectedNotes(new Set(fingerings.map(f => f.note.written)))}
+                    className="px-3 py-2 rounded-full text-sm font-semibold border border-[#e5e8ed] text-[#4a5060] hover:border-accent hover:text-accent">
+                    All notes
+                  </button>
+                  <button onClick={() => setSelectedNotes(new Set())}
+                    className="px-3 py-2 rounded-full text-sm font-semibold border border-[#e5e8ed] text-[#4a5060] hover:border-accent hover:text-accent">
+                    Clear
+                  </button>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {filteredNotes.map(f => (
-                    <button key={f.note.written} onClick={() => toggleNote(f.note.written)}
-                      className={`px-3 py-1 rounded-md text-xs font-semibold border transition-all ${
-                        selectedNotes.has(f.note.written)
-                          ? 'border-accent bg-accent text-white'
-                          : 'border-[#e5e8ed] bg-white text-[#7a8294] hover:border-[#d0d4dc]'
-                      }`}>
-                      {f.note.display}
-                    </button>
-                  ))}
+
+                <div className="flex flex-col gap-4">
+                  {groups.map(g => {
+                    const ids = g.notes.map(f => f.note.written);
+                    const picked = ids.filter(id => selectedNotes.has(id)).length;
+                    const allOn = picked === ids.length;
+                    return (
+                      <div key={g.label} role="group" aria-label={g.label}>
+                        <div className="flex items-center justify-between mb-1.5">
+                          <div className="text-sm font-bold text-[#1a1d23]">
+                            {g.label} <span className="font-normal text-[#7a8294]">· {picked} of {ids.length}</span>
+                          </div>
+                          <button onClick={() => setGroup(ids, !allOn)}
+                            aria-label={`${allOn ? 'Clear' : 'Select all of'} ${g.label}`}
+                            className="text-sm font-semibold text-accent hover:underline px-2 py-1">
+                            {allOn ? 'Clear' : 'Select all'}
+                          </button>
+                        </div>
+                        {/* A fixed grid so every chip is the same size, whatever its label */}
+                        <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 lg:grid-cols-6 gap-1.5">
+                          {g.notes.map(f => {
+                            const on = selectedNotes.has(f.note.written);
+                            return (
+                              <button key={f.note.written} onClick={() => toggleNote(f.note.written)}
+                                aria-pressed={on}
+                                title={f.pedagogy?.beginner_note ? 'Beginner note' : undefined}
+                                className={`relative w-full h-10 px-0 rounded-md text-[13px] font-semibold border transition-all whitespace-nowrap ${
+                                  on
+                                    ? 'border-accent bg-accent text-white'
+                                    : 'border-[#e5e8ed] bg-white text-[#7a8294] hover:border-[#d0d4dc]'
+                                }`}>
+                                {f.note.display}
+                                {f.pedagogy?.beginner_note && (
+                                  <span className={`absolute top-[3px] right-[3px] w-[5px] h-[5px] rounded-full ${on ? 'bg-white' : 'bg-accent'}`} />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
-                <p className="text-xs text-[#7a8294] mt-2">{selectedNotes.size} notes selected</p>
+                <p className="text-xs text-[#7a8294] mt-3">
+                  {selectedNotes.size} notes selected · <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent align-middle" /> marks a beginner note
+                </p>
               </div>
 
               {/* Step 4: Customize */}
               <div className="mb-8">
                 <h2 className="text-sm font-bold text-[#7a8294] uppercase tracking-widest mb-3">4. Customize</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-[600px]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
                   <div>
-                    <label className="text-xs font-semibold text-[#4a5060] block mb-1">Title</label>
-                    <input type="text" value={title} onChange={e => setTitle(e.target.value)}
+                    <label htmlFor="ws-title" className="text-xs font-semibold text-[#4a5060] block mb-1">Title</label>
+                    <input id="ws-title" type="text" value={title} onChange={e => setTitle(e.target.value)}
                       placeholder={`${instMeta?.name || ''} Fingering Chart`}
                       className="w-full px-3 py-2 rounded-lg border border-[#e5e8ed] text-sm focus:border-accent focus:outline-none" />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-[#4a5060] block mb-1">School / teacher name</label>
-                    <input type="text" value={schoolName} onChange={e => setSchoolName(e.target.value)}
+                    <label htmlFor="ws-school" className="text-xs font-semibold text-[#4a5060] block mb-1">School / teacher name</label>
+                    <input id="ws-school" type="text" value={schoolName} onChange={e => setSchoolName(e.target.value)}
                       placeholder="Optional"
                       className="w-full px-3 py-2 rounded-lg border border-[#e5e8ed] text-sm focus:border-accent focus:outline-none" />
                   </div>
@@ -183,41 +287,48 @@ function BuilderInner() {
                 )}
               </div>
 
-              {/* Preview / Download */}
-              <div className="flex gap-3 mb-8">
-                <button onClick={() => setShowPreview(true)}
-                  className="bg-accent hover:bg-accent-hover text-white rounded-lg px-6 py-3 text-sm font-bold transition-all"
-                  disabled={selectedNotes.size === 0}>
-                  Preview Worksheet
-                </button>
-                {showPreview && (
-                  <button onClick={handlePrint}
-                    className="bg-[#1a1d23] hover:bg-[#2a2d33] text-white rounded-lg px-6 py-3 text-sm font-bold transition-all">
-                    Print / Save as PDF
-                  </button>
-                )}
-              </div>
-            </>
-          )}
-        </div>
+            </div>
 
-        {/* Preview area */}
-        {showPreview && selectedFingerings.length > 0 && (
-          <div className="border border-[#e5e8ed] rounded-2xl p-8 bg-white print:border-none print:rounded-none print:p-0">
+            {/* Live preview — always shown, updates as notes are ticked */}
+            <div className="min-w-0">
+              <div className="print:hidden flex items-center justify-between gap-3 mb-3 flex-wrap">
+                <div className="text-sm text-[#7a8294]">
+                  <span className="font-bold text-[#1a1d23]">Live preview</span> · {selectedFingerings.length} {selectedFingerings.length === 1 ? 'note' : 'notes'}
+                  {showAnswerKey && mode !== 'reference' ? ' · answer key' : ''}
+                </div>
+                <button onClick={handlePrint} disabled={selectedFingerings.length === 0}
+                  className="bg-accent hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg px-6 py-3 text-sm font-bold transition-all">
+                  Print / Save as PDF
+                </button>
+              </div>
+
+              {selectedFingerings.length === 0 && (
+                <div className="print:hidden border border-dashed border-[#d0d4dc] rounded-2xl p-10 text-center text-[#7a8294] bg-[#f8f9fb]">
+                  Select at least one note to see the worksheet.
+                </div>
+              )}
+
+              {selectedFingerings.length > 0 && (
+          <div className="border border-[#e5e8ed] rounded-2xl p-5 md:p-8 bg-white print:border-none print:rounded-none print:p-0">
             {/* Header */}
             <div className="text-center mb-6 pb-4 border-b border-[#e5e8ed] print:border-black">
               <h2 className="text-2xl font-extrabold text-[#1a1d23]">
                 {title || `${instMeta?.name || ''} ${mode === 'reference' ? 'Fingering Chart' : mode === 'identify' ? 'Fingering Quiz — Identify the Note' : 'Fingering Quiz — Fill the Chart'}`}
               </h2>
               {schoolName && <p className="text-sm text-[#7a8294] mt-1">{schoolName}</p>}
-              <p className="text-xs text-[#b0b5c0] mt-1">Name: __________________ Period: ____ Date: ________</p>
+              <p className="text-xs text-[#6b7385] mt-1">Name: __________________ Period: ____ Date: ________</p>
+              {groupByFingering && (
+                <p className="text-sm text-[#4a5060] mt-3">
+                  Each fingering plays more than one note. Write every note you have learned that uses it, lowest first — one per blank.
+                </p>
+              )}
             </div>
 
             {/* Notes grid — 3 per row for readability */}
-            <div className="grid gap-5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 print:grid-cols-3">
-              {selectedFingerings.map((f, idx) => (
+            <div className="grid gap-4 grid-cols-2 md:grid-cols-3 print:grid-cols-3">
+              {cards.map(({ f, notes }, idx) => (
                 <div key={f.note.written} className="border border-[#e5e8ed] rounded-xl p-5 flex flex-col items-center gap-3 print:border-gray-400 print:rounded-lg print:p-4 overflow-hidden">
-                  <span className="text-xs text-[#b0b5c0] font-mono">{idx + 1}.</span>
+                  <span className="text-xs text-[#6b7385] font-mono">{idx + 1}.</span>
 
                   {mode === 'reference' && (
                     <>
@@ -233,9 +344,11 @@ function BuilderInner() {
                       <div className="w-full flex justify-center"><FingeringDiagram instrumentId={instrumentId} elements={f.primary.elements} size="md" /></div>
                       <div className="font-mono text-sm text-[#4a5060]">{f.primary.text_notation}</div>
                       {showAnswerKey ? (
-                        <div className="text-base font-bold text-accent">{f.note.display}</div>
+                        <div className="text-base font-bold text-accent">{notes.map(n => n.note.display).join(' · ')}</div>
                       ) : (
-                        <div className="border-b-2 border-[#b0b5c0] w-20 h-6 mt-1" />
+                        <div className="flex gap-3 flex-wrap justify-center">
+                          {notes.map(n => <div key={n.note.written} className="border-b-2 border-[#6b7385] w-14 h-6 mt-1" />)}
+                        </div>
                       )}
                     </>
                   )}
@@ -257,10 +370,13 @@ function BuilderInner() {
 
             {/* Footer */}
             <div className="text-center mt-6 pt-4 border-t border-[#e5e8ed] print:border-gray-300">
-              <p className="text-xs text-[#b0b5c0]">
+              <p className="text-xs text-[#6b7385]">
                 {showAnswerKey && '✓ ANSWER KEY — '}
-                Generated by Arpelio · arpelio.com · {selectedFingerings.length} notes
+                Generated by Arpelio · arpelio.com · {selectedFingerings.length} notes{groupByFingering ? ` · ${cards.length} fingerings` : ''}
               </p>
+            </div>
+          </div>
+              )}
             </div>
           </div>
         )}

@@ -191,14 +191,27 @@ export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, ins
   const r = osmd.EngravingRules;
   osmd.render();
   let notes = collectNotes(osmd);
+  // Centre-to-centre room two neighbouring columns need: the usual pitch, more
+  // when a column carries a wide chip label (sax palm keys).
+  const reach = new Map();
+  const reachOf = o => {
+    if (!reach.has(o.writtenNote)) {
+      const f = fingeringFor(o.writtenNote);
+      reach.set(o.writtenNote, f ? fingeringColumnSVG(instrumentId, f.primary.elements, COLUMN_W).reach : 0);
+    }
+    return reach.get(o.writtenNote);
+  };
   // VexFlow packs beamed 16ths tighter than a column is wide: widen and re-render
   for (let attempt = 0; attempt < 3; attempt++) {
-    let tightest = Infinity;
+    let worst = null;
     for (let i = 1; i < notes.length; i++) {
-      if (notes[i].system === notes[i - 1].system) tightest = Math.min(tightest, notes[i].x - notes[i - 1].x);
+      if (notes[i].system !== notes[i - 1].system) continue;
+      const gap = notes[i].x - notes[i - 1].x;
+      const need = Math.max(pitch, reachOf(notes[i - 1]) + reachOf(notes[i]) + 2);
+      if (gap < need && (!worst || gap / need < worst.gap / worst.need)) worst = { gap, need };
     }
-    if (tightest >= pitch) break;
-    r.VoiceSpacingMultiplierVexflow = (r.VoiceSpacingMultiplierVexflow || 0.85) * Math.min(1.6, (pitch + 2) / Math.max(8, tightest));
+    if (!worst) break;
+    r.VoiceSpacingMultiplierVexflow = (r.VoiceSpacingMultiplierVexflow || 0.85) * Math.min(1.6, (worst.need + 2) / Math.max(8, worst.gap));
     osmd.render();
     notes = collectNotes(osmd);
   }

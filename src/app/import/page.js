@@ -266,7 +266,7 @@ export default function ImportPage() {
               <div className="text-sm font-semibold text-[#4a5060]">
                 {omrBusy ? 'Reading the music… this can take up to a minute per page' : (fileName || (OMR_URL ? 'Click to upload a score' : 'Click to upload a MusicXML file'))}
               </div>
-              <div className="text-xs text-[#b0b5c0] mt-1">
+              <div className="text-xs text-[#6b7385] mt-1">
                 {OMR_URL
                   ? 'MusicXML (.xml, .musicxml, .mxl), a PDF, or a clear photo of a single-line part'
                   : '.xml or .musicxml from MuseScore, Finale, Sibelius, Flat, Noteflight'}
@@ -293,7 +293,7 @@ export default function ImportPage() {
           </div>
 
           {OMR_URL && (
-            <p className="text-[11px] text-[#b0b5c0] -mt-2 mb-4">
+            <p className="text-[11px] text-[#6b7385] -mt-2 mb-4">
               PDF and photo reading uses the open-source engines{' '}
               <a className="underline" href="https://github.com/Audiveris/audiveris" target="_blank" rel="noopener noreferrer">Audiveris</a> and{' '}
               <a className="underline" href="https://github.com/liebharc/homr" target="_blank" rel="noopener noreferrer">homr</a>{' '}
@@ -326,7 +326,7 @@ export default function ImportPage() {
             <div>
               <div className="flex items-baseline gap-2 mb-1">
                 <span className="text-sm font-bold text-[#1a1d23]">{parts.length} parts in your score</span>
-                <span className="text-xs text-[#b0b5c0]">— pick the fingerings for any part to view it (shown as written, no transposition)</span>
+                <span className="text-xs text-[#6b7385]">— pick the fingerings for any part to view it (shown as written, no transposition)</span>
               </div>
               <div className="flex flex-col gap-1.5 mt-3">
                 {parts.map(p => {
@@ -377,10 +377,10 @@ export default function ImportPage() {
           {rendered && (
             <div className="mt-3 text-xs text-[#7a8294]">
               {instMeta?.name} · {stats.matched}/{stats.total} notes matched
-              {stats.total > stats.matched && <span className="text-[#b0b5c0]"> · {stats.total - stats.matched} out of range</span>}
-              {!isMultiPart && stats.octaves !== 0 && <span className="text-[#b0b5c0]"> · moved {Math.abs(stats.octaves)} octave{Math.abs(stats.octaves) > 1 ? 's' : ''} {stats.octaves > 0 ? 'up' : 'down'} to fit the {instMeta?.shortName?.toLowerCase()}</span>}
-              {!isMultiPart && stats.undid && <span className="text-[#b0b5c0]"> · file was written for a transposing instrument; converted</span>}
-              <span className="text-[#b0b5c0]"> · {stats.pages} {stats.pages === 1 ? 'page' : 'pages'}</span>
+              {stats.total > stats.matched && <span className="text-[#6b7385]"> · {stats.total - stats.matched} out of range</span>}
+              {!isMultiPart && stats.octaves !== 0 && <span className="text-[#6b7385]"> · moved {Math.abs(stats.octaves)} octave{Math.abs(stats.octaves) > 1 ? 's' : ''} {stats.octaves > 0 ? 'up' : 'down'} to fit the {instMeta?.shortName?.toLowerCase()}</span>}
+              {!isMultiPart && stats.undid && <span className="text-[#6b7385]"> · file was written for a transposing instrument; converted</span>}
+              <span className="text-[#6b7385]"> · {stats.pages} {stats.pages === 1 ? 'page' : 'pages'}</span>
             </div>
           )}
         </div>
@@ -398,7 +398,7 @@ export default function ImportPage() {
           <div className="text-center py-20 text-[#7a8294]">
             <div className="text-4xl mb-4">🎼</div>
             <p className="text-lg mb-2">Upload a concert-pitch score to get started</p>
-            <p className="text-sm text-[#b0b5c0]">We handle the transposition — you get a print-ready part with fingerings under each note.</p>
+            <p className="text-sm text-[#6b7385]">We handle the transposition — you get a print-ready part with fingerings under each note.</p>
           </div>
         )}
       </div>

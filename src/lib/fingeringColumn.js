@@ -35,12 +35,20 @@ const TOP_KEY = {
 };
 
 // other keys, shown as chips under the column only when pressed (in this order)
+// Ids follow src/components/diagrams/keymaps.mjs (tests check every charted key is drawable).
 const CHIP_KEYS = {
-  flute: { Bb: 'B♭ th', 'D#-trill': 'tr', C: 'C', 'C#': 'C♯', B: 'B' },
-  clarinet: { 'A-key': 'A', 'G#': 'G♯', 'L4-Cs': 'L C♯', 'R4-E': 'R E', 'R4-C': 'R F', 'R4-Cs': 'R F♯' },
+  flute: {
+    Bb: 'B♭ th', 'Bb-lever': 'B♭ lev', 'D-trill': 'D tr', 'D#-trill': 'D♯ tr', C: 'C', 'C#': 'C♯', B: 'B',
+  },
+  clarinet: {
+    'A-key': 'A', 'throat-G#': 'G♯', 'C#-key': 'C♯', 'L-sliver': 'L sl', 'R-sliver': 'R sl',
+    'side-1': 'S1', 'side-2': 'S2', 'side-3': 'S3', 'side-4': 'S4',
+    'L4-E': 'L E', 'L4-C': 'L F', 'L4-Cs': 'L F♯', 'R4-E': 'R E', 'R4-C': 'R F', 'R4-Cs': 'R F♯', 'R4-Eb': 'R A♭',
+  },
   saxophone: {
-    'side-Bb': 'side B♭', 'G#': 'G♯', 'palm-D': 'palm D', 'palm-Eb': 'palm E♭', 'palm-F': 'palm F',
-    'side-E': 'side E', 'side-F#': 'side F♯', 'low-Eb': 'E♭', 'low-C': 'C', 'low-C#': 'C♯', 'low-B': 'B', 'low-Bb': 'B♭',
+    'front-F': 'front F', bis: 'bis', 'side-Bb': 'side B♭', 'side-C': 'side C', 'side-E': 'side E', 'G#': 'G♯',
+    'palm-D': 'palm D', 'palm-Eb': 'palm E♭', 'palm-F': 'palm F',
+    'low-Eb': 'E♭', 'low-C': 'C', 'low-C#': 'C♯', 'low-B': 'B', 'low-Bb': 'B♭',
   },
 };
 
@@ -62,7 +70,7 @@ export function fingeringColumnHeight(instrumentId, width = 16, fingerings = [])
   return Math.ceil(h * (width / 14));
 }
 
-/** SVG markup for one fingering column. Returns { svg, width, height } in px. */
+/** SVG markup for one fingering column. Returns { svg, width, height, reach } in px. */
 export function fingeringColumnSVG(instrumentId, elements = [], width = 16) {
   // Trombone: slide position number (circles can't represent a position)
   if (instrumentId === 'trombone') {
@@ -70,7 +78,7 @@ export function fingeringColumnSVG(instrumentId, elements = [], width = 16) {
     const pos = posEl ? posEl.replace('pos-', '') : '–';
     const size = width + 3;
     return {
-      width: size, height: size,
+      width: size, height: size, reach: size / 2,
       svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" width="${size}" height="${size}">`
         + `<circle cx="10" cy="10" r="8.5" fill="none" stroke="${INK}" stroke-width="1.1"/>`
         + `<text x="10" y="14" text-anchor="middle" font-size="12" font-weight="700" font-family="${FONT}" fill="${INK}">${esc(pos)}</text></svg>`,
@@ -118,15 +126,33 @@ export function fingeringColumnSVG(instrumentId, elements = [], width = 16) {
       parts.push(`<ellipse cx="${colX + r + 5}" cy="${cy + 2}" rx="2.6" ry="1.8" fill="${on ? INK : 'none'}" stroke="${on ? INK : OPEN}" stroke-width="0.9"><title>${esc(lever[1][1])} key</title></ellipse>`);
     }
   });
+  // Recorder: bell closed against the knee (high C♯). Sits in the bottom padding, so the column keeps its size.
+  if (set.has('bell')) parts.push(`<rect x="${colX - r}" y="${topH + mainH - 2.4}" width="${r * 2}" height="1.8" rx="0.9" fill="${INK}"/>`);
   chips.forEach((label, i) => {
     parts.push(`<text x="${colX}" y="${topH + mainH + i * chipH + 6}" text-anchor="middle" font-size="6" font-weight="700" font-family="${FONT}" fill="${INK}">${esc(label)}</text>`);
   });
 
   const pw = +(w * scale).toFixed(2), ph = +(h * scale).toFixed(2);
+  // chip labels are centred on the column and can be wider than it ("palm E♭")
+  const labelHalf = Math.max(0, ...chips.map(l => l.length * 6 * 0.62 / 2));
   return {
     width: pw, height: ph,
+    reach: +(Math.max(colX, w - colX, labelHalf) * scale).toFixed(2), // px from centre to the furthest ink
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${pw}" height="${ph}" overflow="visible" role="img" aria-label="${esc(elements.join(' ') || 'all open')}">${parts.join('')}</svg>`,
   };
+}
+
+/** Every element id the column can show for an instrument (main holes, half-holes, side levers, register key, chips). */
+export function drawableKeys(instrumentId) {
+  if (instrumentId === 'trombone') return new Set(['pos-1', 'pos-2', 'pos-3', 'pos-4', 'pos-5', 'pos-6', 'pos-7']);
+  const slots = COLUMN_SLOTS[instrumentId] || [];
+  return new Set([
+    ...slots, ...slots.map(k => `${k}-half`),
+    ...Object.keys(SIDE_KEYS[instrumentId] || {}),
+    ...(TOP_KEY[instrumentId] ? [TOP_KEY[instrumentId][0]] : []),
+    ...Object.keys(CHIP_KEYS[instrumentId] || {}),
+    ...(instrumentId === 'recorder' ? ['bell'] : []),
+  ]);
 }
 
 /** x offset (px) of the main column's centre inside the drawn SVG, for centring under a notehead. */
