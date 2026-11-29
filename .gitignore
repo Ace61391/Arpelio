@@ -31,3 +31,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# QA fixtures copied in temporarily by omr/qa/js/engraving_lint.mjs
+/public/__qa_*

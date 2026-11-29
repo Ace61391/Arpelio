@@ -1,0 +1,1574 @@
+[
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Recorder · 24/24 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "flute",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Flute · 24/24 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "B♭ Trumpet · 24/24 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "french-horn",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "French Horn · 24/24 notes matched · moved 1 octave down to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Trombone · 24/24 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "euphonium",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Euphonium · 24/24 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "bb-tuba",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "BB♭ Tuba · 24/24 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Recorder · 52/52 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "flute",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Flute · 52/52 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "B♭ Trumpet · 52/52 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "french-horn",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "French Horn · 52/52 notes matched · moved 1 octave down to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Trombone · 52/52 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "euphonium",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Euphonium · 52/52 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "bb-tuba",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "BB♭ Tuba · 52/52 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Recorder · 55/55 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "flute",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Flute · 55/55 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "B♭ Trumpet · 55/55 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "french-horn",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "French Horn · 55/55 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Trombone · 55/55 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "euphonium",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Euphonium · 55/55 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "bb-tuba",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "BB♭ Tuba · 55/55 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Recorder · 49/49 notes matched · moved 2 octaves up to fit the recorder",
+    "issues": []
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "flute",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Flute · 49/49 notes matched · moved 2 octaves up to fit the flute",
+    "issues": []
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "B♭ Trumpet · 49/49 notes matched · moved 1 octave up to fit the trumpet",
+    "issues": []
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "french-horn",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "French Horn · 49/49 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Trombone · 49/49 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "euphonium",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Euphonium · 49/49 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "bb-tuba",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "BB♭ Tuba · 49/49 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Recorder · 83/83 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Flute · 83/83 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "B♭ Trumpet · 83/83 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "french-horn",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "French Horn · 83/83 notes matched · moved 1 octave down to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Trombone · 83/83 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "euphonium",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Euphonium · 83/83 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "BB♭ Tuba · 83/83 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Recorder · 69/69 notes matched · moved 2 octaves up to fit the recorder",
+    "issues": []
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Flute · 69/69 notes matched · moved 2 octaves up to fit the flute",
+    "issues": []
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "B♭ Trumpet · 69/69 notes matched · moved 1 octave up to fit the trumpet",
+    "issues": []
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "french-horn",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "French Horn · 69/69 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Trombone · 69/69 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "euphonium",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Euphonium · 69/69 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "bb-tuba",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "BB♭ Tuba · 69/69 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 67,
+    "total": 72,
+    "stats": "Recorder · 67/72 notes matched · 5 out of range",
+    "issues": [
+      {
+        "kind": "notes-without-fingering",
+        "what": "5 of 72"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 67,
+    "total": 72,
+    "stats": "Flute · 67/72 notes matched · 5 out of range",
+    "issues": [
+      {
+        "kind": "notes-without-fingering",
+        "what": "5 of 72"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 72,
+    "stats": "B♭ Trumpet · 71/72 notes matched · 1 out of range · moved 1 octave down to fit the trumpet",
+    "issues": [
+      {
+        "kind": "notes-without-fingering",
+        "what": "1 of 72"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "french-horn",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 72,
+    "stats": "French Horn · 71/72 notes matched · 1 out of range · moved 2 octaves down to fit the french horn",
+    "issues": [
+      {
+        "kind": "notes-without-fingering",
+        "what": "1 of 72"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 67,
+    "total": 72,
+    "stats": "Trombone · 67/72 notes matched · 5 out of range · moved 2 octaves down to fit the trombone",
+    "issues": [
+      {
+        "kind": "notes-without-fingering",
+        "what": "5 of 72"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "euphonium",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 67,
+    "total": 72,
+    "stats": "Euphonium · 67/72 notes matched · 5 out of range · moved 2 octaves down to fit the euphonium",
+    "issues": [
+      {
+        "kind": "notes-without-fingering",
+        "what": "5 of 72"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 67,
+    "total": 72,
+    "stats": "BB♭ Tuba · 67/72 notes matched · 5 out of range · moved 3 octaves down to fit the tuba",
+    "issues": [
+      {
+        "kind": "notes-without-fingering",
+        "what": "5 of 72"
+      }
+    ]
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "recorder",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Recorder · 230/230 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "flute",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Flute · 230/230 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "bb-trumpet",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "B♭ Trumpet · 230/230 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "french-horn",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "French Horn · 230/230 notes matched · moved 1 octave down to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "trombone",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Trombone · 230/230 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "euphonium",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Euphonium · 230/230 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "bb-tuba",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "BB♭ Tuba · 230/230 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Recorder · 59/59 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Flute · 59/59 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "B♭ Trumpet · 59/59 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "french-horn",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "French Horn · 59/59 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Trombone · 59/59 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "euphonium",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Euphonium · 59/59 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "bb-tuba",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "BB♭ Tuba · 59/59 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "recorder",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Recorder · 146/146 notes matched · moved 2 octaves up to fit the recorder",
+    "issues": []
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "flute",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Flute · 146/146 notes matched · moved 2 octaves up to fit the flute",
+    "issues": []
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "bb-trumpet",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "B♭ Trumpet · 146/146 notes matched · moved 1 octave up to fit the trumpet",
+    "issues": []
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "french-horn",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "French Horn · 146/146 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Trombone · 146/146 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "euphonium",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Euphonium · 146/146 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "bb-tuba",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "BB♭ Tuba · 146/146 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Recorder · 71/71 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Flute · 71/71 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "B♭ Trumpet · 71/71 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "french-horn",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "French Horn · 71/71 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Trombone · 71/71 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "euphonium",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Euphonium · 71/71 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "bb-tuba",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "BB♭ Tuba · 71/71 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Recorder · 105/105 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Flute · 105/105 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "B♭ Trumpet · 105/105 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "french-horn",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "French Horn · 105/105 notes matched · moved 1 octave down to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Trombone · 105/105 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "euphonium",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Euphonium · 105/105 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "F"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "G"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "A"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "F"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "G"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "E"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "D"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "C"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "D"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "E"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "A"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "E"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "F"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "G"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "E"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "D"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "C"
+      }
+    ]
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "BB♭ Tuba · 105/105 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "recorder",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Recorder · 150/150 notes matched",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "D"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "C"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "B♭"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "G"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "A"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "G"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "E♭"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "C"
+      },
+      {
+        "page": 1,
+        "kind": "column-in-bottom-margin",
+        "what": "C"
+      }
+    ]
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "flute",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Flute · 150/150 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "bb-trumpet",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "B♭ Trumpet · 150/150 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "french-horn",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "French Horn · 150/150 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "trombone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Trombone · 150/150 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "euphonium",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Euphonium · 150/150 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "bb-tuba",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "BB♭ Tuba · 150/150 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Recorder · 91/91 notes matched · moved 3 octaves up to fit the recorder",
+    "issues": []
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Flute · 91/91 notes matched · moved 3 octaves up to fit the flute",
+    "issues": []
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "B♭ Trumpet · 91/91 notes matched · moved 2 octaves up to fit the trumpet",
+    "issues": []
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "french-horn",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "French Horn · 91/91 notes matched · moved 2 octaves up to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Trombone · 91/91 notes matched · moved 1 octave up to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "euphonium",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Euphonium · 91/91 notes matched · moved 1 octave up to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "BB♭ Tuba · 91/91 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Recorder · 64/64 notes matched · moved 1 octave down to fit the recorder",
+    "issues": []
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Flute · 64/64 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "B♭ Trumpet · 64/64 notes matched · moved 1 octave down to fit the trumpet",
+    "issues": []
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "french-horn",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "French Horn · 64/64 notes matched · moved 2 octaves down to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Trombone · 64/64 notes matched · moved 2 octaves down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "euphonium",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Euphonium · 64/64 notes matched · moved 2 octaves down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "BB♭ Tuba · 64/64 notes matched · moved 3 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "recorder",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Recorder · 133/133 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Flute · 133/133 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "bb-trumpet",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "B♭ Trumpet · 133/133 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "french-horn",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "French Horn · 133/133 notes matched · moved 1 octave down to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Trombone · 133/133 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "euphonium",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Euphonium · 133/133 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "BB♭ Tuba · 133/133 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Recorder · 79/79 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Flute · 79/79 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "B♭ Trumpet · 79/79 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "french-horn",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "French Horn · 79/79 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Trombone · 79/79 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "euphonium",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Euphonium · 79/79 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "BB♭ Tuba · 79/79 notes matched · moved 1 octave down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "recorder",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Recorder · 176/176 notes matched · moved 2 octaves up to fit the recorder",
+    "issues": []
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "flute",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Flute · 176/176 notes matched · moved 2 octaves up to fit the flute",
+    "issues": []
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "bb-trumpet",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "B♭ Trumpet · 176/176 notes matched · moved 1 octave up to fit the trumpet",
+    "issues": []
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "french-horn",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "French Horn · 176/176 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "trombone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Trombone · 176/176 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "euphonium",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Euphonium · 176/176 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "bb-tuba",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "BB♭ Tuba · 176/176 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "recorder",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Recorder · 119/119 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Flute · 119/119 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "B♭ Trumpet · 119/119 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "french-horn",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "French Horn · 119/119 notes matched",
+    "issues": []
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "trombone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Trombone · 119/119 notes matched · moved 1 octave down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "euphonium",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Euphonium · 119/119 notes matched · moved 1 octave down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "BB♭ Tuba · 119/119 notes matched · moved 2 octaves down to fit the tuba",
+    "issues": []
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 60,
+    "total": 66,
+    "stats": "Recorder · 60/66 notes matched · 6 out of range · moved 1 octave down to fit the recorder",
+    "issues": [
+      {
+        "kind": "notes-without-fingering",
+        "what": "6 of 66"
+      }
+    ]
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "Flute · 66/66 notes matched · moved 1 octave down to fit the flute",
+    "issues": []
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "B♭ Trumpet · 66/66 notes matched · moved 2 octaves down to fit the trumpet",
+    "issues": []
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "french-horn",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "French Horn · 66/66 notes matched · moved 2 octaves down to fit the french horn",
+    "issues": []
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "Trombone · 66/66 notes matched · moved 3 octaves down to fit the trombone",
+    "issues": []
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "euphonium",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "Euphonium · 66/66 notes matched · moved 3 octaves down to fit the euphonium",
+    "issues": []
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "bb-tuba",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "BB♭ Tuba · 66/66 notes matched · moved 4 octaves down to fit the tuba",
+    "issues": []
+  }
+]

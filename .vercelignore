@@ -1,0 +1,3 @@
+# The score-reading service (Python) is deployed separately; the website doesn't need it.
+omr/
+tests/

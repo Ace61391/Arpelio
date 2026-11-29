@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+qa/runs/
+qa/fixtures/rendered/
+qa/fixtures/degraded/
+qa/fixtures/check/
+qa/js/node_modules/
+qa/fixtures/verovio/
+qa/reports/*.log

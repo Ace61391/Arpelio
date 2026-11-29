@@ -1,0 +1,1 @@
+{"name":"arpelio-omr-qa-render","private":true,"type":"module","dependencies":{"@resvg/resvg-wasm":"^2.6.2","puppeteer-core":"^25.19.0","verovio":"^6.4.1"}}

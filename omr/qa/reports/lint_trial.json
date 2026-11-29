@@ -1,0 +1,22 @@
+[
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "flute",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Flute · 176/176 notes matched · moved 2 octaves up to fit the flute",
+    "issues": []
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "trombone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Trombone · 176/176 notes matched",
+    "issues": []
+  }
+]

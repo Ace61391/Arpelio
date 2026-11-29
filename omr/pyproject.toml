@@ -1,0 +1,29 @@
+[project]
+name = "arpelio-omr"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Ace61391", email = "hilligoss.ai@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "homr[cpu]>=0.7.1",
+    "music21>=10.5.2",
+    "opencv-python-headless>=4.14.0.94",
+    "pillow>=12.3.0",
+    "pypdfium2>=5.15.2",
+    "python-multipart>=0.0.34",
+    "uvicorn>=0.55.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+]
