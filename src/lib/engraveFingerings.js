@@ -28,10 +28,9 @@ const FONT = 'system-ui, -apple-system, Segoe UI, sans-serif';
 const unitsPerInch = (osmd) => (osmd.GraphicSheet?.MusicPages?.[0]?.PositionAndShape?.Size?.width || 96) / PAGE_WIDTH_IN;
 
 /** Minimum centre-to-centre distance between neighbouring columns (no touching). */
-function minColumnPitch(instrumentId) {
-  // trombone draws a circle slightly wider than a column; flute's side-lever
-  // ovals reach about 0.8 column widths right of centre
-  return COLUMN_W * (instrumentId === 'trombone' ? 1.45 : 1.3);
+// (each column's own width is added per note pair in engraveFingerings; this is the floor, which also keeps note names apart)
+function minColumnPitch() {
+  return COLUMN_W * 1.15;
 }
 
 /** Engraving rules; call after osmd.load() and before the first render. */
@@ -40,7 +39,7 @@ export function setupEngraving(osmd, instrumentId, fingerings = []) {
   const upi = 96 / PAGE_WIDTH_IN; // page width in units is 672 px / (10 * 0.7) = 96
   const blockUnits = (LABEL_H + fingeringColumnHeight(instrumentId, COLUMN_W, fingerings)) / UNIT;
   const r = osmd.EngravingRules;
-  r.MinNoteDistance = Math.max(r.MinNoteDistance || 2, (minColumnPitch(instrumentId) + 4) / UNIT);
+  r.MinNoteDistance = Math.max(r.MinNoteDistance || 2, (minColumnPitch() + 4) / UNIT);
   // room under every system for its fingering row, plus slurs/ledger notes OSMD's skyline misses
   r.MinSkyBottomDistBetweenSystems = blockUnits + 4;
   r.RenderMeasureNumbersOnlyAtSystemStart = true;
@@ -186,28 +185,29 @@ function drawPageHeaders(osmd, svgs, title, instrumentName) {
 
 /** Render, space so no two columns touch, then draw columns and page headers. */
 export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName, fingerings = [] }) {
-  const pitch = minColumnPitch(instrumentId);
+  const pitch = minColumnPitch();
   const blockH = LABEL_H + fingeringColumnHeight(instrumentId, COLUMN_W, fingerings);
   const r = osmd.EngravingRules;
   osmd.render();
   let notes = collectNotes(osmd);
-  // Centre-to-centre room two neighbouring columns need: the usual pitch, more
-  // when a column carries a wide chip label (sax palm keys).
-  const reach = new Map();
-  const reachOf = o => {
-    if (!reach.has(o.writtenNote)) {
+  // Centre-to-centre room two neighbouring columns need: the right-hand reach of
+  // one plus the left-hand reach of the next (the recorder thumb hole only sticks
+  // out to the left; sax palm-key chips are wide on both sides).
+  const extent = new Map();
+  const extentOf = o => {
+    if (!extent.has(o.writtenNote)) {
       const f = fingeringFor(o.writtenNote);
-      reach.set(o.writtenNote, f ? fingeringColumnSVG(instrumentId, f.primary.elements, COLUMN_W).reach : 0);
+      extent.set(o.writtenNote, f ? fingeringColumnSVG(instrumentId, f.primary.elements, COLUMN_W) : { left: 0, right: 0 });
     }
-    return reach.get(o.writtenNote);
+    return extent.get(o.writtenNote);
   };
   // VexFlow packs beamed 16ths tighter than a column is wide: widen and re-render
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 5; attempt++) {
     let worst = null;
     for (let i = 1; i < notes.length; i++) {
       if (notes[i].system !== notes[i - 1].system) continue;
       const gap = notes[i].x - notes[i - 1].x;
-      const need = Math.max(pitch, reachOf(notes[i - 1]) + reachOf(notes[i]) + 2);
+      const need = Math.max(pitch, extentOf(notes[i - 1]).right + extentOf(notes[i]).left + 2);
       if (gap < need && (!worst || gap / need < worst.gap / worst.need)) worst = { gap, need };
     }
     if (!worst) break;

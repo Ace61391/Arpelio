@@ -37,10 +37,13 @@ function lintPage(plant) {
   const svgs = [...document.querySelectorAll('.score-pages svg')].filter(s => !s.parentElement.closest('svg'));
   const issues = [];
   if (plant) {
-    // self-test: drag the first column up into the staff; the lint must catch it
+    // self-test: drag the first column up onto the middle of its staff; the lint must catch it
     const c = document.querySelector('.arpelio-fingering');
     const t = c.getAttribute('transform').match(/translate\(([-\d.]+),([-\d.]+)\)/);
-    c.setAttribute('transform', `translate(${t[1]},${+t[2] - 120})`);
+    const svg = c.ownerSVGElement;
+    const line = [...svg.querySelector('.staffline').querySelectorAll('path')].find(p => p.getBBox().width > 100);
+    const box = line.getBBox();
+    c.setAttribute('transform', `translate(${t[1]},${(box.y - 15).toFixed(1)})`);
   }
   const rectOf = e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
   const hit = (a, b) => a.x + TOL < b.x + b.w && b.x + TOL < a.x + a.w && a.y + TOL < b.y + b.h && b.y + TOL < a.y + a.h;

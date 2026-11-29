@@ -1,0 +1,3881 @@
+[
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Recorder · 24/24 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "flute",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Flute · 24/24 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "B♭ Trumpet · 24/24 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      }
+    ]
+  },
+  {
+    "fixture": "01_c_major_quarters",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 24,
+    "total": 24,
+    "stats": "Trombone · 24/24 notes matched · moved 1 octave down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Recorder · 52/52 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Flute · 52/52 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "B♭ Trumpet · 52/52 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "02_g_major_eighths",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 52,
+    "total": 52,
+    "stats": "Trombone · 52/52 notes matched · moved 1 octave down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Recorder · 55/55 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "flute",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Flute · 55/55 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "B♭ Trumpet · 55/55 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      }
+    ]
+  },
+  {
+    "fixture": "03_f_major_waltz",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 55,
+    "total": 55,
+    "stats": "Trombone · 55/55 notes matched · moved 1 octave down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Recorder · 49/49 notes matched · moved 2 octaves up to fit the recorder · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "flute",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Flute · 49/49 notes matched · moved 2 octaves up to fit the flute · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "B♭ Trumpet · 49/49 notes matched · moved 1 octave up to fit the trumpet · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      }
+    ]
+  },
+  {
+    "fixture": "04_bb_major_bass",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 49,
+    "total": 49,
+    "stats": "Trombone · 49/49 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      }
+    ]
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Recorder · 83/83 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Flute · 83/83 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "B♭ Trumpet · 83/83 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "05_d_major_dotted",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 83,
+    "total": 83,
+    "stats": "Trombone · 83/83 notes matched · moved 1 octave down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      }
+    ]
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Recorder · 69/69 notes matched · moved 2 octaves up to fit the recorder · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Flute · 69/69 notes matched · moved 2 octaves up to fit the flute · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "B♭ Trumpet · 69/69 notes matched · moved 1 octave up to fit the trumpet · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      }
+    ]
+  },
+  {
+    "fixture": "06_eb_major_bass_rests",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 69,
+    "total": 69,
+    "stats": "Trombone · 69/69 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B♭ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 72,
+    "total": 72,
+    "stats": "Recorder · 72/72 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 72,
+    "total": 72,
+    "stats": "Flute · 72/72 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 72,
+    "total": 72,
+    "stats": "B♭ Trumpet · 72/72 notes matched · moved 1 octave down to fit the trumpet · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "07_a_minor_accidentals",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 72,
+    "total": 72,
+    "stats": "Trombone · 72/72 notes matched · moved 2 octaves down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "recorder",
+    "pages": 6,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Recorder · 230/230 notes matched · 6 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "flute",
+    "pages": 7,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Flute · 230/230 notes matched · 7 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "bb-trumpet",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "B♭ Trumpet · 230/230 notes matched · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "08_long_two_page",
+    "inst": "trombone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 230,
+    "total": 230,
+    "stats": "Trombone · 230/230 notes matched · moved 1 octave down to fit the trombone · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "recorder",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Recorder · 59/59 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Flute · 59/59 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "B♭ Trumpet · 59/59 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "09_six_eight",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 59,
+    "total": 59,
+    "stats": "Trombone · 59/59 notes matched · moved 1 octave down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "recorder",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Recorder · 146/146 notes matched · moved 2 octaves up to fit the recorder · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "flute",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Flute · 146/146 notes matched · moved 2 octaves up to fit the flute · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "B♭ Trumpet · 146/146 notes matched · moved 1 octave up to fit the trumpet · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F × vf-stem"
+      }
+    ]
+  },
+  {
+    "fixture": "10_ab_major_bass_long",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 146,
+    "total": 146,
+    "stats": "Trombone · 146/146 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E♭ × vf-stem"
+      }
+    ]
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Recorder · 71/71 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Flute · 71/71 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "B♭ Trumpet · 71/71 notes matched · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "F♯ × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "11_band_march_ties",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 71,
+    "total": 71,
+    "stats": "Trombone · 71/71 notes matched · moved 1 octave down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      }
+    ]
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "recorder",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Recorder · 105/105 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Flute · 105/105 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "B♭ Trumpet · 105/105 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      }
+    ]
+  },
+  {
+    "fixture": "12_triplets_slurs",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 105,
+    "total": 105,
+    "stats": "Trombone · 105/105 notes matched · moved 1 octave down to fit the trombone · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "recorder",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Recorder · 150/150 notes matched · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × p"
+      }
+    ]
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "flute",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Flute · 150/150 notes matched · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × p"
+      }
+    ]
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "bb-trumpet",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "B♭ Trumpet · 150/150 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "E × p"
+      }
+    ]
+  },
+  {
+    "fixture": "13_band_part_mmrest",
+    "inst": "trombone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 150,
+    "total": 150,
+    "stats": "Trombone · 150/150 notes matched · moved 1 octave down to fit the trombone · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "recorder",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Recorder · 91/91 notes matched · moved 3 octaves up to fit the recorder · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × f"
+      }
+    ]
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "flute",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Flute · 91/91 notes matched · moved 3 octaves up to fit the flute · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × f"
+      }
+    ]
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "B♭ Trumpet · 91/91 notes matched · moved 2 octaves up to fit the trumpet · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × f"
+      }
+    ]
+  },
+  {
+    "fixture": "14_tuba_low_ledgers",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 91,
+    "total": 91,
+    "stats": "Trombone · 91/91 notes matched · moved 1 octave up to fit the trombone · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "G × path"
+      }
+    ]
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Recorder · 64/64 notes matched · moved 1 octave down to fit the recorder · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × mf"
+      }
+    ]
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "flute",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Flute · 64/64 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × mf"
+      }
+    ]
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "B♭ Trumpet · 64/64 notes matched · moved 1 octave down to fit the trumpet · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × mf"
+      }
+    ]
+  },
+  {
+    "fixture": "15_flute_high_ledgers",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 64,
+    "total": 64,
+    "stats": "Trombone · 64/64 notes matched · moved 2 octaves down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "recorder",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Recorder · 133/133 notes matched · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "flute",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Flute · 133/133 notes matched · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "B♭ Trumpet · 133/133 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "16_key_change",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 133,
+    "total": 133,
+    "stats": "Trombone · 133/133 notes matched · moved 1 octave down to fit the trombone · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "A × path"
+      }
+    ]
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Recorder · 79/79 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Flute · 79/79 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "B♭ Trumpet · 79/79 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "17_endings",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 79,
+    "total": 79,
+    "stats": "Trombone · 79/79 notes matched · moved 1 octave down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      }
+    ]
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "recorder",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Recorder · 176/176 notes matched · moved 2 octaves up to fit the recorder · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × f"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "flute",
+    "pages": 6,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Flute · 176/176 notes matched · moved 2 octaves up to fit the flute · 6 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × f"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "bb-trumpet",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "B♭ Trumpet · 176/176 notes matched · moved 1 octave up to fit the trumpet · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      }
+    ]
+  },
+  {
+    "fixture": "18_trombone_everything",
+    "inst": "trombone",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 176,
+    "total": 176,
+    "stats": "Trombone · 176/176 notes matched · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "recorder",
+    "pages": 4,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Recorder · 119/119 notes matched · 4 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "flute",
+    "pages": 5,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Flute · 119/119 notes matched · 5 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "bb-trumpet",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "B♭ Trumpet · 119/119 notes matched · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "D × mp"
+      }
+    ]
+  },
+  {
+    "fixture": "19_cut_time",
+    "inst": "trombone",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 119,
+    "total": 119,
+    "stats": "Trombone · 119/119 notes matched · moved 1 octave down to fit the trombone · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C × path"
+      }
+    ]
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "recorder",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": 60,
+    "total": 66,
+    "stats": "Recorder · 60/66 notes matched · 6 out of range · moved 1 octave down to fit the recorder · 2 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "kind": "notes-without-fingering",
+        "what": "6 of 66"
+      }
+    ]
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "flute",
+    "pages": 3,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "Flute · 66/66 notes matched · moved 1 octave down to fit the flute · 3 pages",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      }
+    ]
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "bb-trumpet",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "B♭ Trumpet · 66/66 notes matched · moved 2 octaves down to fit the trumpet · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × vf-stem"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "C♯ × path"
+      }
+    ]
+  },
+  {
+    "fixture": "20_ottava",
+    "inst": "trombone",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": 66,
+    "total": 66,
+    "stats": "Trombone · 66/66 notes matched · moved 3 octaves down to fit the trombone · 1 page",
+    "issues": [
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × path"
+      },
+      {
+        "page": 1,
+        "kind": "column-vs-ink",
+        "what": "B × vf-stem"
+      }
+    ]
+  }
+]
