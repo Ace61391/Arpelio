@@ -67,7 +67,7 @@ body {
   body:has(.score-pages) { page: score; }
   .score-pages { max-width: none !important; margin: 0 !important; }
   .score-pages > div { overflow: visible !important; }
-  .score-pages > div > div { width: auto !important; }
+  .score-pages > div > div { width: auto !important; zoom: 1 !important; }
   .score-pages [id^="osmdCanvasPage"] { break-after: page; }
   .score-pages [id^="osmdCanvasPage"]:last-child { break-after: auto; }
   .score-pages [id^="osmdCanvasPage"] > svg {
@@ -76,3 +76,4 @@ body {
   }
 }
 @page score { size: letter portrait; margin: 0; }
+@media print { .arpelio-playhead { display: none; } }

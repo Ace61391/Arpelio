@@ -1,9 +1,13 @@
 // Engrave an OSMD-loaded part as printable US Letter pages with a fingering
 // column under every note.
 //
-//   setupEngraving(osmd, instrumentId)            before render
-//   engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName })
-//     -> { total, matched, pages }
+//   setupEngraving(osmd, instrumentId, fingerings, display)   before render
+//   engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName, fingerings, display })
+//     -> { total, matched, pages, notes }
+//
+// display (optional) fades the support for sight-reading practice:
+//   hints: 'all' (a column under every note), 'first' (only the first time each
+//          note appears), 'none';  names: note name above each note (default true).
 //
 // Layout follows standard part-preparation practice (MOLA guidelines; Gould,
 // "Behind Bars"): a 9 mm staff (parts use at least 7 mm; students read larger),
@@ -33,11 +37,18 @@ function minColumnPitch() {
   return COLUMN_W * 1.15;
 }
 
+const DEFAULT_DISPLAY = { hints: 'all', names: true };
+
+/** Height of the row drawn under each system (note names + fingering columns). */
+function blockHeight(instrumentId, fingerings, { hints, names }) {
+  return (names ? LABEL_H : 0) + (hints === 'none' ? 0 : fingeringColumnHeight(instrumentId, COLUMN_W, fingerings));
+}
+
 /** Engraving rules; call after osmd.load() and before the first render. */
-export function setupEngraving(osmd, instrumentId, fingerings = []) {
+export function setupEngraving(osmd, instrumentId, fingerings = [], display = DEFAULT_DISPLAY) {
   osmd.zoom = ZOOM;
   const upi = 96 / PAGE_WIDTH_IN; // page width in units is 672 px / (10 * 0.7) = 96
-  const blockUnits = (LABEL_H + fingeringColumnHeight(instrumentId, COLUMN_W, fingerings)) / UNIT;
+  const blockUnits = blockHeight(instrumentId, fingerings, { ...DEFAULT_DISPLAY, ...display }) / UNIT;
   const r = osmd.EngravingRules;
   r.MinNoteDistance = Math.max(r.MinNoteDistance || 2, (minColumnPitch() + 4) / UNIT);
   // room under every system for its fingering row, plus slurs/ledger notes OSMD's skyline misses
@@ -149,16 +160,21 @@ function overlayLayer(svg) {
   return layer;
 }
 
-function drawColumn(layer, o, instrumentId, fingering) {
+function drawColumn(layer, o, instrumentId, fingering, { column = true, names = true } = {}) {
+  if (fingering && !column && !names) return;
   const g = document.createElementNS(NS, 'g');
   g.setAttribute('class', 'arpelio-fingering');
   g.setAttribute('transform', `translate(${o.x.toFixed(1)},${o.y.toFixed(1)})`);
   const label = `<text x="0" y="${LABEL_SIZE}" text-anchor="middle" font-size="${LABEL_SIZE.toFixed(1)}" font-weight="700" fill="#3a3f4a" font-family="${FONT}">`;
   if (fingering) {
-    const col = fingeringColumnSVG(instrumentId, fingering.primary.elements, COLUMN_W);
-    const cx = fingeringColumnCentre(instrumentId, COLUMN_W);
-    g.innerHTML = `${label}${esc(prettyNoteName(o.writtenNote))}</text>`
-      + col.svg.replace('<svg ', `<svg x="${(-cx).toFixed(1)}" y="${LABEL_H.toFixed(1)}" `);
+    const name = names ? `${label}${esc(prettyNoteName(o.writtenNote))}</text>` : '';
+    let col = '';
+    if (column) {
+      const cx = fingeringColumnCentre(instrumentId, COLUMN_W);
+      col = fingeringColumnSVG(instrumentId, fingering.primary.elements, COLUMN_W).svg
+        .replace('<svg ', `<svg x="${(-cx).toFixed(1)}" y="${(names ? LABEL_H : 0).toFixed(1)}" `);
+    }
+    g.innerHTML = name + col;
   } else {
     g.innerHTML = `${label.replace('#3a3f4a', '#c0392b')}${esc(prettyNoteName(o.writtenNote))}</text>`
       + `<text x="0" y="${(LABEL_H + LABEL_SIZE).toFixed(1)}" text-anchor="middle" font-size="${(LABEL_SIZE * 0.85).toFixed(1)}" fill="#c0392b" font-family="${FONT}">n/a</text>`;
@@ -184,9 +200,19 @@ function drawPageHeaders(osmd, svgs, title, instrumentName) {
 }
 
 /** Render, space so no two columns touch, then draw columns and page headers. */
-export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName, fingerings = [] }) {
-  const pitch = minColumnPitch();
-  const blockH = LABEL_H + fingeringColumnHeight(instrumentId, COLUMN_W, fingerings);
+export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName, fingerings = [], display = DEFAULT_DISPLAY }) {
+  const { hints, names } = { ...DEFAULT_DISPLAY, ...display };
+  const blockH = blockHeight(instrumentId, fingerings, { hints, names });
+  // which notes get a column: every note, or only the first time each pitch appears
+  const seen = new Set();
+  const columnFor = o => {
+    if (hints === 'none') return false;
+    if (hints === 'all') return true;
+    if (seen.has(o.writtenNote)) return false;
+    seen.add(o.writtenNote);
+    return true;
+  };
+  const pitch = hints === 'none' ? (names ? LABEL_SIZE * 1.6 : 0) : minColumnPitch();
   const r = osmd.EngravingRules;
   osmd.render();
   let notes = collectNotes(osmd);
@@ -196,8 +222,8 @@ export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, ins
   const extent = new Map();
   const extentOf = o => {
     if (!extent.has(o.writtenNote)) {
-      const f = fingeringFor(o.writtenNote);
-      extent.set(o.writtenNote, f ? fingeringColumnSVG(instrumentId, f.primary.elements, COLUMN_W) : { left: 0, right: 0 });
+      const f = hints === 'none' ? null : fingeringFor(o.writtenNote);
+      extent.set(o.writtenNote, f ? fingeringColumnSVG(instrumentId, f.primary.elements, COLUMN_W) : { left: pitch / 2, right: pitch / 2 });
     }
     return extent.get(o.writtenNote);
   };
@@ -231,11 +257,15 @@ export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, ins
   for (const o of notes) {
     const fingering = fingeringFor(o.writtenNote);
     if (fingering) matched++;
-    drawColumn(overlayLayer(o.svg), o, instrumentId, fingering);
+    drawColumn(overlayLayer(o.svg), o, instrumentId, fingering, { column: columnFor(o), names });
   }
   const svgs = [...osmd.container.querySelectorAll(':scope svg')].filter(s => !s.parentElement.closest('svg'));
   // The first system is never numbered (it is bar 1, or a pickup "bar 0").
   svgs[0]?.querySelector('.measure-number')?.remove();
   drawPageHeaders(osmd, svgs, title, instrumentName);
-  return { total: notes.length, matched, pages: svgs.length };
+  return {
+    total: notes.length, matched, pages: svgs.length,
+    // where each note sits, in order, for a playback highlight
+    notes: notes.map(o => ({ svg: o.svg, x: o.x, top: o.system.PositionAndShape.AbsolutePosition.y * UNIT - 2 * UNIT, bottom: o.y + blockH })),
+  };
 }

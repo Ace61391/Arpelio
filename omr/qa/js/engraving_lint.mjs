@@ -12,9 +12,9 @@
 //
 // usage: node engraving_lint.mjs <report-name> [--only substr] [--inst id,id]
 import puppeteer from 'puppeteer-core';
-import { copyFileSync, readdirSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, readdirSync, rmSync, writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = join(HERE, '..', '..', '..');
@@ -91,12 +91,49 @@ function lintPage(plant) {
   return { pages: svgs.length, staffMm: staffMm && +staffMm.toFixed(2), matched: m ? +m[1] : null, total: m ? +m[2] : null, stats, issues };
 }
 
-const fixtures = readdirSync(TRUTH).filter(f => f.endsWith('.musicxml') && f.includes(only)).sort();
+// --sight: lint the sight-reading builder instead (/sight-reading), four sheets per instrument
+// covering presets, rhythm levels, time signatures, fingering modes and note names.
+async function sightCases() {
+  const ROOT = join(HERE, '..', '..', '..');
+  const { presetsFor, noteName } = await import(pathToFileURL(join(ROOT, 'src', 'lib', 'sightReading.js')).href);
+  const { parseNoteName } = await import(pathToFileURL(join(ROOT, 'src', 'lib', 'instrumentPart.js')).href);
+  const cases = [];
+  for (const inst of insts.length === INSTRUMENTS.length ? [...INSTRUMENTS, 'clarinet', 'saxophone'] : insts) {
+    const d = JSON.parse(readFileSync(join(ROOT, 'src', 'data', `${inst}.json`), 'utf8'));
+    const chart = d.fingerings.map(f => ({ midi: parseNoteName(f.note.written), concert: parseNoteName(f.note.concert), beginner: Boolean(f.pedagogy?.beginner_note) }));
+    const r = d.instrument.range;
+    const presets = presetsFor(inst, chart, { low: parseNoteName(r.beginner_low.written), high: parseNoteName(r.beginner_high.written) });
+    const notes = id => (presets.find(x => x.id === id) || presets[0]).notes.map(m => noteName(m)).join(',');
+    const big = presets.find(x => ['scale', 'cscale'].includes(x.id))?.id;
+    for (const [tag, q] of [
+      ['a-start', { notes: notes(inst === 'recorder' ? 'bag' : 'first5'), rhythm: 1, time: '4/4', bars: 8, ex: 4, hints: 'all', names: 0, leap: 2 }],
+      ['b-scale-eighths', { notes: notes(big), rhythm: 3, time: '3/4', bars: 8, ex: 4, hints: 'all', names: 1, leap: 2 }],
+      ['c-beginner-dotted', { notes: notes('beginner'), rhythm: 4, time: '4/4', bars: 16, ex: 2, hints: 'first', names: 1, leap: 4 }],
+      ['d-short-none', { notes: notes('first5'), rhythm: 2, time: '2/4', bars: 4, ex: 8, hints: 'none', names: 0, leap: 1 }],
+    ]) cases.push({ label: tag, inst, url: `${BASE}/sight-reading?${new URLSearchParams({ inst, ...q, code: 'QA' + tag.length + inst.length })}` });
+  }
+  return cases;
+}
+
+const sight = args.includes('--sight');
+const fixtures = sight ? [] : readdirSync(TRUTH).filter(f => f.endsWith('.musicxml') && f.includes(only)).sort();
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--disable-gpu'] });
 const results = [];
 try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 1000 });
+  for (const c of sight ? await sightCases() : []) {
+    await page.goto(c.url, { waitUntil: 'networkidle0', timeout: 120000 });
+    let res;
+    try {
+      await page.waitForFunction(() => document.querySelector('[data-stats]') && document.querySelector('.score-pages svg'), { timeout: 60000 });
+      res = await page.evaluate(lintPage, selftest);
+    } catch (e) {
+      res = { pages: 0, issues: [{ kind: 'render-failed', what: String(e.message || e).slice(0, 120) }] };
+    }
+    results.push({ fixture: c.label, inst: c.inst, url: c.url, ...res });
+    console.log(`${c.label.padEnd(20)} ${c.inst.padEnd(12)} pages=${res.pages} staff=${res.staffMm}mm issues=${res.issues.length} ${[...new Set(res.issues.map(i => i.kind))].join(',')}`);
+  }
   for (const f of fixtures) {
     const pub = `__qa_${f}`;
     copyFileSync(join(TRUTH, f), join(PUBLIC, pub));

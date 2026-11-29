@@ -67,6 +67,26 @@ The report goes to `qa/reports/<name>.md`.
 - the part file declares its transposition
 - uploading a downloaded part again engraves identical notes
 
+### Sight-reading builder (`/sight-reading`)
+
+```powershell
+node engraving_lint.mjs <name> --sight   # four sheets per instrument, all nine instruments
+node sight_check.mjs                     # functional checks
+```
+
+The `--sight` lint runs the same overlap, margin and staff checks on generated sheets. The four sheets per instrument cover the presets, rhythm levels 1–4, 2/4, 3/4 and 4/4, and every fingering mode.
+
+`sight_check.mjs` covers:
+- presets and note buttons
+- fingering modes ("first time only" and "none") and note names
+- "New exercises", and that a shared link reproduces the identical sheet
+- MusicXML download: opens in MuseScore, transposition declared
+- playback highlight follows the notes; Stop clears it
+- instrument switching and the empty state
+- phone width, and no console errors
+
+The generator's musical rules are unit-tested in `tests/sightReading.test.mjs` (`npm test`).
+
 ## Deploying
 
 Vercel cannot run Java or ONNX, so this needs its own small container (Fly.io, Render, Cloud Run, or a VPS). Requirements:

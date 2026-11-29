@@ -30,6 +30,12 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
+      url: `${BASE_URL}/sight-reading`,
+      lastModified: '2026-11-29',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
       url: `${BASE_URL}/faq`,
       lastModified: '2026-11-22',
       changeFrequency: 'monthly',

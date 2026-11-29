@@ -37,7 +37,7 @@ export default function Nav() {
         <div className="relative" ref={menuRef}>
           <button
             onClick={() => setToolsOpen(o => !o)}
-            className={`flex items-center gap-1 ${linkCls(pathname?.startsWith('/builder'))}`}
+            className={`flex items-center gap-1 ${linkCls(['/builder', '/import', '/sight-reading'].some(p => pathname?.startsWith(p)))}`}
             aria-haspopup="true" aria-expanded={toolsOpen}>
             Worksheets
             <span className={`text-[10px] transition-transform ${toolsOpen ? 'rotate-180' : ''}`}>▾</span>
@@ -63,6 +63,13 @@ export default function Nav() {
                   <span className="text-[10px] font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-1.5 py-0.5">Beta</span>
                 </div>
                 <div className="text-xs text-[#7a8294]">Fingerings under every note of a MusicXML file</div>
+              </Link>
+              <Link href="/sight-reading" className="block px-3 py-2.5 rounded-lg hover:bg-[#f8f9fb] transition-colors">
+                <div className="text-sm font-semibold text-[#1a1d23] flex items-center gap-2">
+                  Sight-reading builder
+                  <span className="text-[10px] font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-1.5 py-0.5">Beta</span>
+                </div>
+                <div className="text-xs text-[#7a8294]">Fresh exercises from the notes students know</div>
               </Link>
             </div>
           )}

@@ -1,0 +1,134 @@
+[
+  {
+    "fixture": "a-start",
+    "inst": "recorder",
+    "url": "http://localhost:3001/sight-reading?inst=recorder&notes=G4%2CA4%2CB4&rhythm=1&time=4%2F4&bars=8&ex=4&hints=all&names=0&leap=2&code=QA78",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "b-scale-eighths",
+    "inst": "recorder",
+    "url": "http://localhost:3001/sight-reading?inst=recorder&notes=C4%2CD4%2CE4%2CF4%2CG4%2CA4%2CB4%2CC5&rhythm=3&time=3%2F4&bars=8&ex=4&hints=all&names=1&leap=2&code=QA158",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "c-beginner-dotted",
+    "inst": "recorder",
+    "url": "http://localhost:3001/sight-reading?inst=recorder&notes=C4%2CD4%2CE4%2CF4%2CG4%2CA4%2CBb4%2CB4%2CC5%2CD5&rhythm=4&time=4%2F4&bars=16&ex=2&hints=first&names=1&leap=4&code=QA178",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "d-short-none",
+    "inst": "recorder",
+    "url": "http://localhost:3001/sight-reading?inst=recorder&notes=G4%2CA4%2CB4&rhythm=2&time=2%2F4&bars=4&ex=8&hints=none&names=0&leap=1&code=QA128",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "a-start",
+    "inst": "bb-trumpet",
+    "url": "http://localhost:3001/sight-reading?inst=bb-trumpet&notes=C4%2CD4%2CE4%2CF4%2CG4&rhythm=1&time=4%2F4&bars=8&ex=4&hints=all&names=0&leap=2&code=QA710",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "b-scale-eighths",
+    "inst": "bb-trumpet",
+    "url": "http://localhost:3001/sight-reading?inst=bb-trumpet&notes=C4%2CD4%2CE4%2CF4%2CG4%2CA4%2CB4%2CC5&rhythm=3&time=3%2F4&bars=8&ex=4&hints=all&names=1&leap=2&code=QA1510",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "c-beginner-dotted",
+    "inst": "bb-trumpet",
+    "url": "http://localhost:3001/sight-reading?inst=bb-trumpet&notes=C4%2CD4%2CE4%2CF4%2CG4%2CA4%2CBb4%2CB4%2CC5&rhythm=4&time=4%2F4&bars=16&ex=2&hints=first&names=1&leap=4&code=QA1710",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "d-short-none",
+    "inst": "bb-trumpet",
+    "url": "http://localhost:3001/sight-reading?inst=bb-trumpet&notes=C4%2CD4%2CE4%2CF4%2CG4&rhythm=2&time=2%2F4&bars=4&ex=8&hints=none&names=0&leap=1&code=QA1210",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "a-start",
+    "inst": "trombone",
+    "url": "http://localhost:3001/sight-reading?inst=trombone&notes=Bb2%2CC3%2CD3%2CEb3%2CF3&rhythm=1&time=4%2F4&bars=8&ex=4&hints=all&names=0&leap=2&code=QA78",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "b-scale-eighths",
+    "inst": "trombone",
+    "url": "http://localhost:3001/sight-reading?inst=trombone&notes=Bb2%2CC3%2CD3%2CEb3%2CF3%2CG3%2CA3%2CBb3&rhythm=3&time=3%2F4&bars=8&ex=4&hints=all&names=1&leap=2&code=QA158",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "c-beginner-dotted",
+    "inst": "trombone",
+    "url": "http://localhost:3001/sight-reading?inst=trombone&notes=F3%2CA3%2CBb3%2CD4%2CF4&rhythm=4&time=4%2F4&bars=16&ex=2&hints=first&names=1&leap=4&code=QA178",
+    "pages": 2,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  },
+  {
+    "fixture": "d-short-none",
+    "inst": "trombone",
+    "url": "http://localhost:3001/sight-reading?inst=trombone&notes=Bb2%2CC3%2CD3%2CEb3%2CF3&rhythm=2&time=2%2F4&bars=4&ex=8&hints=none&names=0&leap=1&code=QA128",
+    "pages": 1,
+    "staffMm": 9,
+    "matched": null,
+    "total": null,
+    "stats": "",
+    "issues": []
+  }
+]

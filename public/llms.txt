@@ -57,6 +57,11 @@ right hand 1-2 down and 3 up, Eb key held. `|` divides left hand from right hand
   file and get the notation back with a fingering diagram under every note.
   Works for concert-pitch melodies on the instruments above. Clarinet and
   saxophone are unavailable, and compressed .mxl files are not yet supported.
+- [Sight-reading builder](https://arpelio.com/sight-reading): pick the notes a
+  class knows (for example B, A, G on recorder) and a rhythm level; get fresh,
+  printable sight-reading exercises that use only those notes, with fingering
+  diagrams under every note, under the first appearance only, or none.
+  Exercises have playback, a MusicXML download, and a shareable link/sheet code.
 
 ## Usage
 
