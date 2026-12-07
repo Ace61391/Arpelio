@@ -1,0 +1,1057 @@
+[
+  {
+    "source": "/instruments/bb-trumpet/a-sharp-3",
+    "destination": "/instruments/bb-trumpet/b-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/a-sharp-4",
+    "destination": "/instruments/bb-trumpet/b-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/a-sharp-5",
+    "destination": "/instruments/bb-trumpet/b-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/b-sharp-3",
+    "destination": "/instruments/bb-trumpet/c-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/b-sharp-4",
+    "destination": "/instruments/bb-trumpet/c-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/b-sharp-5",
+    "destination": "/instruments/bb-trumpet/c-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/c-flat-4",
+    "destination": "/instruments/bb-trumpet/b-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/c-flat-5",
+    "destination": "/instruments/bb-trumpet/b-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/c-flat-6",
+    "destination": "/instruments/bb-trumpet/b-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/d-flat-4",
+    "destination": "/instruments/bb-trumpet/c-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/d-flat-5",
+    "destination": "/instruments/bb-trumpet/c-sharp-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/d-sharp-4",
+    "destination": "/instruments/bb-trumpet/e-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/d-sharp-5",
+    "destination": "/instruments/bb-trumpet/e-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/e-sharp-4",
+    "destination": "/instruments/bb-trumpet/f-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/e-sharp-5",
+    "destination": "/instruments/bb-trumpet/f-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/f-flat-4",
+    "destination": "/instruments/bb-trumpet/e-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/f-flat-5",
+    "destination": "/instruments/bb-trumpet/e-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/g-flat-3",
+    "destination": "/instruments/bb-trumpet/f-sharp-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/g-flat-4",
+    "destination": "/instruments/bb-trumpet/f-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/g-flat-5",
+    "destination": "/instruments/bb-trumpet/f-sharp-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/g-sharp-3",
+    "destination": "/instruments/bb-trumpet/a-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/g-sharp-4",
+    "destination": "/instruments/bb-trumpet/a-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-trumpet/g-sharp-5",
+    "destination": "/instruments/bb-trumpet/a-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/a-sharp-1",
+    "destination": "/instruments/bb-tuba/b-flat-1",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/a-sharp-2",
+    "destination": "/instruments/bb-tuba/b-flat-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/a-sharp-3",
+    "destination": "/instruments/bb-tuba/b-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/b-sharp-1",
+    "destination": "/instruments/bb-tuba/c-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/b-sharp-2",
+    "destination": "/instruments/bb-tuba/c-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/b-sharp-3",
+    "destination": "/instruments/bb-tuba/c-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/c-flat-2",
+    "destination": "/instruments/bb-tuba/b-1",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/c-flat-3",
+    "destination": "/instruments/bb-tuba/b-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/c-flat-4",
+    "destination": "/instruments/bb-tuba/b-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/c-sharp-2",
+    "destination": "/instruments/bb-tuba/d-flat-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/c-sharp-3",
+    "destination": "/instruments/bb-tuba/d-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/c-sharp-4",
+    "destination": "/instruments/bb-tuba/d-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/d-sharp-2",
+    "destination": "/instruments/bb-tuba/e-flat-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/d-sharp-3",
+    "destination": "/instruments/bb-tuba/e-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/d-sharp-4",
+    "destination": "/instruments/bb-tuba/e-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/e-sharp-1",
+    "destination": "/instruments/bb-tuba/f-1",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/e-sharp-2",
+    "destination": "/instruments/bb-tuba/f-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/e-sharp-3",
+    "destination": "/instruments/bb-tuba/f-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/e-sharp-4",
+    "destination": "/instruments/bb-tuba/f-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/f-flat-1",
+    "destination": "/instruments/bb-tuba/e-1",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/f-flat-2",
+    "destination": "/instruments/bb-tuba/e-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/f-flat-3",
+    "destination": "/instruments/bb-tuba/e-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/f-flat-4",
+    "destination": "/instruments/bb-tuba/e-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/g-flat-1",
+    "destination": "/instruments/bb-tuba/f-sharp-1",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/g-flat-2",
+    "destination": "/instruments/bb-tuba/f-sharp-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/g-flat-3",
+    "destination": "/instruments/bb-tuba/f-sharp-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/g-sharp-1",
+    "destination": "/instruments/bb-tuba/a-flat-1",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/g-sharp-2",
+    "destination": "/instruments/bb-tuba/a-flat-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/bb-tuba/g-sharp-3",
+    "destination": "/instruments/bb-tuba/a-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/a-sharp-2",
+    "destination": "/instruments/euphonium/b-flat-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/a-sharp-3",
+    "destination": "/instruments/euphonium/b-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/a-sharp-4",
+    "destination": "/instruments/euphonium/b-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/b-sharp-2",
+    "destination": "/instruments/euphonium/c-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/b-sharp-3",
+    "destination": "/instruments/euphonium/c-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/c-flat-3",
+    "destination": "/instruments/euphonium/b-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/c-flat-4",
+    "destination": "/instruments/euphonium/b-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/c-sharp-3",
+    "destination": "/instruments/euphonium/d-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/c-sharp-4",
+    "destination": "/instruments/euphonium/d-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/d-sharp-3",
+    "destination": "/instruments/euphonium/e-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/d-sharp-4",
+    "destination": "/instruments/euphonium/e-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/e-sharp-2",
+    "destination": "/instruments/euphonium/f-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/e-sharp-3",
+    "destination": "/instruments/euphonium/f-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/e-sharp-4",
+    "destination": "/instruments/euphonium/f-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/f-flat-2",
+    "destination": "/instruments/euphonium/e-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/f-flat-3",
+    "destination": "/instruments/euphonium/e-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/f-flat-4",
+    "destination": "/instruments/euphonium/e-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/g-flat-2",
+    "destination": "/instruments/euphonium/f-sharp-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/g-flat-3",
+    "destination": "/instruments/euphonium/f-sharp-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/g-flat-4",
+    "destination": "/instruments/euphonium/f-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/g-sharp-2",
+    "destination": "/instruments/euphonium/a-flat-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/g-sharp-3",
+    "destination": "/instruments/euphonium/a-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/euphonium/g-sharp-4",
+    "destination": "/instruments/euphonium/a-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/a-sharp-4",
+    "destination": "/instruments/flute/b-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/a-sharp-5",
+    "destination": "/instruments/flute/b-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/a-sharp-6",
+    "destination": "/instruments/flute/b-flat-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/b-sharp-3",
+    "destination": "/instruments/flute/c-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/b-sharp-4",
+    "destination": "/instruments/flute/c-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/b-sharp-5",
+    "destination": "/instruments/flute/c-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/b-sharp-6",
+    "destination": "/instruments/flute/c-7",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/c-flat-4",
+    "destination": "/instruments/flute/b-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/c-flat-5",
+    "destination": "/instruments/flute/b-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/c-flat-6",
+    "destination": "/instruments/flute/b-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/c-flat-7",
+    "destination": "/instruments/flute/b-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/d-flat-4",
+    "destination": "/instruments/flute/c-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/d-flat-5",
+    "destination": "/instruments/flute/c-sharp-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/d-flat-6",
+    "destination": "/instruments/flute/c-sharp-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/d-sharp-4",
+    "destination": "/instruments/flute/e-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/d-sharp-5",
+    "destination": "/instruments/flute/e-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/d-sharp-6",
+    "destination": "/instruments/flute/e-flat-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/e-sharp-4",
+    "destination": "/instruments/flute/f-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/e-sharp-5",
+    "destination": "/instruments/flute/f-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/e-sharp-6",
+    "destination": "/instruments/flute/f-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/f-flat-4",
+    "destination": "/instruments/flute/e-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/f-flat-5",
+    "destination": "/instruments/flute/e-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/f-flat-6",
+    "destination": "/instruments/flute/e-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/g-flat-4",
+    "destination": "/instruments/flute/f-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/g-flat-5",
+    "destination": "/instruments/flute/f-sharp-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/g-flat-6",
+    "destination": "/instruments/flute/f-sharp-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/g-sharp-4",
+    "destination": "/instruments/flute/a-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/g-sharp-5",
+    "destination": "/instruments/flute/a-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/flute/g-sharp-6",
+    "destination": "/instruments/flute/a-flat-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/a-sharp-3",
+    "destination": "/instruments/french-horn/b-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/a-sharp-4",
+    "destination": "/instruments/french-horn/b-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/a-sharp-5",
+    "destination": "/instruments/french-horn/b-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/b-sharp-2",
+    "destination": "/instruments/french-horn/c-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/b-sharp-3",
+    "destination": "/instruments/french-horn/c-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/b-sharp-4",
+    "destination": "/instruments/french-horn/c-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/b-sharp-5",
+    "destination": "/instruments/french-horn/c-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/c-flat-3",
+    "destination": "/instruments/french-horn/b-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/c-flat-4",
+    "destination": "/instruments/french-horn/b-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/c-flat-5",
+    "destination": "/instruments/french-horn/b-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/c-flat-6",
+    "destination": "/instruments/french-horn/b-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/d-flat-3",
+    "destination": "/instruments/french-horn/c-sharp-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/d-flat-4",
+    "destination": "/instruments/french-horn/c-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/d-flat-5",
+    "destination": "/instruments/french-horn/c-sharp-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/d-flat-6",
+    "destination": "/instruments/french-horn/c-sharp-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/d-sharp-3",
+    "destination": "/instruments/french-horn/e-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/d-sharp-4",
+    "destination": "/instruments/french-horn/e-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/d-sharp-5",
+    "destination": "/instruments/french-horn/e-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/d-sharp-6",
+    "destination": "/instruments/french-horn/e-flat-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/e-sharp-3",
+    "destination": "/instruments/french-horn/f-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/e-sharp-4",
+    "destination": "/instruments/french-horn/f-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/e-sharp-5",
+    "destination": "/instruments/french-horn/f-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/e-sharp-6",
+    "destination": "/instruments/french-horn/f-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/f-flat-3",
+    "destination": "/instruments/french-horn/e-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/f-flat-4",
+    "destination": "/instruments/french-horn/e-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/f-flat-5",
+    "destination": "/instruments/french-horn/e-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/f-flat-6",
+    "destination": "/instruments/french-horn/e-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/g-flat-3",
+    "destination": "/instruments/french-horn/f-sharp-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/g-flat-4",
+    "destination": "/instruments/french-horn/f-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/g-flat-5",
+    "destination": "/instruments/french-horn/f-sharp-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/g-sharp-3",
+    "destination": "/instruments/french-horn/a-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/g-sharp-4",
+    "destination": "/instruments/french-horn/a-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/french-horn/g-sharp-5",
+    "destination": "/instruments/french-horn/a-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/a-sharp-4",
+    "destination": "/instruments/recorder/b-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/a-sharp-5",
+    "destination": "/instruments/recorder/b-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/b-sharp-3",
+    "destination": "/instruments/recorder/c-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/b-sharp-4",
+    "destination": "/instruments/recorder/c-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/b-sharp-5",
+    "destination": "/instruments/recorder/c-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/c-flat-5",
+    "destination": "/instruments/recorder/b-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/c-flat-6",
+    "destination": "/instruments/recorder/b-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/d-flat-4",
+    "destination": "/instruments/recorder/c-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/d-flat-5",
+    "destination": "/instruments/recorder/c-sharp-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/d-flat-6",
+    "destination": "/instruments/recorder/c-sharp-6",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/d-sharp-4",
+    "destination": "/instruments/recorder/e-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/d-sharp-5",
+    "destination": "/instruments/recorder/e-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/e-sharp-4",
+    "destination": "/instruments/recorder/f-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/e-sharp-5",
+    "destination": "/instruments/recorder/f-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/f-flat-4",
+    "destination": "/instruments/recorder/e-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/f-flat-5",
+    "destination": "/instruments/recorder/e-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/g-flat-4",
+    "destination": "/instruments/recorder/f-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/g-flat-5",
+    "destination": "/instruments/recorder/f-sharp-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/g-sharp-4",
+    "destination": "/instruments/recorder/a-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/recorder/g-sharp-5",
+    "destination": "/instruments/recorder/a-flat-5",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/a-sharp-2",
+    "destination": "/instruments/trombone/b-flat-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/a-sharp-3",
+    "destination": "/instruments/trombone/b-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/a-sharp-4",
+    "destination": "/instruments/trombone/b-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/b-sharp-2",
+    "destination": "/instruments/trombone/c-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/b-sharp-3",
+    "destination": "/instruments/trombone/c-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/c-flat-3",
+    "destination": "/instruments/trombone/b-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/c-flat-4",
+    "destination": "/instruments/trombone/b-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/c-sharp-3",
+    "destination": "/instruments/trombone/d-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/c-sharp-4",
+    "destination": "/instruments/trombone/d-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/d-sharp-3",
+    "destination": "/instruments/trombone/e-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/d-sharp-4",
+    "destination": "/instruments/trombone/e-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/e-sharp-2",
+    "destination": "/instruments/trombone/f-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/e-sharp-3",
+    "destination": "/instruments/trombone/f-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/e-sharp-4",
+    "destination": "/instruments/trombone/f-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/f-flat-2",
+    "destination": "/instruments/trombone/e-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/f-flat-3",
+    "destination": "/instruments/trombone/e-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/f-flat-4",
+    "destination": "/instruments/trombone/e-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/g-flat-2",
+    "destination": "/instruments/trombone/f-sharp-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/g-flat-3",
+    "destination": "/instruments/trombone/f-sharp-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/g-flat-4",
+    "destination": "/instruments/trombone/f-sharp-4",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/g-sharp-2",
+    "destination": "/instruments/trombone/a-flat-2",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/g-sharp-3",
+    "destination": "/instruments/trombone/a-flat-3",
+    "permanent": true
+  },
+  {
+    "source": "/instruments/trombone/g-sharp-4",
+    "destination": "/instruments/trombone/a-flat-4",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-trumpet/a-sharp-major",
+    "destination": "/scales/bb-trumpet/b-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-trumpet/c-sharp-major",
+    "destination": "/scales/bb-trumpet/d-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-trumpet/d-sharp-major",
+    "destination": "/scales/bb-trumpet/e-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-trumpet/f-sharp-major",
+    "destination": "/scales/bb-trumpet/g-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-trumpet/g-sharp-major",
+    "destination": "/scales/bb-trumpet/a-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-tuba/a-sharp-major",
+    "destination": "/scales/bb-tuba/b-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-tuba/c-sharp-major",
+    "destination": "/scales/bb-tuba/d-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-tuba/d-sharp-major",
+    "destination": "/scales/bb-tuba/e-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-tuba/f-sharp-major",
+    "destination": "/scales/bb-tuba/g-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/bb-tuba/g-sharp-major",
+    "destination": "/scales/bb-tuba/a-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/euphonium/a-sharp-major",
+    "destination": "/scales/euphonium/b-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/euphonium/c-sharp-major",
+    "destination": "/scales/euphonium/d-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/euphonium/d-sharp-major",
+    "destination": "/scales/euphonium/e-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/euphonium/f-sharp-major",
+    "destination": "/scales/euphonium/g-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/euphonium/g-sharp-major",
+    "destination": "/scales/euphonium/a-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/flute/a-sharp-major",
+    "destination": "/scales/flute/b-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/flute/c-sharp-major",
+    "destination": "/scales/flute/d-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/flute/d-sharp-major",
+    "destination": "/scales/flute/e-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/flute/f-sharp-major",
+    "destination": "/scales/flute/g-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/flute/g-sharp-major",
+    "destination": "/scales/flute/a-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/french-horn/a-sharp-major",
+    "destination": "/scales/french-horn/b-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/french-horn/c-sharp-major",
+    "destination": "/scales/french-horn/d-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/french-horn/d-sharp-major",
+    "destination": "/scales/french-horn/e-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/french-horn/f-sharp-major",
+    "destination": "/scales/french-horn/g-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/french-horn/g-sharp-major",
+    "destination": "/scales/french-horn/a-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/recorder/a-sharp-major",
+    "destination": "/scales/recorder/b-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/trombone/a-sharp-major",
+    "destination": "/scales/trombone/b-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/trombone/c-sharp-major",
+    "destination": "/scales/trombone/d-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/trombone/d-sharp-major",
+    "destination": "/scales/trombone/e-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/trombone/f-sharp-major",
+    "destination": "/scales/trombone/g-flat-major",
+    "permanent": true
+  },
+  {
+    "source": "/scales/trombone/g-sharp-major",
+    "destination": "/scales/trombone/a-flat-major",
+    "permanent": true
+  }
+]

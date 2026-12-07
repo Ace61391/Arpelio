@@ -45,6 +45,9 @@ body {
   animation: fadeUp 0.5s ease both;
 }
 
+/* Anchor targets (e.g. /first-five-notes#bb-trumpet) land below the sticky nav (73px) instead of under it. */
+main [id] { scroll-margin-top: 88px; }
+
 /* Print — hide app chrome, fit content to page */
 @media print {
   nav, footer { display: none !important; }
@@ -77,3 +80,12 @@ body {
 }
 @page score { size: letter portrait; margin: 0; }
 @media print { .arpelio-playhead { display: none; } }
+
+/* First five notes: one landscape page (spec §6d). Falls back to portrait in browsers that ignore it. */
+@media print { body:has(.sheet-landscape) { page: firstfive; } }
+@page firstfive { size: letter landscape; margin: 0.5in; }
+
+/* Builder: while a link with ?instrument= loads, hide the empty state and hold the worksheet's space
+   (src/app/builder/page.js, BuilderFallback). */
+#builder-fallback[data-instrument] .builder-steps { display: none; }
+#builder-fallback[data-instrument] { min-height: 100vh; }

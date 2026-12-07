@@ -46,6 +46,29 @@ Clarinet and saxophone charts are not available yet.
 - [Privacy](https://www.arpelio.com/privacy): what the site collects (very little)
 - [Sitemap](https://www.arpelio.com/sitemap.xml)
 
+## Note pages, scale sheets and first five notes
+
+- Note pages: `https://www.arpelio.com/instruments/{instrument}/{note}`, one per
+  charted note (239), for example
+  [/instruments/flute/b-flat-4](https://www.arpelio.com/instruments/flute/b-flat-4)
+  ("How to play B♭ (A♯) on flute"). Each has the fingering diagram, the note on
+  the staff, what it sounds (concert pitch) on band instruments, notes with the
+  same fingering or slide position, alternates and tips where the data has them,
+  and the same concert pitch on the other band instruments. Slugs use one
+  spelling per note (b-flat, e-flat, a-flat, f-sharp; c-sharp on treble-clef
+  instruments, d-flat on trombone, euphonium and tuba); the other spelling
+  redirects.
+- [Scale sheets](https://www.arpelio.com/scales): one-octave major scales, up
+  and down, with the note on the staff and the fingering under every note, one
+  printed page each. All 12 concert major keys for flute, trumpet, French horn,
+  trombone, euphonium and tuba, and 6 keys for soprano recorder.
+  URLs: `/scales/{instrument}` (index) and `/scales/{instrument}/{key}`, for
+  example [/scales/bb-trumpet/b-flat-major](https://www.arpelio.com/scales/bb-trumpet/b-flat-major)
+  (concert B♭ major, written C major).
+- [First five notes](https://www.arpelio.com/first-five-notes): concert B♭, C,
+  D, E♭ and F for flute, trumpet, French horn, trombone, euphonium and tuba, with
+  the note each player reads and its fingering, on one landscape page.
+
 ## Reading the diagrams
 
 - Filled (black) circle or key = pressed or covered

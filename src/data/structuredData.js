@@ -48,3 +48,14 @@ export const SIGHT_READING_APP = {
 
 // A single node as a standalone JSON-LD document.
 export const asJsonLd = node => ({ '@context': 'https://schema.org', ...node });
+
+// BreadcrumbList for a page: items [{ name, href }], Home first, the same steps as the visible breadcrumb.
+export const breadcrumbList = items => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.name,
+    item: item.href === '/' ? SITE_URL : `${SITE_URL}${item.href}`,
+  })),
+});

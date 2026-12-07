@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import ChartLinkFromPath from '@/components/ChartLinkFromPath';
 
 // Next already adds <meta name="robots" content="noindex"> to not-found responses, so no robots key here
 // (it would print a second tag). openGraph/twitter are replaced so the 404 does not inherit the home page's
@@ -26,6 +27,7 @@ export default function NotFound() {
         <p className="text-base text-[#4a5060] mb-10">
           Sorry, we could not find the page you were looking for. It may have been moved or no longer exists.
         </p>
+        <ChartLinkFromPath />
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link href="/" className="bg-accent hover:bg-accent-hover text-white rounded-lg px-6 py-3 text-sm font-bold transition-all">
             Go Home

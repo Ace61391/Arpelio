@@ -31,6 +31,22 @@ const WORKSHEET_TYPES = [
 
 const structuredData = asJsonLd(BUILDER_APP);
 
+// Until the client reads the URL, the static HTML shows the builder with no params. A link such as
+// /builder?instrument=bb-trumpet&mode=fill would then paint the "next steps" empty state and jump when the
+// worksheet appears. This inline script runs before first paint: when the URL names an instrument it marks
+// the fallback so CSS (globals.css) hides the empty state and reserves the panel's space. Plain /builder
+// is unchanged.
+const FALLBACK_SCRIPT = "if(/[?&]instrument=[^&]/.test(location.search))document.getElementById('builder-fallback').setAttribute('data-instrument','')";
+
+function BuilderFallback() {
+  return (
+    <div id="builder-fallback">
+      <script dangerouslySetInnerHTML={{ __html: FALLBACK_SCRIPT }} />
+      <Builder />
+    </div>
+  );
+}
+
 export default function BuilderPage() {
   return (
     <>
@@ -45,7 +61,7 @@ export default function BuilderPage() {
           <p className="text-base text-[#4a5060] mb-8">Create reference charts and quiz worksheets. Everything is free.</p>
         </div>
 
-        <Suspense fallback={<Builder />}>
+        <Suspense fallback={<BuilderFallback />}>
           <BuilderFromUrl />
         </Suspense>
 

@@ -6,6 +6,8 @@
 //   canonicalNoteSlug(70, 'flute')                    -> 'b-flat-4' (the page URL for a pitch)
 //   noteFromSlug(fingerings, 'a-sharp-4', 'flute')    -> { fingering, canonicalSlug: 'b-flat-4', isCanonical: false }
 //   allNoteSlugs(fingerings, 'flute')                 -> canonical slugs, chart order, no duplicates
+//   canonicalSlugForAnySpelling('c-flat-5', fingerings, 'flute') -> 'b-4' (null if not charted)
+//   noteAliasRedirects(fingerings, 'flute')           -> [{ from: 'a-sharp-4', to: 'b-flat-4' }, { from: 'c-flat-5', to: 'b-4' }, ...]
 //   noteTitle(70, 'flute')                            -> { symbol: 'B♭ (A♯)', symbolWithOctave: 'B♭4 (A♯4)', plain: 'B flat' }
 //   spokenNote('Bb4')                                 -> { plain: 'B flat', symbol: 'B♭', ... }
 //
@@ -165,6 +167,50 @@ export function allNoteSlugs(fingerings, instrument) {
     if (seen.has(s)) continue;
     seen.add(s);
     out.push(s);
+  }
+  return out;
+}
+
+/**
+ * The canonical page slug for any spelling of a charted pitch: 'a-sharp-4',
+ * 'c-flat-5', 'e-sharp-4', 'b-sharp-3', 'B-FLAT-4' -> the primary spelling's slug.
+ * null when the slug is not a note or the pitch is not on this chart.
+ */
+export function canonicalSlugForAnySpelling(slug, fingerings, instrument) {
+  return noteFromSlug(fingerings, String(slug ?? '').trim().toLowerCase(), instrument)?.canonicalSlug ?? null;
+}
+
+// White keys that have a single-accidental spelling on another letter:
+// B = C flat (octave above), C = B sharp (octave below), E = F flat, F = E sharp.
+const WHITE_ENHARMONIC_LETTER = { 11: 'C', 0: 'B', 4: 'F', 5: 'E' };
+
+/**
+ * Every other spelling worth redirecting to a chart note's page, for one instrument:
+ * the secondary spelling of each black key (a-sharp-4 -> b-flat-4 on flute) and the
+ * B♯ / C♭ / E♯ / F♭ spellings of charted naturals (c-flat-5 -> b-4, e-sharp-4 -> f-4).
+ * -> [{ from, to }] slugs, in chart order; never from === to, never a duplicate
+ * from, and every to is in allNoteSlugs (so no redirect points at an alias).
+ */
+export function noteAliasRedirects(fingerings, instrument) {
+  const id = idOf(instrument);
+  const canonical = new Set(allNoteSlugs(fingerings, id));
+  const seen = new Set();
+  const out = [];
+  const add = (from, to) => {
+    if (from === to || seen.has(from) || canonical.has(from)) return;
+    seen.add(from);
+    out.push({ from, to });
+  };
+  for (const f of fingerings || []) {
+    const midi = f.note.midi;
+    const to = canonicalNoteSlug(midi, id);
+    const sec = secondaryWritten(midi, id);
+    if (sec) add(noteSlug(sec), to);
+    const letter = WHITE_ENHARMONIC_LETTER[mod(midi, 12)];
+    if (letter) {
+      const sp = spellOnLetter(midi, letter);
+      add(noteSlug(formatNote(sp.step, sp.alter, sp.octave)), to);
+    }
   }
   return out;
 }

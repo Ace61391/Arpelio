@@ -9,7 +9,7 @@ Newest first. Each entry: what was decided, why, how success is measured, and (a
 **Gate.** validate pass (312), tests 58/58, lint 0 errors, build pass with every route static. QA round 1 failed on missing brand in instrument titles; fixed; QA round 2 PASS with no Critical or High. Reviewer PASS on the release diff and on the libraries. Music Specialist PASS on library output (78 scales, 239 notes, zero defects). `origin/main` unchanged since v40. First Load JS within 1 kB of baseline on every route.
 **Known and carried into the next release.** `/builder?instrument=...` paints the empty builder for ~0.1 s before the chosen instrument appears (layout shift 0.164); the URL keeps a stale `instrument` after another is picked in the page; home hero buttons wrap between 640 and 1000 px; three places on `/import` still say "upload".
 **Not acted on (orchestrator's call).** QA noted the home headline still leads with charts and worksheets rather than import. Kept: production import reads MusicXML only, and "fingering chart" is what teachers search for. Revisit when PDF and photo reading is live.
-**Result.** (filled in after the live check)
+**Result.** Deployed about a minute after the push. Live check on https://www.arpelio.com: 16 routes return 200 with one "| Arpelio" per title; canonicals and all 15 sitemap entries are on www and return 200; `/builder` HTML has its h1 and no "Loading builder"; `/sight-reading` and `/import` are linked from server HTML; robots.txt points at the www sitemap; `/instruments/clarinet` and a missing URL return 404 with their own title; `sight_check.mjs` passes against production. No revert needed.
 
 ### D-006: Music Specialist rulings for note pages, scales and the first-five chart
 **Rulings (binding).**

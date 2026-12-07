@@ -52,6 +52,7 @@ let total = 0;
 for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json')).sort()) {
   const inst = file.replace('.json', '');
   const data = JSON.parse(fs.readFileSync(path.join(DATA, file), 'utf8'));
+  if (Array.isArray(data)) continue; // not an instrument: src/data/redirects.json (scripts/generate-redirects.mjs)
   const drawn = new Set(KEYS_BY_INSTRUMENT[inst] || []);
   const modelled = new Set(data.diagram.elements.map((e) => e.id));
   if (inst === 'recorder') ['thumb-half', 'R3-half', 'R4-half'].forEach((k) => modelled.add(k));

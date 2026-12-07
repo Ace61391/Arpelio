@@ -30,6 +30,75 @@ export const RHYTHM_LEVELS = [
   { level: 3, label: '+ eighth-note pairs' },
   { level: 4, label: '+ dotted rhythms' },
 ];
+
+/**
+ * Every rhythm value the generator can put on a rhythm-only sheet: the level that
+ * introduces it and the time signatures it fits in. tests/rhythmLevels.test.mjs sweeps
+ * seeds and checks this table against what generateRhythmSheet actually emits, both
+ * ways. (In 2/4 a half rest fills the bar and is engraved as a whole-bar rest.)
+ */
+export const RHYTHM_VALUES = [
+  { id: 'whole', group: 'note', word: 'whole', level: 1, times: ['4/4'] },
+  { id: 'dotted-half', group: 'note', word: 'dotted half', level: 1, times: ['3/4', '4/4'] },
+  { id: 'half', group: 'note', word: 'half', level: 1, times: ['2/4', '3/4', '4/4'] },
+  { id: 'quarter', group: 'note', word: 'quarter', level: 1, times: ['2/4', '3/4', '4/4'] },
+  { id: 'quarter-rest', group: 'rest', word: 'quarter', level: 2, times: ['2/4', '3/4', '4/4'] },
+  { id: 'half-rest', group: 'rest', word: 'half', level: 2, times: ['3/4', '4/4'] },
+  { id: 'bar-rest', group: 'rest', word: 'whole-bar', level: 2, times: ['2/4'] },
+  { id: 'eighth-pair', group: 'pair', word: 'eighth-note pairs', level: 3, times: ['2/4', '3/4', '4/4'] },
+  { id: 'dotted-quarter-eighth', group: 'pair', word: 'dotted quarter + eighth', level: 4, times: ['2/4', '3/4', '4/4'] },
+];
+
+const listWords = ws => (ws.length < 2 ? ws.join('') : `${ws.slice(0, -1).join(', ')} and ${ws[ws.length - 1]}`);
+
+/** Ids of the rhythm values a rhythm-only sheet can contain at a level and time signature. */
+export function rhythmValuesFor(level, time) {
+  return RHYTHM_VALUES.filter(v => v.level <= level && v.times.includes(time)).map(v => v.id);
+}
+
+/**
+ * Everything a rhythm-only sheet at this level and time can contain, in words:
+ * rhythmLevelDescription(1, '2/4') -> 'Half and quarter notes'
+ * rhythmLevelDescription(4, '4/4') -> 'Whole, dotted half, half and quarter notes; quarter and half rests;
+ *   eighth-note pairs; dotted quarter + eighth'
+ */
+export function rhythmLevelDescription(level, time) {
+  const vs = RHYTHM_VALUES.filter(v => v.level <= level && v.times.includes(time));
+  const words = g => vs.filter(v => v.group === g).map(v => v.word);
+  const parts = [];
+  if (words('note').length) parts.push(`${listWords(words('note'))} notes`);
+  if (words('rest').length) parts.push(`${listWords(words('rest'))} rests`);
+  parts.push(...words('pair'));
+  const s = parts.join('; ');
+  return s[0].toUpperCase() + s.slice(1);
+}
+
+// Labels for rhythm-only use (Product Designer's Release 3 proposal), each naming what
+// its level adds; rhythmAdds is what the label names (bar-rest counts as a half rest).
+// The existing `label` strings are left as they are: the live pitched page shows them.
+const RHYTHM_ONLY_LABELS = {
+  1: ['Whole, half, dotted half, quarter notes', ['whole', 'half', 'dotted-half', 'quarter']],
+  2: ['+ quarter and half rests', ['quarter-rest', 'half-rest']],
+  3: ['+ eighth-note pairs', ['eighth-pair']],
+  4: ['+ dotted quarter and eighth', ['dotted-quarter-eighth']],
+};
+for (const l of RHYTHM_LEVELS) {
+  l.rhythmLabel = RHYTHM_ONLY_LABELS[l.level][0];
+  l.rhythmAdds = RHYTHM_ONLY_LABELS[l.level][1];
+  l.rhythmValues = Object.fromEntries(TIME_SIGNATURES.map(t => [t, rhythmValuesFor(l.level, t)]));
+  l.rhythmDescription = Object.fromEntries(TIME_SIGNATURES.map(t => [t, rhythmLevelDescription(l.level, t)]));
+}
+
+/**
+ * Title of a rhythm-only sheet: rhythmSheetTitle({ rhythm: 2, time: '4/4' }) ->
+ * 'Rhythm Reading: Level 2, 4/4'; with answerKey: '… (Answer Key)'. Level and time
+ * are normalised as generateRhythmSheet does.
+ */
+export function rhythmSheetTitle({ rhythm, time, answerKey = false } = {}) {
+  const level = Math.max(1, Math.min(4, Number(rhythm) || 1));
+  const t = TIME_SIGNATURES.includes(time) ? time : '4/4';
+  return `Rhythm Reading: Level ${level}, ${t}${answerKey ? ' (Answer Key)' : ''}`;
+}
 export const MELODY_MOTION = [
   { leap: 1, label: 'Steps only' },
   { leap: 2, label: 'Steps and skips' },
@@ -135,14 +204,17 @@ const CELLS = [
   { ev: [[2, true]], level: 2, weight: 1.1 },
   { ev: [[4, true]], level: 2, weight: 0.3, on: 'strong' },
   { ev: [[1, false], [1, false]], level: 3, weight: 2.6, beam: true },
-  { ev: [[3, false], [1, false]], level: 4, weight: 1.4 },
+  { ev: [[3, false], [1, false]], level: 4, weight: 1.4, dotted: true },
 ];
 
 const cellLength = c => c.ev.reduce((a, [d]) => a + d, 0);
 
-function allowedAt(cell, pos, barLen) {
+// strict (rhythm-only sheets): in 4/4 a dotted quarter + eighth starts only on beat 1 or 3,
+// so it never hides beat 3. Off for pitched sheets, whose shared codes must not change.
+function allowedAt(cell, pos, barLen, strict = false) {
   const len = cellLength(cell);
   if (pos + len > barLen) return false;
+  if (strict && cell.dotted && barLen === 8 && pos % 4 !== 0) return false;
   if (cell.on === 'downbeat') return pos === 0;
   // half notes on beat 1 or 3 of 4/4 and beat 1 or 2 of 3/4; half rests only where they cannot hide a beat
   if (cell.on === 'strong') return barLen === 8 ? pos % 4 === 0 : barLen === 6 && !cell.ev[0][1] ? pos <= 2 : pos === 0;
@@ -168,11 +240,11 @@ function cadenceBar(random, barLen, level) {
   return bar;
 }
 
-function rhythmBar(random, barLen, level) {
+function rhythmBar(random, barLen, level, strict = false) {
   const out = [];
   let pos = 0;
   while (pos < barLen) {
-    const cells = CELLS.filter(c => c.level <= level && allowedAt(c, pos, barLen));
+    const cells = CELLS.filter(c => c.level <= level && allowedAt(c, pos, barLen, strict));
     const cell = pick(random, cells, c => c.weight);
     cell.ev.forEach(([dur, rest], i) => out.push({
       dur, rest,
@@ -185,13 +257,13 @@ function rhythmBar(random, barLen, level) {
 }
 
 /** Bars of rhythm for one exercise, with phrase-end bars marked. */
-function rhythm(random, { bars, barLen, level }) {
+function rhythm(random, { bars, barLen, level, strict = false }) {
   const out = [];
   for (let b = 0; b < bars; b++) {
     const phraseEnd = (b + 1) % 4 === 0 || b === bars - 1;
     let bar;
     for (let tries = 0; tries < 20; tries++) {
-      bar = phraseEnd ? cadenceBar(random, barLen, level) : rhythmBar(random, barLen, level);
+      bar = phraseEnd ? cadenceBar(random, barLen, level) : rhythmBar(random, barLen, level, strict);
       // whole-bar notes everywhere make a dull exercise; keep at most one per phrase
       const wholeBar = bar.length === 1 && !bar[0].rest;
       const prevWhole = out.length && out[out.length - 1].length === 1;
@@ -362,6 +434,7 @@ function toMusicXml({ title, composer, instrumentName, clef, fifths, time, tempo
  * @param {string}  [o.clef]       'treble' | 'bass'
  */
 export function generateSheet(o) {
+  if (o.rhythmOnly) return generateRhythmSheet(o);
   const notes = [...new Set(o.notes)].sort((a, b) => a - b);
   if (!notes.length) throw new Error('Pick at least one note');
   const time = TIME_SIGNATURES.includes(o.time) ? o.time : '4/4';
@@ -464,4 +537,124 @@ export function presetsFor(instrumentId, chart, beginnerRange) {
   const beginner = chart.filter(c => c.beginner).map(c => c.midi);
   if (beginner.length) out.push({ id: 'beginner', label: 'All beginner notes', notes: beginner });
   return out;
+}
+
+// ---------------------------------------------------------------- rhythm only
+
+/**
+ * The count for each event of a bar, in the common American system: beats are
+ * "1 2 3 4", the eighth after a beat is "+". (No level uses sixteenths, so "e"
+ * and "a" never occur.) Event positions are in eighth notes from the bar start.
+ *   onset:  the syllable the note or rest starts on ('1', '+')
+ *   beat:   the beat number it starts in
+ *   covers: every eighth-note syllable the event lasts through, onset first
+ *           (a half note on 1 covers ['1', '+', '2', '+'])
+ *   beats:  the beats it starts or sustains through, onset beat first (half on 1: ['1', '2'])
+ *   text:   what the student counts (Music Specialist ruling): the onset said aloud,
+ *           every further beat silent in parentheses; a rest's beats all in
+ *           parentheses; "+" only where a note starts.
+ *           half on 1 '1 (2)', dotted quarter '1 (2)' then '+', half rest on 3 '(3) (4)'
+ */
+export function countBar(bar) {
+  const out = [];
+  let pos = 0;
+  for (const e of bar) {
+    const syl = p => (p % 2 === 0 ? String(p / 2 + 1) : '+');
+    const covers = [];
+    for (let p = pos; p < pos + e.dur; p++) covers.push(syl(p));
+    const beats = [];
+    for (let p = pos; p < pos + e.dur; p++) if (p % 2 === 0 || p === pos) { const b = String(Math.floor(p / 2) + 1); if (!beats.includes(b)) beats.push(b); }
+    const onset = syl(pos);
+    out.push({ start: pos, dur: e.dur, rest: Boolean(e.rest), onset, beat: Math.floor(pos / 2) + 1, covers, beats, text: [e.rest ? `(${onset})` : onset, ...beats.slice(1).map(b => `(${b})`)].join(' ') });
+    pos += e.dur;
+  }
+  return out;
+}
+
+function rhythmNoteXml(e, count, showCounts) {
+  // a rest filling the bar is a whole (measure) rest in every time signature
+  const [type, dots] = e.fullBar ? ['whole', 0] : TYPE[e.dur];
+  const parts = ['<note>'];
+  if (e.rest) parts.push(e.fullBar ? '<rest measure="yes"/>' : '<rest/>');
+  else parts.push('<unpitched><display-step>B</display-step><display-octave>4</display-octave></unpitched>');
+  parts.push(`<duration>${e.dur}</duration>`);
+  if (!e.rest) parts.push('<instrument id="P1-I1"/>');
+  parts.push(`<type>${type}</type>${'<dot/>'.repeat(dots)}`);
+  if (!e.rest) parts.push('<stem>up</stem>');
+  if (e.beamStart) parts.push('<beam number="1">begin</beam>');
+  else if (e.beamEnd) parts.push('<beam number="1">end</beam>');
+  if (showCounts) parts.push(`<lyric number="1"><syllabic>single</syllabic><text>${esc(count.text)}</text></lyric>`);
+  parts.push('</note>');
+  return parts.join('');
+}
+
+function toRhythmXml({ title, composer, time, tempo, exercises, showCounts, counts, split = [] }) {
+  const [beats, beatType] = time.split('/');
+  const measures = [];
+  let number = 0;
+  exercises.forEach((ex, xi) => {
+    ex.bars.forEach((bar, bi) => {
+      number++;
+      const m = [`<measure number="${number}">`];
+      // as toMusicXml: a phrase listed in split ("x:p", see phraseOf) is set as 2 + 2 bars
+      const halves = split.includes(`${xi}:${Math.floor(bi / 4)}`);
+      if ((bi === 0 && xi > 0) || (bi > 0 && (bi % 4 === 0 || (halves && bi % 2 === 0)))) m.push('<print new-system="yes"/>');
+      if (number === 1) {
+        m.push(`<attributes><divisions>2</divisions><key><fifths>0</fifths></key><time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time><clef><sign>percussion</sign></clef><staff-details><staff-lines>1</staff-lines></staff-details></attributes>`);
+      }
+      if (bi === 0 && exercises.length > 1) {
+        m.push(`<direction placement="above"><direction-type><words font-weight="bold" font-size="12">${xi + 1}.</words></direction-type></direction>`);
+      }
+      if (number === 1 && tempo) {
+        m.push(`<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${tempo}</per-minute></metronome></direction-type><sound tempo="${tempo}"/></direction>`);
+      }
+      bar.forEach((e, i) => m.push(rhythmNoteXml(e, counts[xi][bi][i], showCounts)));
+      if (bi === ex.bars.length - 1) m.push('<barline location="right"><bar-style>light-heavy</bar-style></barline>');
+      m.push('</measure>');
+      measures.push(m.join(''));
+    });
+  });
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'
+    + '<score-partwise version="4.0">'
+    + `<movement-title>${esc(title)}</movement-title>`
+    + `<identification><creator type="composer">${esc(composer)}</creator><encoding><software>Arpelio sight-reading builder</software></encoding></identification>`
+    + '<part-list><score-part id="P1"><part-name>Rhythm</part-name><score-instrument id="P1-I1"><instrument-name>Rhythm</instrument-name></score-instrument>'
+    + '<midi-instrument id="P1-I1"><midi-channel>10</midi-channel><midi-unpitched>77</midi-unpitched></midi-instrument></score-part></part-list>'
+    + `<part id="P1">${measures.join('')}</part></score-partwise>\n`;
+}
+
+/**
+ * Rhythm-only sheet: the same seeded rhythm engine as generateSheet, on a one-line
+ * percussion staff (unpitched notes), with the counts as data.
+ * Same options as generateSheet minus notes/home/leap/clef (split included: phrases to set
+ * as 2 + 2 bars, which only moves line breaks); plus showCounts (counts as <lyric>s).
+ * -> { xml, exercises, counts, seed, barLen, rhythmOnly: true }
+ *    counts[exercise][bar][event] = countBar(...) entries.
+ */
+export function generateRhythmSheet(o) {
+  const time = TIME_SIGNATURES.includes(o.time) ? o.time : '4/4';
+  const barLen = Number(time.split('/')[0]) * 2;
+  const bars = Math.max(1, Math.min(32, o.bars || 8));
+  const count = Math.max(1, Math.min(12, o.exercises || 1));
+  const level = Math.max(1, Math.min(4, o.rhythm || 1));
+  const seed = o.seed || newSeedCode();
+  // 'rhythm' in the hash: a code gives a different (but repeatable) sheet in this mode
+  const random = prng(hashString(['rhythm', seed, time, bars, count, level].join('|')));
+  const exercises = [];
+  for (let x = 0; x < count; x++) {
+    const bar = rhythm(random, { bars, barLen, level, strict: true });
+    let start = 0;
+    for (const e of bar.flat()) { e.start = start; start += e.dur; }
+    for (const b of bar) if (b.length === 1 && b[0].rest) b[0].fullBar = true;
+    exercises.push({ bars: bar });
+  }
+  const counts = exercises.map(ex => ex.bars.map(countBar));
+  const xml = toRhythmXml({
+    title: o.title || 'Rhythm Reading',
+    composer: o.composer || `Sheet ${seed}`,
+    time, tempo: o.tempo, exercises, counts,
+    showCounts: Boolean(o.showCounts),
+    split: o.split || [],
+  });
+  return { xml, exercises, counts, seed, barLen, rhythmOnly: true };
 }

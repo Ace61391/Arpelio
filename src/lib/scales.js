@@ -6,6 +6,8 @@
 //   scaleFor(instrumentMeta, fingerings, 'b-flat-major')     -> written scale or null
 //   scaleMusicXML(scale, { title })                          -> MusicXML string
 //   availableScales(instrumentMeta, fingerings)              -> keys offered for this instrument
+//   keySignatureWords(-2)                                    -> '2 flats (B♭, E♭)' (also on every key as .signatureWords)
+//   scaleKeyAliasRedirects(instrumentMeta, fingerings)       -> [{ from: 'f-sharp-major', to: 'g-flat-major' }, ...]
 //
 // instrumentMeta is the `instrument` block of src/data/<id>.json (its `id` picks
 // the octave floor and the note-page spelling), fingerings its list.
@@ -23,12 +25,30 @@ const SLUGACC = { '-1': '-flat', 0: '', 1: '-sharp' };
 const ACC_SYMBOL = { '-2': '𝄫', '-1': '♭', 0: '', 1: '♯', 2: '𝄪' };
 const mod = (a, n) => ((a % n) + n) % n;
 
+// Standard order of sharps and flats in a key signature.
+export const ORDER_OF_SHARPS = ['F♯', 'C♯', 'G♯', 'D♯', 'A♯', 'E♯', 'B♯'];
+export const ORDER_OF_FLATS = ['B♭', 'E♭', 'A♭', 'D♭', 'G♭', 'C♭', 'F♭'];
+
+/**
+ * A key signature in words, from its fifths (-7..7):
+ *   0 -> 'no sharps or flats', 1 -> '1 sharp (F♯)', -2 -> '2 flats (B♭, E♭)'.
+ */
+export function keySignatureWords(fifths) {
+  const f = Number(fifths) || 0;
+  if (!Number.isInteger(f) || f < -7 || f > 7) throw new RangeError(`Not a key signature (fifths -7..7): ${fifths}`);
+  if (!f) return 'no sharps or flats';
+  const n = Math.abs(f);
+  const list = (f > 0 ? ORDER_OF_SHARPS : ORDER_OF_FLATS).slice(0, n).join(', ');
+  return `${n} ${f > 0 ? 'sharp' : 'flat'}${n === 1 ? '' : 's'} (${list})`;
+}
+
 const keyInfo = (step, alter, fifths, extra = {}) => ({
   tonic: formatNote(step, alter),
   name: `${step}${SYMBOL[alter]} major`,
   plain: `${step}${WORD[alter]} major`,
   slug: `${step.toLowerCase()}${SLUGACC[alter]}-major`,
   fifths,
+  signatureWords: keySignatureWords(fifths),
   ...extra,
 });
 
@@ -37,7 +57,7 @@ export const CONCERT_MAJOR_KEYS = [
   keyInfo('B', -1, -2), keyInfo('E', -1, -3), keyInfo('F', 0, -1), keyInfo('A', -1, -4),
   keyInfo('C', 0, 0), keyInfo('G', 0, 1), keyInfo('D', -1, -5), keyInfo('D', 0, 2),
   keyInfo('A', 0, 3), keyInfo('E', 0, 4), keyInfo('B', 0, 5),
-  keyInfo('G', -1, -6, { alias: { tonic: 'F#', name: 'F♯ major', plain: 'F sharp major', slug: 'f-sharp-major', fifths: 6 } }),
+  keyInfo('G', -1, -6, { alias: { tonic: 'F#', name: 'F♯ major', plain: 'F sharp major', slug: 'f-sharp-major', fifths: 6, signatureWords: keySignatureWords(6) } }),
 ];
 
 /**
@@ -74,11 +94,11 @@ export const SCALE_FLOORS = {
   clarinet: 'E3', saxophone: 'Bb3',
 };
 
-// Recorder offers only these keys (Music Specialist ruling, round 2). Bb and A go
-// above D5 and carry a warning.
+// Recorder offers only these keys (Music Specialist ruling, round 2). Every key that
+// goes above D5 (G, F, Bb, A) carries a warning.
 const RECORDER_PINCH = 'Goes above D5: the high notes need the pinched thumb hole.';
 export const RECORDER_KEYS = {
-  'c-major': null, 'g-major': null, 'f-major': null, 'd-major': null,
+  'c-major': null, 'g-major': RECORDER_PINCH, 'f-major': RECORDER_PINCH, 'd-major': null,
   'b-flat-major': RECORDER_PINCH, 'a-major': RECORDER_PINCH,
 };
 
@@ -246,4 +266,35 @@ export function scaleMusicXML(scale, { title, composer = '', instrumentName = ''
     + `<identification>${composer ? `<creator type="composer">${xmlText(composer)}</creator>` : ''}<encoding><software>Arpelio scales</software></encoding></identification>`
     + `<part-list><score-part id="P1"><part-name>${xmlText(instrumentName)}</part-name></score-part></part-list>`
     + `<part id="P1">${xml}</part></score-partwise>\n`;
+}
+
+// ---------------------------------------------------------------- key aliases
+
+/**
+ * Other spellings a teacher might type for a concert key, alias slug -> key slug.
+ * F♯ major is a real alternative (same notes as G♭ major); the others are the
+ * sharp names of the flat keys (A♯ major and friends are theoretical keys, but
+ * they are what someone types who thinks of B♭ as A♯).
+ */
+export const SCALE_KEY_ALIASES = {
+  'f-sharp-major': 'g-flat-major',
+  'a-sharp-major': 'b-flat-major',
+  'd-sharp-major': 'e-flat-major',
+  'g-sharp-major': 'a-flat-major',
+  'c-sharp-major': 'd-flat-major',
+};
+
+/**
+ * Redirects for key slug aliases, only for keys this instrument offers
+ * (availableScales): [{ from: 'f-sharp-major', to: 'g-flat-major' }, ...], in
+ * CONCERT_MAJOR_KEYS order. Prefix with /scales/<instrument>/ for a URL.
+ */
+export function scaleKeyAliasRedirects(instrumentMeta, fingerings) {
+  const offered = new Set(availableScales(instrumentMeta, fingerings).map(s => s.concertKey.slug));
+  const out = [];
+  for (const k of CONCERT_MAJOR_KEYS) {
+    if (!offered.has(k.slug)) continue;
+    for (const [from, to] of Object.entries(SCALE_KEY_ALIASES)) if (to === k.slug && from !== to) out.push({ from, to });
+  }
+  return out;
 }

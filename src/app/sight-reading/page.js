@@ -98,7 +98,7 @@ export default function SightReadingPage() {
   // load settings from the link (or defaults)
   useEffect(() => {
     const u = readUrl();
-    const id = u.inst && getInstrumentData(u.inst) ? u.inst : 'recorder';
+    const id = u.inst && getInstrumentData(u.inst) && !getInstrument(u.inst)?.hidden ? u.inst : 'recorder';
     const c = chartFor(id);
     const playable = new Set(c.notes.map(n => n.midi));
     const fromUrl = (u.notes || []).filter(m => playable.has(m));

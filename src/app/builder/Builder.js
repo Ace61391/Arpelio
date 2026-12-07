@@ -1,6 +1,6 @@
 'use client';
-import { useState, useMemo, useEffect } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useMemo, useEffect, useRef } from 'react';
+import { useSearchParams } from 'next/navigation';
 import StaffNote from '@/components/StaffNote';
 import FingeringDiagram from '@/components/FingeringDiagram';
 import { INSTRUMENTS, getInstrument } from '@/data/instruments';
@@ -27,20 +27,29 @@ function normalizeMode(raw) {
 
 const isVisibleInstrument = q => INSTRUMENTS.some(i => i.id === q && !i.hidden);
 
-// Reads ?mode= and ?instrument= and hands them to the builder. useSearchParams() makes the static prerender
+// ?notes= is a comma-separated list of chart written names (as in the data, e.g. A#4,B4; '#' sent as %23).
+// Names not on the chosen instrument's chart are ignored; if none is left, the usual default selection applies.
+const parseNotesParam = raw => (raw ? raw.split(',').map(s => s.trim()).filter(Boolean) : null);
+
+// A search string in one canonical encoding, so the live URL (commas raw or as %2C) compares with useSearchParams().
+const normQuery = s => new URLSearchParams(s).toString();
+
+// Reads ?mode=, ?instrument= and ?notes= and hands them to the builder. useSearchParams() makes the static prerender
 // stop at the nearest <Suspense>; page.js uses <Builder /> with no params as that boundary's fallback, so the
 // static HTML still has the instrument picker rather than a "Loading" line. /builder stays a static route.
 export function BuilderFromUrl() {
   const searchParams = useSearchParams();
-  return <Builder modeParam={searchParams.get('mode')} instrumentParam={searchParams.get('instrument')} />;
+  return <Builder query={searchParams.toString()} modeParam={searchParams.get('mode')} instrumentParam={searchParams.get('instrument')} notesParam={searchParams.get('notes')} />;
 }
 
 // The interactive builder.
-export default function Builder({ modeParam = null, instrumentParam = null }) {
-  const router = useRouter();
+// query: the URL's search string (BuilderFromUrl only). The Suspense fallback has none and never touches the URL.
+export default function Builder({ query = null, modeParam = null, instrumentParam = null, notesParam = null }) {
   const [instrumentId, setInstrumentId] = useState(() => (isVisibleInstrument(instrumentParam) ? instrumentParam : ''));
   const [mode, setMode] = useState(() => normalizeMode(modeParam));
   const [selectedNotes, setSelectedNotes] = useState(new Set());
+  // The instrument the current selection was started for: the URL is only synced once they agree.
+  const [selectionFor, setSelectionFor] = useState('');
   const [title, setTitle] = useState('');
   const [schoolName, setSchoolName] = useState('');
   const [showAnswerKey, setShowAnswerKey] = useState(false);
@@ -67,26 +76,64 @@ export default function Builder({ modeParam = null, instrumentParam = null }) {
 
   // The selection belongs to the instrument. It starts on the beginner notes and is only reset when the
   // instrument changes — never when the worksheet type, title or answer key changes.
+  // A ?notes= list from a link (note and scale pages) replaces that starting selection for the instrument in the URL.
+  const urlNotes = useMemo(() => {
+    const names = parseNotesParam(notesParam);
+    if (!names || instrumentId !== instrumentParam) return null;
+    const known = new Set(fingerings.map(f => f.note.written));
+    const hit = names.filter(n => known.has(n));
+    return hit.length ? hit : null;
+  }, [notesParam, instrumentParam, instrumentId, fingerings]);
+
+  const defaultNotes = beginnerIds.length ? beginnerIds : fingerings.map(f => f.note.written);
   useEffect(() => {
+    setSelectionFor(instrumentId);
     if (!instrumentId) { setSelectedNotes(new Set()); return; }
-    setSelectedNotes(new Set(beginnerIds.length ? beginnerIds : fingerings.map(f => f.note.written)));
+    if (urlNotes) { setSelectedNotes(new Set(urlNotes)); return; }
+    setSelectedNotes(new Set(defaultNotes));
   }, [instrumentId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Links such as /builder?mode=fill reach this page without remounting it; follow them, and keep the notes.
-  // chooseMode keeps ?mode= in step with the in-page buttons, so a nav link to the mode that was in the URL
-  // still changes something after the user switched type here.
-  useEffect(() => { if (modeParam) setMode(normalizeMode(modeParam)); }, [modeParam]);
+  // The URL is a mirror of what is shown. Two effects, one per direction:
+  //  - read: a link to /builder?... (nav mode links, note and scale pages) reaches this page without
+  //    remounting it; follow its ?mode=, ?instrument= and ?notes=, and keep anything it does not name.
+  //  - write: after every change, describe the worksheet in the URL with history.replaceState (no
+  //    navigation, no RSC fetch, no history entry; Next 14 reflects it in useSearchParams).
+  // The reader ignores the echo of its own writes (lastWritten) and stale updates that land after the URL
+  // has moved on (query !== the live URL), so a fast second change is never overwritten by the first.
+  const lastWritten = useRef(null);
+  const [syncTick, setSyncTick] = useState(0);
   useEffect(() => {
+    if (query == null) return;
+    const live = normQuery(window.location.search);
+    if (query !== live || query === lastWritten.current) return;
+    if (modeParam) setMode(normalizeMode(modeParam));
     if (instrumentParam && isVisibleInstrument(instrumentParam)) setInstrumentId(instrumentParam);
-  }, [instrumentParam]);
+    if (urlNotes) setSelectedNotes(new Set(urlNotes));
+    setSyncTick(t => t + 1); // rewrite the URL even when the link changed nothing shown (e.g. it dropped ?instrument=)
+  }, [query]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // In-page worksheet-type buttons: update the URL in place (no history entry, no scroll), keeping ?instrument=.
-  const chooseMode = (id) => {
-    setMode(id);
+  // ?instrument= is the instrument shown, ?mode= the worksheet type (written once one is chosen or the URL
+  // named one, so ?mode=quiz and ?mode=bogus are normalised), ?notes= the selection when it is not the
+  // instrument's default (chart written names, in chart order).
+  useEffect(() => {
+    if (query == null) return;
+    if (instrumentId && selectionFor !== instrumentId) return; // selection not started for this instrument yet
     const q = new URLSearchParams(window.location.search);
-    q.set('mode', id);
-    router.replace(`/builder?${q.toString()}`, { scroll: false });
-  };
+    const names = fingerings.filter(f => selectedNotes.has(f.note.written)).map(f => f.note.written);
+    const isDefault = names.length === defaultNotes.length && defaultNotes.every(n => selectedNotes.has(n));
+    const set = (k, v) => (v ? q.set(k, v) : q.delete(k));
+    set('instrument', instrumentId || null);
+    set('mode', mode !== 'reference' || q.has('mode') ? mode : null);
+    set('notes', !instrumentId || isDefault || !names.length ? null : names.join(','));
+    const next = q.toString();
+    lastWritten.current = next; // what the state says, whether or not the URL already does
+    if (next === normQuery(window.location.search)) return;
+    // Commas stay readable in the address bar (?notes=C5,D5,E5); '#' is still sent as %23.
+    window.history.replaceState(null, '', next ? `/builder?${next.replace(/%2C/gi, ',')}` : '/builder');
+  }, [instrumentId, selectionFor, selectedNotes, mode, syncTick]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // In-page worksheet-type buttons; the write effect puts the type in the URL.
+  const chooseMode = (id) => setMode(id);
 
   const setGroup = (ids, on) => {
     setSelectedNotes(prev => {
@@ -153,7 +200,7 @@ export default function Builder({ modeParam = null, instrumentParam = null }) {
 
           {/* Before an instrument is picked, show what comes next so the page does not read as empty */}
           {!instrumentId && (
-            <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-sm" aria-label="Next steps">
+            <ol className="builder-steps grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-sm" aria-label="Next steps">
               {[
                 ['2', 'Choose a worksheet type', 'Reference chart, identify-the-note quiz, or fill-the-chart quiz.'],
                 ['3', 'Select notes', 'Start from beginner notes or one octave, then untick what you have not taught.'],

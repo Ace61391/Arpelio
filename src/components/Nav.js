@@ -40,6 +40,9 @@ export default function Nav() {
         <Link href="/instruments" className={linkCls(pathname?.startsWith('/instruments'))}>
           Fingering charts
         </Link>
+        <Link href="/scales" className={`hidden md:inline ${linkCls(pathname?.startsWith('/scales'))}`}>
+          Scales
+        </Link>
 
         {/* Worksheet builder — the primary tool, with its three types one click away */}
         {/* The links are always in the HTML so crawlers can follow them; when closed the panel is display:none
@@ -47,7 +50,7 @@ export default function Nav() {
         <div className="relative" ref={menuRef} onKeyDown={onMenuKeyDown}>
           <button type="button"
             onClick={() => setToolsOpen(o => !o)}
-            className={`flex items-center gap-1 ${linkCls(['/builder', '/import', '/sight-reading'].some(p => pathname?.startsWith(p)))}`}
+            className={`flex items-center gap-1 ${linkCls(['/builder', '/import', '/sight-reading', '/first-five-notes'].some(p => pathname?.startsWith(p)))}`}
             aria-expanded={toolsOpen} aria-controls="nav-tools-menu">
             Worksheets
             <span aria-hidden="true" className={`text-[10px] transition-transform ${toolsOpen ? 'rotate-180' : ''}`}>▾</span>
@@ -77,6 +80,16 @@ export default function Nav() {
                   <span className="text-[10px] font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-1.5 py-0.5">Beta</span>
                 </div>
                 <div className="text-xs text-[#7a8294]">Fresh exercises from the notes students know</div>
+              </Link>
+              <div className="border-t border-[#eef0f4] my-1.5" />
+              <div className="px-3 pt-1 pb-0.5 text-[10px] font-bold uppercase tracking-wide text-[#7a8294]">Printable sheets</div>
+              <Link href="/scales" className="block px-3 py-2.5 rounded-lg hover:bg-[#f8f9fb] transition-colors">
+                <div className="text-sm font-semibold text-[#1a1d23]">Scale sheets</div>
+                <div className="text-xs text-[#7a8294]">12 concert scales with fingerings</div>
+              </Link>
+              <Link href="/first-five-notes" className="block px-3 py-2.5 rounded-lg hover:bg-[#f8f9fb] transition-colors">
+                <div className="text-sm font-semibold text-[#1a1d23]">First five notes</div>
+                <div className="text-xs text-[#7a8294]">Concert B♭ to F for brass and flute</div>
               </Link>
           </div>
         </div>

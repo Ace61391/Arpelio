@@ -2,12 +2,14 @@
 // column under every note.
 //
 //   setupEngraving(osmd, instrumentId, fingerings, display)   before render
-//   engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName, fingerings, display })
+//   engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName, fingerings, display, footnote })
 //     -> { total, matched, pages, notes }
 //
 // display (optional) fades the support for sight-reading practice:
 //   hints: 'all' (a column under every note), 'first' (only the first time each
 //          note appears), 'none';  names: note name above each note (default true).
+//   marks: false -> no per-note marks at all (rhythm sheets: no name, column or red n/a).
+// footnote (optional): one line centred at the foot of every page, e.g. how to read the counts.
 //
 // Layout follows standard part-preparation practice (MOLA guidelines; Gould,
 // "Behind Bars"): a 9 mm staff (parts use at least 7 mm; students read larger),
@@ -16,7 +18,8 @@
 // pages. The fingering rows are part of the engraving, so nothing may collide:
 // see qa/js/engraving_lint.mjs, which checks every page for overlaps.
 
-import { fingeringColumnHeight, fingeringColumnSVG, fingeringColumnCentre } from '@/lib/fingeringColumn';
+// relative path (same module as '@/lib/fingeringColumn') so plain node can import this file for tests
+import { fingeringColumnHeight, fingeringColumnSVG, fingeringColumnCentre } from './fingeringColumn.js';
 
 const PAGE_WIDTH_IN = 8.5;
 const ZOOM = 0.7;                 // OSMD default staff space x 0.7 -> 9 mm staff on Letter
@@ -39,6 +42,16 @@ function minColumnPitch() {
 
 const DEFAULT_DISPLAY = { hints: 'all', names: true };
 
+/**
+ * display with defaults filled in. marks: false (rhythm sheets) means no per-note
+ * marks at all: no note names, no columns and no red "n/a" for notes without a
+ * fingering; layout then reserves no fingering row (as hints 'none', names false).
+ */
+export function resolveDisplay(display) {
+  const d = { ...DEFAULT_DISPLAY, ...display };
+  return d.marks === false ? { ...d, hints: 'none', names: false } : d;
+}
+
 /** Height of the row drawn under each system (note names + fingering columns). */
 function blockHeight(instrumentId, fingerings, { hints, names }) {
   return (names ? LABEL_H : 0) + (hints === 'none' ? 0 : fingeringColumnHeight(instrumentId, COLUMN_W, fingerings));
@@ -48,7 +61,7 @@ function blockHeight(instrumentId, fingerings, { hints, names }) {
 export function setupEngraving(osmd, instrumentId, fingerings = [], display = DEFAULT_DISPLAY) {
   osmd.zoom = ZOOM;
   const upi = 96 / PAGE_WIDTH_IN; // page width in units is 672 px / (10 * 0.7) = 96
-  const blockUnits = blockHeight(instrumentId, fingerings, { ...DEFAULT_DISPLAY, ...display }) / UNIT;
+  const blockUnits = blockHeight(instrumentId, fingerings, resolveDisplay(display)) / UNIT;
   const r = osmd.EngravingRules;
   r.MinNoteDistance = Math.max(r.MinNoteDistance || 2, (minColumnPitch() + 4) / UNIT);
   // room under every system for its fingering row, plus slurs/ledger notes OSMD's skyline misses
@@ -199,9 +212,33 @@ function drawPageHeaders(osmd, svgs, title, instrumentName) {
   });
 }
 
-/** Render, space so no two columns touch, then draw columns and page headers. */
-export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName, fingerings = [], display = DEFAULT_DISPLAY }) {
-  const { hints, names } = { ...DEFAULT_DISPLAY, ...display };
+/**
+ * The footnote line for one page (SVG markup): centred, 0.3 in above the bottom
+ * edge, about 8 pt, in the running header's font. width/height: the page SVG's
+ * viewBox; upi: OSMD units per inch.
+ */
+export function footnoteSVG(text, { width, height, upi }) {
+  const y = height - 0.3 * upi * UNIT;
+  return `<g class="arpelio-footnote"><text x="${(width / 2).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${(8 * S).toFixed(1)}" fill="#4a5060" font-family="Georgia, 'Times New Roman', serif">${esc(text)}</text></g>`;
+}
+
+/** The footnote on every page (inside the page SVG, so it prints on the same sheet). */
+function drawFootnotes(osmd, svgs, text) {
+  const upi = unitsPerInch(osmd);
+  for (const svg of svgs) {
+    const vb = svg.viewBox.baseVal;
+    overlayLayer(svg).insertAdjacentHTML('beforeend', footnoteSVG(text, { width: vb.width, height: vb.height, upi }));
+  }
+}
+
+/**
+ * Render, space so no two columns touch, then draw columns and page headers.
+ * Optional, off by default: display.marks === false (no per-note marks; fingeringFor
+ * may then be omitted) and footnote (a line at the foot of every page).
+ */
+export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, instrumentName, fingerings = [], display = DEFAULT_DISPLAY, footnote = '' }) {
+  const { hints, names, marks } = resolveDisplay(display);
+  const fingeringOf = fingeringFor || (() => null);
   const blockH = blockHeight(instrumentId, fingerings, { hints, names });
   // which notes get a column: every note, or only the first time each pitch appears
   const seen = new Set();
@@ -222,7 +259,7 @@ export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, ins
   const extent = new Map();
   const extentOf = o => {
     if (!extent.has(o.writtenNote)) {
-      const f = hints === 'none' ? null : fingeringFor(o.writtenNote);
+      const f = hints === 'none' ? null : fingeringOf(o.writtenNote);
       extent.set(o.writtenNote, f ? fingeringColumnSVG(instrumentId, f.primary.elements, COLUMN_W) : { left: pitch / 2, right: pitch / 2 });
     }
     return extent.get(o.writtenNote);
@@ -255,14 +292,15 @@ export function engraveFingerings(osmd, { instrumentId, fingeringFor, title, ins
 
   let matched = 0;
   for (const o of notes) {
-    const fingering = fingeringFor(o.writtenNote);
+    const fingering = fingeringOf(o.writtenNote);
     if (fingering) matched++;
-    drawColumn(overlayLayer(o.svg), o, instrumentId, fingering, { column: columnFor(o), names });
+    if (marks !== false) drawColumn(overlayLayer(o.svg), o, instrumentId, fingering, { column: columnFor(o), names });
   }
   const svgs = [...osmd.container.querySelectorAll(':scope svg')].filter(s => !s.parentElement.closest('svg'));
   // The first system is never numbered (it is bar 1, or a pickup "bar 0").
   svgs[0]?.querySelector('.measure-number')?.remove();
   drawPageHeaders(osmd, svgs, title, instrumentName);
+  if (footnote) drawFootnotes(osmd, svgs, footnote);
   return {
     total: notes.length, matched, pages: svgs.length,
     // where each note sits, in order, for a playback highlight

@@ -110,15 +110,17 @@ export default function Home() {
         <p className="text-sm text-[#7a8294] mb-9">
           No account, nothing to install, no limit on how much you print.
         </p>
-        {/* Phones: two equal full-width buttons stacked; sm and up: side by side. The third item is a text link. */}
-        <div className="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center max-w-[420px] sm:max-w-none mx-auto">
-          <Link href="/builder" className="w-full sm:w-auto text-center bg-accent hover:bg-accent-hover text-white rounded-lg px-8 py-3.5 text-base font-bold transition-all shadow-[0_4px_14px_rgba(79,109,245,0.3)] hover:-translate-y-0.5">
+        {/* Phones: two equal full-width buttons stacked; sm and up: side by side, never wrapping inside a button.
+            Both buttons have a 1px border (transparent on the filled one) so they are the same height. The third
+            item is a text link that drops to its own line when the row is too narrow (about 640–900px). */}
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 justify-center items-stretch sm:items-center max-w-[420px] sm:max-w-none mx-auto">
+          <Link href="/builder" className="w-full sm:w-auto whitespace-nowrap text-center bg-accent hover:bg-accent-hover text-white border border-transparent rounded-lg px-6 md:px-8 py-3.5 text-base font-bold transition-all shadow-[0_4px_14px_rgba(79,109,245,0.3)] hover:-translate-y-0.5">
             Build a worksheet
           </Link>
-          <Link href="/import" className="w-full sm:w-auto text-center bg-white text-accent border border-accent hover:bg-accent-light rounded-lg px-8 py-3.5 text-base font-bold transition-all">
+          <Link href="/import" className="w-full sm:w-auto whitespace-nowrap text-center bg-white text-accent border border-accent hover:bg-accent-light rounded-lg px-6 md:px-8 py-3.5 text-base font-bold transition-all">
             Add fingerings to your music
           </Link>
-          <Link href="/instruments" className="text-center text-[#4a5060] hover:text-accent px-4 py-3.5 text-base font-semibold transition-all underline underline-offset-4 decoration-[#d0d4dc] hover:decoration-accent">
+          <Link href="/instruments" className="whitespace-nowrap text-center text-[#4a5060] hover:text-accent px-4 py-3.5 text-base font-semibold transition-all underline underline-offset-4 decoration-[#d0d4dc] hover:decoration-accent">
             or browse the fingering charts
           </Link>
         </div>
@@ -198,6 +200,15 @@ export default function Home() {
           {/* One grid for all instruments: 4 + 3 on desktop, no orphaned rows */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {visible.map(inst => <InstrumentCard key={inst.id} inst={inst} />)}
+          </div>
+
+          <div className="flex flex-wrap gap-3 justify-center mt-6">
+            <Link href="/scales" className="whitespace-nowrap border border-accent text-accent rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-accent-light transition-colors">
+              Concert scale sheets
+            </Link>
+            <Link href="/first-five-notes" className="whitespace-nowrap border border-accent text-accent rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-accent-light transition-colors">
+              First five notes for beginning band
+            </Link>
           </div>
 
           <p className="text-sm text-[#7a8294] text-center mt-8">

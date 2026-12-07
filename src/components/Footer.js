@@ -14,6 +14,8 @@ export default function Footer() {
         <div className="flex gap-8 flex-wrap">
           {[
             { label: 'Fingering charts', href: '/instruments' },
+            { label: 'Scale sheets', href: '/scales' },
+            { label: 'First five notes', href: '/first-five-notes' },
             { label: 'Worksheet builder', href: '/builder' },
             { label: 'Score import', href: '/import' },
             { label: 'Sight-reading builder', href: '/sight-reading' },

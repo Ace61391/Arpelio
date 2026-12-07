@@ -3,6 +3,7 @@
 //
 //   concertNoteRow('Bb', instruments)          -> { concert, cells: [{ id, written: 'C4', fingering, ... }] }
 //   concertChart(FIRST_FIVE_CONCERT, instruments) -> { notes, instruments, rows, byInstrument }
+//   sameConcertPitchOn(meta, fingering, instruments) -> { concert, others: [{ id, written: 'F4', slug, ... }] }
 //
 // instruments: [{ id, name, shortName, hidden, instrument, fingerings }], i.e. each
 // INSTRUMENTS entry (src/data/instruments.js) spread together with
@@ -19,7 +20,7 @@
 // Specialist ruling, recorder (not a band instrument).
 
 import { chooseInterval, transposePitch, parseNoteName } from './instrumentPart.js';
-import { spokenNote, formatNote, spellOnLetter, parsePitchName, canonicalNoteSlug, noteTitle } from './noteSlug.js';
+import { spokenNote, formatNote, spellOnLetter, parsePitchName, canonicalNoteSlug, noteTitle, parseNote, primaryWritten } from './noteSlug.js';
 import { scaleFor, SCALE_FLOORS } from './scales.js';
 
 export const FIRST_FIVE_CONCERT = ['Bb', 'C', 'D', 'Eb', 'F'];
@@ -140,4 +141,63 @@ export function concertChart(names = FIRST_FIVE_CONCERT, instruments, opts = {})
     rows,
     byInstrument: list.map((inst, i) => ({ id: inst.id, name: inst.name, shortName: inst.shortName, cells: rows.map(r => r.cells[i]) })),
   };
+}
+
+// ---------------------------------------------------------------- same concert pitch
+
+/**
+ * Concert spelling of a written note by moving letters (trumpet down a major
+ * second, horn down a perfect fifth). Same rule as noteFacts.concertSpelling
+ * (tests/concertChart.test.mjs checks they agree on every chart note); kept here
+ * so this file does not import noteFacts, which imports this file.
+ */
+export function concertSpellingOf(written, concertPitchOffset) {
+  const off = concertPitchOffset || 0;
+  if (!off) return written;
+  const p = parseNote(written);
+  const { dia } = chooseInterval(0, off);
+  const t = transposePitch({ step: p.step, alter: p.alter, octave: p.octave }, dia, off);
+  return formatNote(t.step, t.alter, t.octave);
+}
+
+// A soprano recorder sounds an octave above written (Music Specialist ruling,
+// round 2). Used only when a caller asks for recorder with includeNonBand.
+const RECORDER_SOUNDING_OFFSET = 12;
+
+/**
+ * "Concert B♭3 on other band instruments": for a chart note on one instrument, the
+ * chart entry on every OTHER instrument that sounds exactly the same concert pitch
+ * (same octave). Hidden instruments are skipped; recorder is skipped unless
+ * opts.includeNonBand (then matched at soprano sounding pitch); instruments that
+ * cannot play the pitch are left out. instruments: as for concertNoteRow.
+ * -> { concert: { midi, written: 'Bb3', spoken } | null,
+ *      others: [{ id, name, shortName, written (that instrument's primary spelling),
+ *                 slug (canonical), title, fingeringText, fingering }] }
+ * Recorder as the source gives { concert: null, others: [] } (no sounding statement).
+ */
+export function sameConcertPitchOn(instrumentMeta, fingering, instruments, opts = {}) {
+  const meta = instrumentMeta || {};
+  const id = meta.id;
+  if (!fingering || id === 'recorder') return { concert: null, others: [] };
+  const offset = meta.concert_pitch_offset || 0;
+  const midi = fingering.note.midi + offset;
+  const written = concertSpellingOf(primaryWritten(fingering.note.midi, id), offset);
+  const others = visible(instruments, opts).filter(inst => inst.id !== id).map(inst => {
+    const m = inst.instrument || {};
+    const oid = inst.id || m.id;
+    const off = oid === 'recorder' ? RECORDER_SOUNDING_OFFSET : (m.concert_pitch_offset || 0);
+    const f = (inst.fingerings || []).find(x => x.note.midi + off === midi);
+    if (!f) return null;
+    return {
+      id: oid,
+      name: inst.name || m.name,
+      shortName: inst.shortName || inst.name || m.name,
+      written: primaryWritten(f.note.midi, oid),
+      slug: canonicalNoteSlug(f.note.midi, oid),
+      title: noteTitle(f.note.midi, oid),
+      fingeringText: f.primary?.text_notation ?? null,
+      fingering: f,
+    };
+  }).filter(Boolean);
+  return { concert: { midi, written, spoken: spokenNote(written) }, others };
 }

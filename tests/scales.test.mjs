@@ -84,13 +84,13 @@ test('a scale whose floor octave is not on the chart is not offered', () => {
   assert.equal(scale('bb-trumpet', 'h-major'), null);
 });
 
-test('recorder: C G F D offered, Bb and A with a pinched-thumb warning, others not offered', () => {
+test('recorder: C G F D Bb A offered, those above D5 (G F Bb A) with a pinched-thumb warning, others not offered', () => {
   const d = data('recorder');
   const av = availableScales(d.instrument, d.fingerings);
   assert.deepEqual(av.map(a => a.concertKey.slug).sort(), ['a-major', 'b-flat-major', 'c-major', 'd-major', 'f-major', 'g-major']);
   for (const a of av) {
     const warned = a.warnings.some(w => w.type === 'recorder-pinch');
-    assert.equal(warned, ['b-flat-major', 'a-major'].includes(a.concertKey.slug), a.concertKey.slug);
+    assert.equal(warned, ['g-major', 'f-major', 'b-flat-major', 'a-major'].includes(a.concertKey.slug), a.concertKey.slug);
   }
   assert.match(av.find(a => a.concertKey.slug === 'b-flat-major').warnings[0].text, /D5.*pinched thumb/);
   for (const k of ['e-flat-major', 'a-flat-major', 'd-flat-major', 'e-major', 'b-major', 'g-flat-major']) assert.equal(scaleFor(d.instrument, d.fingerings, k), null, k);

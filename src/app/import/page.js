@@ -249,7 +249,7 @@ export default function ImportPage() {
             Score Import: Add Fingerings to Your Sheet Music
           </h1>
           <p className="text-sm text-[#4a5060]">
-            Upload a concert-pitch score. We transpose it for your instrument and print fingering diagrams under every note — ready to hand to students.
+            {OMR_URL ? 'Upload' : 'Open'} a concert-pitch score. We transpose it for your instrument and print fingering diagrams under every note — ready to hand to students.
           </p>
           <p className="text-xs text-[#7a8294] mt-2 max-w-[640px]">
             {OMR_URL ? (
@@ -265,7 +265,7 @@ export default function ImportPage() {
             <label className="flex-1 border-2 border-dashed border-[#d0d4dc] rounded-xl p-6 text-center cursor-pointer hover:border-accent hover:bg-accent-light/30 transition-all">
               <input type="file" accept={OMR_URL ? '.xml,.musicxml,.mxl,.pdf,.png,.jpg,.jpeg' : '.xml,.musicxml'} onChange={handleFileUpload} className="hidden" />
               <div className="text-sm font-semibold text-[#4a5060]">
-                {omrBusy ? 'Reading the music… this can take up to a minute per page' : (fileName || (OMR_URL ? 'Click to upload a score' : 'Click to upload a MusicXML file'))}
+                {omrBusy ? 'Reading the music… this can take up to a minute per page' : (fileName || (OMR_URL ? 'Click to upload a score' : 'Click to choose a MusicXML file'))}
               </div>
               <div className="text-xs text-[#6b7385] mt-1">
                 {OMR_URL
@@ -282,7 +282,7 @@ export default function ImportPage() {
                 <button onClick={downloadPart} data-download="part"
                   className="border border-[#d0d4dc] hover:border-accent text-[#1a1d23] text-xs font-semibold px-4 py-2 rounded-lg transition-colors text-left">
                   Download {instMeta?.shortName || 'part'} part (MusicXML)
-                  <span className="block font-normal text-[#7a8294]">Transposed, ready for MuseScore, Finale, Sibelius</span>
+                  <span className="block font-normal text-[#7a8294]">Transposed, ready for {NOTATION_PROGRAMS}</span>
                 </button>
                 <button onClick={downloadOriginal} data-download="original"
                   className="border border-[#d0d4dc] hover:border-accent text-[#1a1d23] text-xs font-semibold px-4 py-2 rounded-lg transition-colors text-left">
@@ -408,7 +408,7 @@ export default function ImportPage() {
         {!xmlContent && !loading && (
           <div className="text-center py-20 text-[#7a8294]">
             <div className="text-4xl mb-4">🎼</div>
-            <p className="text-lg mb-2">Upload a concert-pitch score to get started</p>
+            <p className="text-lg mb-2">{OMR_URL ? 'Upload' : 'Open'} a concert-pitch score to get started</p>
             <p className="text-sm text-[#6b7385]">We handle the transposition — you get a print-ready part with fingerings under each note.</p>
           </div>
         )}

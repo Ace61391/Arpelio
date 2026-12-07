@@ -1,7 +1,7 @@
 import InstrumentArt from './InstrumentArt';
 
 // The picture + name block shared by every instrument card (builder, charts index, homepage).
-export default function InstrumentTile({ inst, selected = false, compact = false }) {
+export default function InstrumentTile({ inst, selected = false, compact = false, subtitle = null }) {
   const tint = inst.family === 'brass' ? 'bg-[#fdf3e3] text-[#b5701a]' : 'bg-[#e8f6f0] text-[#1f7d5d]';
   return (
     <>
@@ -9,7 +9,7 @@ export default function InstrumentTile({ inst, selected = false, compact = false
         <InstrumentArt instrumentId={inst.id} className={compact ? 'h-14 w-auto' : 'h-20 w-auto'} />
       </div>
       <div className={`font-bold text-[#1a1d23] leading-tight ${compact ? 'text-sm' : 'text-lg'}`}>{inst.name}</div>
-      <div className="text-xs text-[#7a8294] mt-1">{inst.notes} notes · {inst.clef} clef</div>
+      <div className="text-xs text-[#7a8294] mt-1">{subtitle || `${inst.notes} notes · ${inst.clef} clef`}</div>
     </>
   );
 }
