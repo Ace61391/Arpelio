@@ -4,6 +4,24 @@ Newest first. Each entry: what was decided, why, how success is measured, and (a
 
 ## 2026-12-07
 
+### P-001: Push v41 + v42 to main (SEO foundations)
+**What shipped.** v41: the agent team, charter, decision log, backlog and CI. v42: canonical host on www through one `SITE_URL`; `/builder` static with its heading, explainer and instrument picker in the HTML; tool links crawlable in nav and footer; `/import` in the sitemap; search-worded instrument titles with a `%s | Arpelio` template; JSON-LD on the tool pages and `/instruments`; breadcrumbs, sibling-chart links and `<main>` landmarks; note cards as buttons; manifest, favicon and apple icon; fonts through `next/font` (no request to Google); score import presented as a primary tool that reads MusicXML; honest contact form; FAQ covers import and sight-reading. Also the note, scale and concert-chart libraries, not yet used by any page.
+**Gate.** validate pass (312), tests 58/58, lint 0 errors, build pass with every route static. QA round 1 failed on missing brand in instrument titles; fixed; QA round 2 PASS with no Critical or High. Reviewer PASS on the release diff and on the libraries. Music Specialist PASS on library output (78 scales, 239 notes, zero defects). `origin/main` unchanged since v40. First Load JS within 1 kB of baseline on every route.
+**Known and carried into the next release.** `/builder?instrument=...` paints the empty builder for ~0.1 s before the chosen instrument appears (layout shift 0.164); the URL keeps a stale `instrument` after another is picked in the page; home hero buttons wrap between 640 and 1000 px; three places on `/import` still say "upload".
+**Not acted on (orchestrator's call).** QA noted the home headline still leads with charts and worksheets rather than import. Kept: production import reads MusicXML only, and "fingering chart" is what teachers search for. Revisit when PDF and photo reading is live.
+**Result.** (filled in after the live check)
+
+### D-006: Music Specialist rulings for note pages, scales and the first-five chart
+**Rulings (binding).**
+- Page names and URLs use the spelling teachers search, whatever the chart data says: B♭, E♭, A♭, F♯ everywhere; C♯ on recorder, flute, trumpet and horn, D♭ on trombone, euphonium and tuba. The other spelling's URL resolves to the primary one. C♭, B♯, E♯ and F♭ are never a page name.
+- Scales start on the lowest octave whose written tonic is at or above a floor per instrument (recorder C4, flute D4, trumpet A3, horn G3, trombone and euphonium F2, tuba B♭1). This moves horn concert B♭ to written F4-F5 (in unison with the trumpets), keeps flute off low B (needs a B foot), and gives trombone and euphonium identical octaves.
+- Recorder gets C, G, F and D major, plus B♭ and A with a note about the pinched thumb. It is left off the band first-five chart (not a band instrument; sounds an octave higher), and note pages say "soprano recorder".
+- Concert pitch names are derived by interval from the written spelling, not read from the data. No frequency or "sounds" statement for recorder.
+- Generated text never states harmonic partials, intonation tendencies, alternates not in the data, or easy/hard claims. Register descriptions from the data are not printed (five are false or misleading).
+- The `beginner_note` flags omit most of the low brass's first notes; they are not shown on new pages until corrected.
+**Source.** Specialist's check of all 84 scales and the first-five chart by script; method-book octaves from Essential Elements, Standard of Excellence and Tradition of Excellence, recalled rather than read (the PDFs could not be read as text).
+**Needs a band director's eye** (listed in the backlog): horn concert E♭ octave, trumpet concert G on written A3, low-brass concert F on F2, flute concert D♭ on D♭5, the C♯/D♭ split.
+
 ### D-005: Tonight's order is SEO foundations, then pages generated from data
 **Decision.** Release 1 fixes what the audit found broken (R1 in the backlog). Release 2 adds page types that answer real searches and that the strategy report also ranks first: one page per note, scale pages with fingerings, and an every-instrument first-five-notes chart. The music logic for those pages is built and tested as libraries first, and the Music Specialist rules on their output before pages ship.
 **Why.** The two Direction reports agree: scale sheets are the strategist's first bet and the analyst's B3; per-note pages are what holds the top results for "how to play B flat on flute" (one university site with one page per note). Both are generated from data already verified, so they add roughly 300 indexable pages without new fingering research. Foundations go first because new pages inherit the canonical and linking faults otherwise.

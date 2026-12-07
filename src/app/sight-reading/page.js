@@ -281,7 +281,7 @@ export default function SightReadingPage() {
   return (
     <>
       <Nav />
-      <div className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
+      <main className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
         <div className="no-print mb-6">
           <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-2 flex items-center gap-3 flex-wrap">
             Sight-Reading Builder
@@ -428,7 +428,7 @@ export default function SightReadingPage() {
             </div>
           </div>
         )}
-      </div>
+      </main>
       <Footer />
     </>
   );

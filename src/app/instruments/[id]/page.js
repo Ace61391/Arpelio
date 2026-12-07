@@ -7,7 +7,7 @@ import Footer from '@/components/Footer';
 import StaffNote from '@/components/StaffNote';
 import FingeringDiagram from '@/components/FingeringDiagram';
 import KeyReference from '@/components/KeyReference';
-import { getInstrument } from '@/data/instruments';
+import { getInstrument, VISIBLE_INSTRUMENTS, chartNameOf, chartTitleOf } from '@/data/instruments';
 import { getInstrumentData } from '@/data/loader';
 
 const OCTAVE_FILTERS = [
@@ -27,7 +27,8 @@ export default function InstrumentPage() {
   const [selectedNote, setSelectedNote] = useState(null);
   const [holeStyle, setHoleStyle] = useState('double');
 
-  const fingerings = instData?.fingerings || [];
+  // Memoised so the filters below do not recompute on every render (instData is a static import per id).
+  const fingerings = useMemo(() => instData?.fingerings || [], [instData]);
 
   const availableOctaves = useMemo(() => {
     const octaves = new Set();
@@ -56,30 +57,37 @@ export default function InstrumentPage() {
     return (
       <>
         <Nav />
-        <div className="px-8 py-20 max-w-[1160px] mx-auto text-center">
+        <main className="px-8 py-20 max-w-[1160px] mx-auto text-center">
           <h1 className="text-2xl font-bold text-[#1a1d23] mb-4">Instrument not found</h1>
           <Link href="/instruments" className="text-accent font-semibold">← Back to instruments</Link>
-        </div>
+        </main>
         <Footer />
       </>
     );
   }
 
   const clef = instMeta.clef;
+  const otherCharts = VISIBLE_INSTRUMENTS.filter(i => i.id !== id);
+  const instWord = instMeta.shortName === 'French Horn' ? 'French horn' : instMeta.shortName.toLowerCase();
 
   return (
     <>
       <Nav />
-      <div className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto">
-        <div className="flex items-center gap-2 text-sm text-[#7a8294] mb-6">
-          <Link href="/instruments" className="hover:text-accent transition-colors">Instruments</Link>
-          <span>/</span>
-          <span className="text-[#1a1d23] font-medium">{instMeta.name}</span>
-        </div>
+      <main className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto">
+        {/* Same three steps as the BreadcrumbList JSON-LD in layout.js */}
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex items-center gap-2 text-sm text-[#7a8294] flex-wrap">
+            <li><Link href="/" className="hover:text-accent transition-colors">Home</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><Link href="/instruments" className="hover:text-accent transition-colors">Fingering charts</Link></li>
+            <li aria-hidden="true">/</li>
+            <li><span aria-current="page" className="text-[#1a1d23] font-medium">{chartNameOf(instMeta)}</span></li>
+          </ol>
+        </nav>
 
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-1">{instMeta.name} Fingering Chart</h1>
+            <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-1">{chartTitleOf(instMeta)}</h1>
             <p className="text-sm text-[#4a5060]">{instMeta.description} · {instMeta.notes} notes</p>
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -98,7 +106,7 @@ export default function InstrumentPage() {
 
         <div className="flex flex-wrap items-center gap-1.5 mb-8">
           {OCTAVE_FILTERS.filter(f => f.id === 'all' || f.id === 'beginner' || availableOctaves.has(f.id)).map(f => (
-            <button key={f.id} onClick={() => setOctaveFilter(f.id)}
+            <button key={f.id} type="button" onClick={() => setOctaveFilter(f.id)} aria-pressed={octaveFilter === f.id}
               className={`px-4 py-2 rounded-full text-sm font-semibold transition-all border whitespace-nowrap ${
                 octaveFilter === f.id
                   ? 'border-accent bg-accent-light text-accent'
@@ -128,40 +136,43 @@ export default function InstrumentPage() {
             const isSelected = selectedNote === f.note.written;
             const altCount = (f.alternates || []).length;
             return (
-              <div key={f.note.written}
+              // A real button (keyboard and screen readers); spans with block/flex classes keep the old layout,
+              // since a button may only contain phrasing content.
+              <button key={f.note.written} type="button"
                 onClick={() => setSelectedNote(isSelected ? null : f.note.written)}
-                className={`bg-white border rounded-card p-4 flex flex-col items-center gap-2 cursor-pointer transition-all hover:-translate-y-0.5 ${
+                aria-pressed={isSelected}
+                className={`w-full text-left bg-white border rounded-card p-4 flex flex-col items-center gap-2 cursor-pointer transition-all hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
                   isSelected ? 'border-accent shadow-md' : 'border-[#e5e8ed] hover:border-[#d0d4dc]'
                 }`}>
-                <div className="flex items-center gap-2">
-                  <div className="text-lg font-bold text-[#1a1d23]">{f.note.display}</div>
+                <span className="flex items-center gap-2">
+                  <span className="block text-lg font-bold text-[#1a1d23]">{f.note.display}</span>
                   {altCount > 0 && (
                     <span className="text-[10px] font-semibold text-accent bg-accent-light px-1.5 py-0.5 rounded-full">
                       +{altCount} alt
                     </span>
                   )}
-                </div>
+                </span>
                 <StaffNote note={f.note.written} clef={clef} width={52} />
                 <FingeringDiagram instrumentId={id} elements={f.primary.elements} size="md" holeStyle={holeStyle} />
-                <div className="font-mono text-sm text-[#4a5060] text-center">{f.primary.text_notation}</div>
+                <span className="block font-mono text-sm text-[#4a5060] text-center">{f.primary.text_notation}</span>
 
                 {isSelected && altCount > 0 && (
-                  <div className="w-full mt-2 pt-3 border-t border-[#e5e8ed]">
-                    <div className="text-xs font-semibold text-[#7a8294] mb-2 text-center">Alternate fingerings</div>
-                    <div className="flex flex-col gap-3">
+                  <span className="block w-full mt-2 pt-3 border-t border-[#e5e8ed]">
+                    <span className="block text-xs font-semibold text-[#7a8294] mb-2 text-center">Alternate fingerings</span>
+                    <span className="flex flex-col gap-3">
                       {f.alternates.map((alt, i) => (
-                        <div key={i} className="flex flex-col items-center gap-1">
+                        <span key={i} className="flex flex-col items-center gap-1">
                           <FingeringDiagram instrumentId={id} elements={alt.elements} size="md" holeStyle={holeStyle} />
-                          <div className="font-mono text-xs text-[#4a5060]">{alt.text_notation}</div>
+                          <span className="block font-mono text-xs text-[#4a5060]">{alt.text_notation}</span>
                           {alt.description && (
-                            <div className="text-[10px] text-[#6b7385] text-center italic">{alt.description}</div>
+                            <span className="block text-[10px] text-[#6b7385] text-center italic">{alt.description}</span>
                           )}
-                        </div>
+                        </span>
                       ))}
-                    </div>
-                  </div>
+                    </span>
+                  </span>
                 )}
-              </div>
+              </button>
             );
           })}
         </div>
@@ -169,7 +180,7 @@ export default function InstrumentPage() {
         {/* Every note in plain text: readable without the filters, and by search engines and screen readers */}
         <section className="mt-14" aria-labelledby="all-notes">
           <h2 id="all-notes" className="text-2xl font-extrabold text-[#1a1d23] tracking-tight mb-2">
-            All {fingerings.length} {instMeta.shortName.toLowerCase()} fingerings
+            All {fingerings.length} {instWord} {id === 'trombone' ? 'slide positions' : 'fingerings'}
           </h2>
           <p className="text-sm text-[#4a5060] mb-5">
             The complete written range, lowest to highest, with alternates and teaching notes.
@@ -208,10 +219,43 @@ export default function InstrumentPage() {
         {filteredNotes.length === 0 && (
           <div className="text-center py-16 text-[#7a8294]">
             <p className="text-lg mb-2">No notes match this filter</p>
-            <button onClick={() => setOctaveFilter('all')} className="text-accent font-semibold">Show all notes</button>
+            <button type="button" onClick={() => setOctaveFilter('all')} className="text-accent font-semibold">Show all notes</button>
           </div>
         )}
-      </div>
+
+        {/* Crawlable internal links: the other charts, and the tools that use this instrument */}
+        <section className="mt-14 border-t border-[#e5e8ed] pt-10" aria-labelledby="more-for-instrument">
+          <h2 id="more-for-instrument" className="text-xl font-extrabold text-[#1a1d23] tracking-tight mb-4">
+            More for {instWord}
+          </h2>
+          <ul className="flex flex-wrap gap-2 mb-10">
+            <li>
+              <Link href={`/sight-reading?inst=${id}`}
+                className="inline-block text-sm font-semibold px-4 py-2 rounded-lg border border-accent text-accent hover:bg-accent-light transition-colors">
+                Sight-reading exercises for {instWord}
+              </Link>
+            </li>
+            <li>
+              <Link href="/import"
+                className="inline-block text-sm font-semibold px-4 py-2 rounded-lg border border-accent text-accent hover:bg-accent-light transition-colors">
+                Add fingerings to your own music
+              </Link>
+            </li>
+          </ul>
+
+          <h2 className="text-xl font-extrabold text-[#1a1d23] tracking-tight mb-4">Other fingering charts</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+            {otherCharts.map(other => (
+              <li key={other.id}>
+                <Link href={`/instruments/${other.id}`}
+                  className="block text-sm font-semibold text-[#4a5060] px-4 py-3 rounded-lg border border-[#e5e8ed] bg-white hover:border-accent hover:text-accent transition-colors">
+                  {chartNameOf(other)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
       <Footer />
     </>
   );

@@ -1,23 +1,24 @@
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { SITE_URL } from '@/data/site';
 
 const DESCRIPTION =
   'What Arpelio collects when you use the fingering charts and worksheet builder: no accounts, no ads, no tracking cookies, and nothing about students.';
 
 export const metadata = {
-  title: 'Privacy',
+  title: 'Privacy Policy – What the Site Collects',
   description: DESCRIPTION,
-  alternates: { canonical: 'https://arpelio.com/privacy' },
+  alternates: { canonical: `${SITE_URL}/privacy` },
   openGraph: {
     title: 'Privacy | Arpelio',
     description: DESCRIPTION,
-    url: 'https://arpelio.com/privacy',
+    url: `${SITE_URL}/privacy`,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio' }],
   },
 };
 
-const UPDATED = 'November 22, 2026';
+const UPDATED = 'December 7, 2026';
 
 function Section({ title, children }) {
   return (
@@ -60,7 +61,7 @@ export default function PrivacyPage() {
             not saved. Printing or saving a PDF happens on your own device.
           </p>
           <p>
-            <strong className="text-[#1a1d23]">Score import (beta).</strong> A MusicXML file you open is read and
+            <strong className="text-[#1a1d23]">Score import.</strong> A MusicXML file you open is read and
             displayed by your browser. It is not uploaded to Arpelio.
           </p>
           <p>
@@ -81,8 +82,8 @@ export default function PrivacyPage() {
             request, such as IP address, browser type and the page requested, to deliver the site and block abuse.
           </p>
           <p>
-            <strong className="text-[#1a1d23]">Fonts.</strong> The site&apos;s typefaces are loaded from Google Fonts,
-            so your browser makes a request to Google when a page loads.
+            <strong className="text-[#1a1d23]">Fonts.</strong> The site&apos;s typefaces are served from arpelio.com
+            itself, so loading a page does not make a request to Google or any other font service.
           </p>
           <p>Arpelio does not sell personal information and does not share it for advertising.</p>
         </Section>

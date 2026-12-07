@@ -1,31 +1,69 @@
-'use client';
-import { useState } from 'react';
-import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import { INSTRUMENTS } from '@/data/instruments';
-import InstrumentTile from '@/components/InstrumentTile';
+import { VISIBLE_INSTRUMENTS, chartNameOf } from '@/data/instruments';
+import { SITE_URL } from '@/data/site';
+import InstrumentGrid from './InstrumentGrid';
 
-const FAMILIES = [
-  { id: 'all', label: 'All Instruments' },
-  { id: 'woodwind', label: 'Woodwinds' },
-  { id: 'brass', label: 'Brass' },
-];
+const DESCRIPTION =
+  'Free fingering charts for 7 band instruments: recorder, flute, trumpet, French horn, trombone, euphonium, and tuba. Every note and octave, with alternates — plus printable charts and quiz worksheets.';
 
-const FAMILY_COLORS = {
-  woodwind: 'bg-woodwind',
-  brass: 'bg-brass',
+export const metadata = {
+  title: 'Band Instrument Fingering Charts — Flute, Trumpet, Recorder & More',
+  description: DESCRIPTION,
+  openGraph: {
+    title: 'Band Instrument Fingering Charts | Arpelio',
+    description: DESCRIPTION,
+    url: `${SITE_URL}/instruments`,
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — Fingering Charts for Every Band Instrument' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Band Instrument Fingering Charts | Arpelio',
+    description: DESCRIPTION,
+    images: ['/og-image.png'],
+  },
+  alternates: {
+    canonical: `${SITE_URL}/instruments`,
+  },
 };
 
+// This page is a server component so the JSON-LD and
+// every instrument link are in the HTML; the family filter is the client part (InstrumentGrid).
 export default function InstrumentsPage() {
-  const [filter, setFilter] = useState('all');
-  const visible = INSTRUMENTS.filter(i => !i.hidden);
-  const filtered = filter === 'all' ? visible : visible.filter(i => i.family === filter);
+  const url = `${SITE_URL}/instruments`;
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: 'Fingering charts', item: url },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${url}#list`,
+        name: 'Band instrument fingering charts',
+        numberOfItems: VISIBLE_INSTRUMENTS.length,
+        itemListElement: VISIBLE_INSTRUMENTS.map((inst, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: chartNameOf(inst),
+          url: `${SITE_URL}/instruments/${inst.id}`,
+        })),
+      },
+    ],
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <Nav />
-      <div className="px-6 md:px-8 py-10 max-w-[1160px] mx-auto">
+      <main className="px-6 md:px-8 py-10 max-w-[1160px] mx-auto">
         <h1 className="text-3xl md:text-4xl font-extrabold text-[#1a1d23] mb-2 tracking-tight">
           Band Instrument Fingering Charts
         </h1>
@@ -33,39 +71,8 @@ export default function InstrumentsPage() {
           Pick an instrument to see every note, its fingering, and common alternates — then turn any selection into a printable chart or quiz worksheet.
         </p>
 
-        {/* Family filter */}
-        <div className="flex gap-2 mb-8">
-          {FAMILIES.map(f => (
-            <button key={f.id} onClick={() => setFilter(f.id)}
-              className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all border ${
-                filter === f.id
-                  ? 'border-accent bg-accent-light text-accent'
-                  : 'border-[#e5e8ed] bg-white text-[#4a5060] hover:border-[#d0d4dc]'
-              }`}>
-              {f.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Instrument grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {filtered.map(inst => (
-            <Link key={inst.id} href={`/instruments/${inst.id}`}
-              className="bg-white border border-[#e5e8ed] rounded-card p-6 hover:border-accent hover:-translate-y-1 hover:shadow-lg transition-all duration-200 group">
-              <InstrumentTile inst={inst} />
-              <p className="text-sm text-[#4a5060] leading-relaxed mt-3 mb-3">{inst.description}</p>
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#f8f9fb] text-[#4a5060]">{inst.audience}</span>
-                {inst.transposition !== 'C' && (
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[#f8f9fb] text-[#4a5060]">
-                    {inst.transposition} transposition
-                  </span>
-                )}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
+        <InstrumentGrid />
+      </main>
       <Footer />
     </>
   );

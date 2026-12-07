@@ -1,5 +1,6 @@
 'use client';
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { NOTATION_PROGRAMS } from '@/data/structuredData';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { setupEngraving, engraveFingerings } from '@/lib/engraveFingerings';
@@ -229,7 +230,8 @@ export default function ImportPage() {
   // so the button and the browser's own Print command give the same result.
   const handleExport = () => window.print();
   // The score exactly as uploaded / read from the PDF or photo (concert pitch)...
-  const downloadOriginal = () => downloadMusicXml(xmlContent, musicXmlFileName(displayTitle, OMR_EXTS.includes((fileName.split('.').pop() || '').toLowerCase()) ? 'as read' : 'original'));
+  const cameViaOmr = OMR_EXTS.includes((fileName.split('.').pop() || '').toLowerCase());
+  const downloadOriginal = () => downloadMusicXml(xmlContent, musicXmlFileName(displayTitle, cameViaOmr ? 'as read' : 'original'));
   // ...and the part as engraved here: transposed, octave-fitted, in the instrument's clef,
   // declared as a transposing part so notation programs play it at the right pitch.
   // (A part picked from a full score keeps the transposition its file already declares.)
@@ -240,21 +242,20 @@ export default function ImportPage() {
   return (
     <>
       <Nav />
-      <div className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
+      <main className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
         {/* Page chrome: hidden when printing, so the handout is just the music */}
         <div className="no-print mb-6">
-          <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-2 flex items-center gap-3 flex-wrap">
-            Score Import
-            <span className="text-[11px] font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-2 py-1">Beta</span>
+          <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-2">
+            Score Import: Add Fingerings to Your Sheet Music
           </h1>
           <p className="text-sm text-[#4a5060]">
             Upload a concert-pitch score. We transpose it for your instrument and print fingering diagrams under every note — ready to hand to students.
           </p>
           <p className="text-xs text-[#7a8294] mt-2 max-w-[640px]">
             {OMR_URL ? (
-              <>Still rough: upload MusicXML, a PDF, or a clear, straight-on photo of a single-line part. Photos and PDFs are read automatically and can contain wrong notes. Clarinet and saxophone are not available yet, and multi-part scores are shown as written, so pick the fingerings that match the part. Always check a page before handing it out.</>
+              <>Upload MusicXML, a PDF, or a clear, straight-on photo of a single-line part. Photos and PDFs are read automatically and can contain wrong notes. Clarinet and saxophone charts are not available yet. Multi-part scores are shown as written, so pick the fingerings that match the part. Always check a page before handing it out.</>
             ) : (
-              <>Still rough: upload an <strong className="font-semibold">uncompressed</strong> .xml or .musicxml file (in MuseScore, choose &ldquo;Uncompressed MusicXML&rdquo; when exporting). Clarinet and saxophone are not available yet, and multi-part scores are shown as written, so pick the fingerings that match the part. Always check a page before handing it out.</>
+              <>Export your music as an <strong className="font-semibold">uncompressed</strong> .xml or .musicxml file from {NOTATION_PROGRAMS} (in MuseScore, choose &ldquo;Uncompressed MusicXML&rdquo;). It works for every instrument with a fingering chart on this site. Clarinet and saxophone charts are not available yet. Multi-part scores are shown as written, so pick the fingerings that match the part. Check each page before handing it out.</>
             )}
           </p>
         </div>
@@ -269,7 +270,7 @@ export default function ImportPage() {
               <div className="text-xs text-[#6b7385] mt-1">
                 {OMR_URL
                   ? 'MusicXML (.xml, .musicxml, .mxl), a PDF, or a clear photo of a single-line part'
-                  : '.xml or .musicxml from MuseScore, Finale, Sibelius, Flat, Noteflight'}
+                  : `Uncompressed .musicxml or .xml from ${NOTATION_PROGRAMS}`}
               </div>
             </label>
             {rendered && (
@@ -285,8 +286,18 @@ export default function ImportPage() {
                 </button>
                 <button onClick={downloadOriginal} data-download="original"
                   className="border border-[#d0d4dc] hover:border-accent text-[#1a1d23] text-xs font-semibold px-4 py-2 rounded-lg transition-colors text-left">
-                  Download score as read (MusicXML)
-                  <span className="block font-normal text-[#7a8294]">Concert pitch: fix any misread notes, then upload again</span>
+                  {/* "As read" and "misread" only make sense when the score came through PDF/photo reading (OMR). */}
+                  {cameViaOmr ? (
+                    <>
+                      Download score as read (MusicXML)
+                      <span className="block font-normal text-[#7a8294]">Concert pitch: fix any misread notes, then upload again</span>
+                    </>
+                  ) : (
+                    <>
+                      Download original score (MusicXML)
+                      <span className="block font-normal text-[#7a8294]">Concert pitch, as you opened it</span>
+                    </>
+                  )}
                 </button>
               </div>
             )}
@@ -401,7 +412,7 @@ export default function ImportPage() {
             <p className="text-sm text-[#6b7385]">We handle the transposition — you get a print-ready part with fingerings under each note.</p>
           </div>
         )}
-      </div>
+      </main>
       <Footer />
     </>
   );

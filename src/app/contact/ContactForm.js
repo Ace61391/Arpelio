@@ -29,18 +29,19 @@ export default function ContactForm() {
   if (sent) {
     return (
       <div className="border border-[#e5e8ed] rounded-xl p-8 bg-white text-center">
-        <div className="text-3xl mb-3">✓</div>
-        <h2 className="text-lg font-bold text-[#1a1d23] mb-2">Opening your email client...</h2>
+        {/* Nothing has been sent: a mailto: link only asks the device to open an email app, and some
+            (school Chromebooks, for one) have none. Say so, and give the address. */}
+        <h2 className="text-lg font-bold text-[#1a1d23] mb-2">Your email app should have opened</h2>
         <p className="text-sm text-[#4a5060] mb-4">
-          Your message has been prepared and your email client should open. Just hit send!
+          We put your message into a new email. It is not sent until you press Send in your email app.
         </p>
-        <p className="text-sm text-[#7a8294] mb-4">
-          If your email client did not open, you can email us directly at{' '}
-          <a href="mailto:info@arpelio.com" className="text-accent font-semibold hover:underline">info@arpelio.com</a>
+        <p className="text-sm text-[#4a5060] mb-4">
+          If no email app opened, go back to the form (your message is still there), copy it, and send it to{' '}
+          <a href="mailto:info@arpelio.com" className="text-accent font-semibold hover:underline select-all">info@arpelio.com</a>
         </p>
         <button onClick={() => setSent(false)}
           className="text-sm text-accent font-semibold hover:underline">
-          Send another message
+          Back to the form
         </button>
       </div>
     );
@@ -83,11 +84,12 @@ export default function ContactForm() {
 
       <button type="submit"
         className="w-full bg-accent hover:bg-accent-hover text-white rounded-lg px-6 py-3 text-sm font-bold transition-all">
-        Send Message
+        Open in my email app
       </button>
 
       <p className="text-xs text-[#6b7385] text-center mt-3">
-        This will open your email client with the message pre-filled.
+        This opens your email app with the message filled in; nothing is sent from this page.
+        No email app? Write to <span className="font-semibold text-[#4a5060] select-all">info@arpelio.com</span>.
       </p>
     </form>
   );

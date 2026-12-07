@@ -1,8 +1,9 @@
 # Arpelio
 
-> Free fingering charts and printable quiz worksheets for band instruments.
-> Built for band directors, elementary music teachers, and private lesson
-> teachers. No account, no paywall, no download limit.
+> Free fingering charts, printable quiz worksheets, and score import that
+> prints a fingering under every note of your own music, for band
+> instruments. Built for band directors, elementary music teachers, and
+> private lesson teachers. No account, no paywall, no download limit.
 
 Arpelio covers 7 instruments across 239 individually verified notes. For every
 note it holds the primary fingering, common alternates, whether it is a
@@ -10,35 +11,40 @@ first-year "beginner note", common student errors, and practice tips. Primary
 fingerings are checked against at least two independent published charts, and
 brass fingerings against the harmonic series.
 
-The site does two things:
+The site does three things:
 
-1. **Browse fingering charts** — every note and octave for an instrument, with
+1. **Add fingerings to your own music (score import)** — open an uncompressed
+   MusicXML file of a concert-pitch score (exported from MuseScore, Finale,
+   Sibelius, Dorico and most other notation programs), pick an instrument, and print the
+   part, transposed, with a fingering diagram under every note.
+2. **Browse fingering charts** — every note and octave for an instrument, with
    alternates and teaching notes.
-2. **Build printable worksheets** — pick an instrument and a set of notes, then
+3. **Build printable worksheets** — pick an instrument and a set of notes, then
    print one of three sheets: a reference chart, an "identify the note" quiz, or
    a "fill the blank diagram" quiz. Quizzes can print a teacher answer key.
 
 ## Instruments
 
-- [Recorder](https://arpelio.com/instruments/recorder): 27 notes, soprano & alto, English (Baroque) fingering
-- [Flute](https://arpelio.com/instruments/flute): 38 notes, Boehm system, closed G#
-- [B♭ Trumpet](https://arpelio.com/instruments/bb-trumpet): 31 notes, three valves
-- [French Horn](https://arpelio.com/instruments/french-horn): 43 notes, horn in F
-- [Trombone](https://arpelio.com/instruments/trombone): 31 notes, slide positions 1–7
-- [Euphonium](https://arpelio.com/instruments/euphonium): 31 notes, bass clef, concert pitch
-- [BB♭ Tuba](https://arpelio.com/instruments/bb-tuba): 38 notes, three valves
+- [Recorder](https://www.arpelio.com/instruments/recorder): 27 notes, soprano & alto, English (Baroque) fingering
+- [Flute](https://www.arpelio.com/instruments/flute): 38 notes, Boehm system, closed G#
+- [B♭ Trumpet](https://www.arpelio.com/instruments/bb-trumpet): 31 notes, three valves
+- [French Horn](https://www.arpelio.com/instruments/french-horn): 43 notes, horn in F
+- [Trombone](https://www.arpelio.com/instruments/trombone): 31 notes, slide positions 1–7
+- [Euphonium](https://www.arpelio.com/instruments/euphonium): 31 notes, bass clef, concert pitch
+- [BB♭ Tuba](https://www.arpelio.com/instruments/bb-tuba): 38 notes, three valves
 
-Clarinet and saxophone charts are in development and not yet published.
+Clarinet and saxophone charts are not available yet.
 
 ## Main pages
 
-- [Home](https://arpelio.com/): what Arpelio is, and the three worksheet types
-- [Fingering charts](https://arpelio.com/instruments): index of all instruments
-- [Worksheet builder](https://arpelio.com/builder): the main tool — pick notes, print a chart or quiz
-- [FAQ](https://arpelio.com/faq): how to read the diagrams, worksheet types, printing, accuracy
-- [Contact](https://arpelio.com/contact): report a fingering error or ask a question
-- [Privacy](https://arpelio.com/privacy): what the site collects (very little)
-- [Sitemap](https://arpelio.com/sitemap.xml)
+- [Home](https://www.arpelio.com/): what Arpelio is: score import, charts, and the three worksheet types
+- [Score import](https://www.arpelio.com/import): open a MusicXML file and print it with a fingering under every note
+- [Fingering charts](https://www.arpelio.com/instruments): index of all instruments
+- [Worksheet builder](https://www.arpelio.com/builder): pick notes, print a chart or quiz
+- [FAQ](https://www.arpelio.com/faq): how to read the diagrams, worksheet types, score import, printing, accuracy
+- [Contact](https://www.arpelio.com/contact): report a fingering error or ask a question
+- [Privacy](https://www.arpelio.com/privacy): what the site collects (very little)
+- [Sitemap](https://www.arpelio.com/sitemap.xml)
 
 ## Reading the diagrams
 
@@ -51,13 +57,15 @@ Clarinet and saxophone charts are in development and not yet published.
 Text notation such as `T 123|12- Eb` reads: thumb down, left hand 1-2-3 down,
 right hand 1-2 down and 3 up, Eb key held. `|` divides left hand from right hand.
 
+## Score import: what it reads
+
+Uncompressed MusicXML (.xml or .musicxml) only. Compressed .mxl files, PDFs
+and photos are not supported. Works for the instruments listed above; clarinet
+and saxophone charts are not available yet.
+
 ## Beta
 
-- [Score import](https://arpelio.com/import): upload an uncompressed MusicXML
-  file and get the notation back with a fingering diagram under every note.
-  Works for concert-pitch melodies on the instruments above. Clarinet and
-  saxophone are unavailable, and compressed .mxl files are not yet supported.
-- [Sight-reading builder](https://arpelio.com/sight-reading): pick the notes a
+- [Sight-reading builder](https://www.arpelio.com/sight-reading): pick the notes a
   class knows (for example B, A, G on recorder) and a rhythm level; get fresh,
   printable sight-reading exercises that use only those notes, with fingering
   diagrams under every note, under the first appearance only, or none.

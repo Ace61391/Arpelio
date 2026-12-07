@@ -2,11 +2,24 @@ import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 
+// Next already adds <meta name="robots" content="noindex"> to not-found responses, so no robots key here
+// (it would print a second tag). openGraph/twitter are replaced so the 404 does not inherit the home page's
+// og:url, titles and description from the root layout.
+const TITLE = 'Page Not Found';
+const DESCRIPTION = 'This page does not exist on Arpelio. Try the fingering charts, the worksheet builder or score import.';
+
+export const metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: { title: `${TITLE} | Arpelio`, description: DESCRIPTION, siteName: 'Arpelio', type: 'website' },
+  twitter: { card: 'summary', title: `${TITLE} | Arpelio`, description: DESCRIPTION },
+};
+
 export default function NotFound() {
   return (
     <>
       <Nav />
-      <div className="px-6 md:px-8 py-20 max-w-[600px] mx-auto text-center">
+      <main className="px-6 md:px-8 py-20 max-w-[600px] mx-auto text-center">
         <h1 className="text-4xl font-extrabold text-[#1a1d23] mb-4 tracking-tight">
           Page not found
         </h1>
@@ -23,11 +36,14 @@ export default function NotFound() {
           <Link href="/builder" className="bg-white text-[#4a5060] border border-[#e5e8ed] hover:border-accent hover:text-accent rounded-lg px-6 py-3 text-sm font-semibold transition-all">
             Worksheet Builder
           </Link>
+          <Link href="/import" className="bg-white text-[#4a5060] border border-[#e5e8ed] hover:border-accent hover:text-accent rounded-lg px-6 py-3 text-sm font-semibold transition-all">
+            Score Import
+          </Link>
           <Link href="/faq" className="bg-white text-[#4a5060] border border-[#e5e8ed] hover:border-accent hover:text-accent rounded-lg px-6 py-3 text-sm font-semibold transition-all">
             FAQ & Help
           </Link>
         </div>
-      </div>
+      </main>
       <Footer />
     </>
   );

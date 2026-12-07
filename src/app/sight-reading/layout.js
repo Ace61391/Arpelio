@@ -1,13 +1,17 @@
+import { SITE_URL } from '@/data/site';
+import { asJsonLd, SIGHT_READING_APP } from '@/data/structuredData';
+
+const TITLE = 'Sight-Reading Exercise Builder (Beta) – Printable, Free';
 const DESCRIPTION =
   'Beta: pick the notes your students know and get fresh, printable sight-reading exercises with fingering diagrams. Recorder, flute, brass. Free, no account.';
 
 export const metadata = {
-  title: 'Sight-Reading Builder (Beta) — Exercises From the Notes Students Know',
+  title: TITLE,
   description: DESCRIPTION,
   openGraph: {
     title: 'Sight-Reading Builder (Beta) | Arpelio',
     description: DESCRIPTION,
-    url: 'https://arpelio.com/sight-reading',
+    url: `${SITE_URL}/sight-reading`,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — Fingering Charts for Every Band Instrument' }],
   },
   twitter: {
@@ -17,10 +21,20 @@ export const metadata = {
     images: ['/og-image.png'],
   },
   alternates: {
-    canonical: 'https://arpelio.com/sight-reading',
+    canonical: `${SITE_URL}/sight-reading`,
   },
 };
 
+const structuredData = asJsonLd(SIGHT_READING_APP);
+
 export default function SightReadingLayout({ children }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      {children}
+    </>
+  );
 }

@@ -1,58 +1,24 @@
 import { INSTRUMENTS } from '@/data/instruments';
+import { SITE_URL } from '@/data/site';
 
-const BASE_URL = 'https://arpelio.com';
-
+// No lastModified: the values used to be hard-coded and went stale. Leaving them out is more honest
+// than a date that does not track real edits. Hidden instruments never appear here.
 export default function sitemap() {
   const instrumentPages = INSTRUMENTS.filter(i => !i.hidden).map(inst => ({
-    url: `${BASE_URL}/instruments/${inst.id}`,
-    lastModified: '2026-11-22',
+    url: `${SITE_URL}/instruments/${inst.id}`,
     changeFrequency: 'monthly',
     priority: 0.9,
   }));
 
   return [
-    {
-      url: BASE_URL,
-      lastModified: '2026-11-22',
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/instruments`,
-      lastModified: '2026-11-22',
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/builder`,
-      lastModified: '2026-11-22',
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/sight-reading`,
-      lastModified: '2026-11-29',
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/faq`,
-      lastModified: '2026-11-22',
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/contact`,
-      lastModified: '2026-11-22',
-      changeFrequency: 'yearly',
-      priority: 0.4,
-    },
-    {
-      url: `${BASE_URL}/privacy`,
-      lastModified: '2026-11-22',
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
+    { url: SITE_URL, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${SITE_URL}/instruments`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/import`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/builder`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/sight-reading`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/faq`, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${SITE_URL}/contact`, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${SITE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
     ...instrumentPages,
   ];
 }

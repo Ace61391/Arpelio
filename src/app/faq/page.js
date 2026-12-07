@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { SITE_URL } from '@/data/site';
 
 export const metadata = {
   title: 'FAQ & Help — Frequently Asked Questions',
-  description: 'Answers to common questions about Arpelio fingering charts, the worksheet builder, PDF downloads, and supported instruments. Free music education resources for band directors and students.',
+  description: 'Answers about Arpelio fingering charts, the worksheet builder, adding fingerings to your own sheet music with score import, the sight-reading builder, and printing.',
   openGraph: {
     title: 'FAQ & Help | Arpelio',
     description: 'Answers to common questions about Arpelio fingering charts, worksheets, and supported instruments.',
-    url: 'https://arpelio.com/faq',
+    url: `${SITE_URL}/faq`,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — Fingering Charts for Every Band Instrument' }],
   },
   twitter: {
@@ -18,7 +19,7 @@ export const metadata = {
     images: ['/og-image.png'],
   },
   alternates: {
-    canonical: 'https://arpelio.com/faq',
+    canonical: `${SITE_URL}/faq`,
   },
 };
 
@@ -45,7 +46,7 @@ const FAQS = [
     questions: [
       {
         q: 'Which instruments are supported?',
-        a: 'Arpelio currently covers 7 band instruments across 239 notes: Recorder, Flute, Trumpet (B♭), French Horn (F), Trombone, Euphonium, and Tuba (BB♭). Clarinet and Saxophone are in development.',
+        a: 'Arpelio currently covers 7 band instruments across 239 notes: Recorder, Flute, Trumpet (B♭), French Horn (F), Trombone, Euphonium, and Tuba (BB♭). Clarinet and saxophone charts are not available yet.',
       },
       {
         q: 'Are the fingerings accurate?',
@@ -62,16 +63,12 @@ const FAQS = [
         a: 'Standard Boehm system with closed G# — the most common professional setup. All 38 notes across 3 octaves are included, from B3 to C7, with standard method book fingerings as primaries and common alternates listed where applicable.',
       },
       {
-        q: 'Do all saxophones use the same fingerings?',
-        a: 'Yes. Alto, tenor, baritone, and soprano saxophone all use identical fingerings. The written notes are the same — only the concert pitch differs due to transposition. One chart works for all saxophones.',
-      },
-      {
         q: 'What about trombone slide positions?',
         a: 'Trombone uses slide positions 1 through 7 instead of valves. Position 1 is fully in (shortest), position 7 is fully extended (longest). Arpelio shows the correct position for every note across the full range.',
       },
       {
         q: 'Will you add more instruments?',
-        a: 'Clarinet and saxophone charts are in development and will be available soon. Oboe and bassoon are planned for future updates.',
+        a: 'Clarinet and saxophone charts are not available yet. An instrument is added only once every fingering has been checked against published charts.',
       },
     ],
   },
@@ -126,6 +123,36 @@ const FAQS = [
     ],
   },
   {
+    category: 'Score import',
+    questions: [
+      {
+        q: 'Can I add fingerings to my own sheet music?',
+        a: 'Yes. Score import opens a MusicXML file of your music, transposes it for the instrument you pick, and prints the part with a fingering diagram under every note. It works for recorder, flute, trumpet, French horn, trombone, euphonium and tuba. The file is read in your browser and is not uploaded. Check each page before handing it out.',
+      },
+      {
+        q: 'What file types can I import?',
+        a: 'Uncompressed MusicXML files (.musicxml or .xml), which MuseScore, Finale, Sibelius, Dorico and most other notation programs can export. Compressed .mxl files, PDFs and photos of printed music are not supported. Start from a concert-pitch score; Arpelio does the transposing.',
+      },
+      {
+        q: 'How do I export MusicXML from MuseScore?',
+        a: 'Open the score in MuseScore and choose File → Export. Pick MusicXML as the format and choose the uncompressed option (.musicxml or .xml), not compressed .mxl. Save the file, then open it in Arpelio score import.',
+      },
+    ],
+  },
+  {
+    category: 'Sight-reading builder (beta)',
+    questions: [
+      {
+        q: 'What does the sight-reading builder do?',
+        a: 'Tick the notes your students know and pick a rhythm level, and it writes fresh, printable sight-reading exercises that use only those notes. Fingering diagrams can go under every note, under the first appearance only, or nowhere. It is a beta tool.',
+      },
+      {
+        q: 'Can the whole class use the same sight-reading sheet?',
+        a: 'Yes. Every sheet has a code and a shareable link that opens exactly the same exercises. You can also play an exercise back or download it as MusicXML.',
+      },
+    ],
+  },
+  {
     category: 'Technical',
     questions: [
       {
@@ -148,12 +175,12 @@ export default function FAQPage() {
   return (
     <>
       <Nav />
-      <div className="px-6 md:px-8 py-10 max-w-[800px] mx-auto">
+      <main className="px-6 md:px-8 py-10 max-w-[800px] mx-auto">
         <h1 className="text-3xl md:text-4xl font-extrabold text-[#1a1d23] mb-2 tracking-tight">
           FAQ & Help
         </h1>
         <p className="text-base text-[#4a5060] mb-10">
-          Everything you need to know about Arpelio fingering charts, worksheets, and supported instruments.
+          Everything you need to know about Arpelio fingering charts, worksheets, score import, and supported instruments.
         </p>
 
         {FAQS.map(section => (
@@ -203,7 +230,7 @@ export default function FAQPage() {
             }),
           }}
         />
-      </div>
+      </main>
       <Footer />
     </>
   );

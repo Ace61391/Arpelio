@@ -6,15 +6,17 @@ export default function Footer() {
       <div className="max-w-[1160px] mx-auto flex justify-between items-center flex-wrap gap-6">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <img src="/logo.svg" alt="" className="w-7 h-7 rounded-[7px]" />
+            <img src="/logo.svg" alt="" width={28} height={28} className="w-7 h-7 rounded-[7px]" />
             <span className="text-lg font-extrabold text-[#f0f1f4] tracking-tight">Arpelio</span>
           </div>
-          <p className="text-sm text-[#7a8294]">Fingering charts and printable quiz worksheets for band instruments. Free.</p>
+          <p className="text-sm text-[#7a8294]">Fingering charts, printable quiz worksheets, and fingerings for your own sheet music. Free.</p>
         </div>
         <div className="flex gap-8 flex-wrap">
           {[
             { label: 'Fingering charts', href: '/instruments' },
             { label: 'Worksheet builder', href: '/builder' },
+            { label: 'Score import', href: '/import' },
+            { label: 'Sight-reading builder', href: '/sight-reading' },
             { label: 'FAQ', href: '/faq' },
             { label: 'Contact', href: '/contact' },
           ].map(item => (
