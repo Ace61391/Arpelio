@@ -8,7 +8,7 @@ import Breadcrumb from '@/components/Breadcrumb';
 import JsonLd from '@/components/JsonLd';
 import NoteCell from '@/components/NoteCell';
 import PrintSheet, { SheetHeader, NameLine, SheetControls, SheetFooter } from '@/components/PrintSheet';
-import { chartNameOf } from '@/data/instruments';
+import { chartNameOf, labelOf, fullNameOf } from '@/data/instruments';
 import { SITE_URL, OG_BASE } from '@/data/site';
 import { breadcrumbList } from '@/data/structuredData';
 import {
@@ -129,7 +129,12 @@ export default function ScaleSheetPage({ params }) {
 
   const sheetSpan = { low: scale.ascending[0].written, high: scale.ascending[7].written };
   const sheetScaleWord = recorder ? `${w.K} major scale` : `Concert ${w.K} major scale`;
-  const footerLine = `${recorder ? 'Soprano recorder' : inst.name} · ${sheetScaleWord} · Fingerings from Arpelio · arpelio.com`;
+  const footerLine = `${recorder ? 'Soprano recorder' : fullNameOf(inst)} · ${sheetScaleWord} · Fingerings from Arpelio · arpelio.com`;
+
+  // Row sheets (flute, trombone): the name column is as wide as the longest shorthand on this sheet in
+  // JetBrains Mono (0.6 em per character: 12 px on screen, 8 pt in print), and never narrower than before.
+  const longest = Math.max(...[...scale.ascending, ...scale.descending].map(n => n.fingering.primary.text_notation.length));
+  const textWidth = { screen: Math.max(84, Math.ceil(longest * 7.2) + 4), print: Math.max(0.85, Math.ceil((longest * 6.4 + 4) / 96 * 100) / 100) };
 
   const cell = (n, degree) => {
     const common = {
@@ -139,21 +144,31 @@ export default function ScaleSheetPage({ params }) {
       srLabel: fingeringLabel(id, n.fingering.primary, n.spoken.symbolWithOctave),
     };
     if (rows) {
+      // Below sm the diagram takes its own line under name, shorthand and staff (up to 300 px wide; v46 review
+      // M3: beside a 15-character shorthand it shrank to under 120 px). From sm, and in print, one line: the
+      // diagram takes what the name column and staff leave (basis 0, so it never wraps) and shrinks rather than
+      // run past the card when the name column is wide (v46 gate R1); 1.95 in at most in print, as before.
+      // Screen-width variants (sm:) come after print: in the CSS and a print page is 7.5 in wide, so the print
+      // maximum needs !important.
       return (
-        <NoteCell {...common} layout="row" staffWidth={56}
+        <NoteCell {...common} layout="row" staffWidth={56} textWidth={textWidth}
           staffClass="h-[72px] w-auto shrink-0 print:h-[0.72in]"
-          diagramClass="flex-1 min-w-0 print:flex-none print:w-[1.95in]"
-          className="flex items-center gap-3 rounded-xl border border-line bg-white px-3 py-1.5 hover:border-accent transition-colors print:rounded-md print:border-gray-400 print:px-[0.06in] print:py-[0.03in] print:gap-[0.08in] print:break-inside-avoid" />
+          diagramClass="basis-full w-full max-w-[300px] mx-auto mt-1 sm:mt-0 sm:mx-0 sm:max-w-none sm:basis-0 sm:flex-1 sm:min-w-0 print:mt-0 print:mx-0 print:basis-0 print:flex-1 print:min-w-0 print:!max-w-[1.95in]"
+          className="flex flex-wrap items-center gap-x-3 rounded-xl border border-line bg-white px-3 py-1.5 hover:border-accent transition-colors sm:flex-nowrap print:flex-nowrap print:rounded-md print:border-gray-400 print:px-[0.06in] print:py-[0.03in] print:gap-[0.08in] print:break-inside-avoid" />
       );
     }
+    // Recorder shorthand is 10 characters ("T 123|4567", 72 px in text-xs mono) and stays on one line
+    // (QA v46 4): the recorder grid is 3 across below 420 px and 4 across up to lg (see columnGrid).
     return (
       <NoteCell {...common} layout="column" staffWidth={52}
         staffClass="h-[80px] w-auto print:h-[0.8in]"
-        diagramClass={recorder ? 'w-[44px] md:w-[56px] print:w-[0.62in]' : 'w-full max-w-[84px] print:w-[0.8in]'}
-        className="h-full flex flex-col items-center gap-1 rounded-xl border border-line bg-white px-1 py-2 hover:border-accent transition-colors print:rounded-md print:border-gray-400 print:py-[0.05in] print:break-inside-avoid" />
+        diagramClass={recorder ? 'w-[44px] md:w-[56px] print:w-[0.62in]' : 'w-full max-w-[84px] print:max-w-[0.76in]'}
+        classes={{ text: 'font-mono text-xs font-semibold text-ink text-center leading-tight whitespace-nowrap print:text-[9pt]' }}
+        className={`h-full flex flex-col items-center gap-1 rounded-xl border border-line bg-white ${recorder ? 'px-0.5' : 'px-1'} py-2 hover:border-accent transition-colors print:rounded-md print:border-gray-400 print:px-[0.04in] print:py-[0.05in] print:break-inside-avoid`} />
     );
   };
 
+  const columnGrid = `grid ${recorder ? 'grid-cols-3 min-[420px]:grid-cols-4 lg:grid-cols-8' : 'grid-cols-4 md:grid-cols-8'} gap-2 print:!grid-cols-8 print:gap-[0.06in]`;
   const ascending = scale.ascending.map(n => ({ n, degree: n.degree === 1 && n !== scale.ascending[0] ? 8 : n.degree }));
   // The library repeats the tonic only at the top: ascending is degrees 1–8, descending 7 down to 1.
   const descendingDegrees = scale.descending.map(n => n.degree);
@@ -181,7 +196,7 @@ export default function ScaleSheetPage({ params }) {
                 <li key={x.inst.id}>
                   <Link href={`/scales/${x.inst.id}/${keySlug}`} aria-current={x.inst.id === id ? 'page' : undefined}
                     className={`inline-flex items-center rounded-full min-h-10 sm:min-h-9 px-4 text-sm font-semibold border whitespace-nowrap transition-colors ${x.inst.id === id ? 'border-accent bg-accent-light text-accent' : 'border-line bg-white text-body hover:border-[#c9ced8]'}`}>
-                    {x.inst.shortName} ({x.s.writtenKey.name})
+                    {labelOf(x.inst)} ({x.s.writtenKey.name})
                   </Link>
                 </li>
               ))}
@@ -189,7 +204,7 @@ export default function ScaleSheetPage({ params }) {
             <div className="w-full flex flex-wrap items-center justify-between gap-2 mt-1">
               <div className="flex flex-wrap gap-2 text-sm">
                 {prev && <Link href={`/scales/${id}/${prev.concertKey.slug}`} className="inline-flex items-center min-h-11 font-semibold text-accent hover:underline">← {pagerText(prev)}</Link>}
-                {prev && next && <span aria-hidden="true" className="text-[#d0d4dc]">|</span>}
+                {prev && next && <span aria-hidden="true" className="h-4 w-px self-center bg-[#d0d4dc]" />}
                 {next && <Link href={`/scales/${id}/${next.concertKey.slug}`} className="inline-flex items-center min-h-11 font-semibold text-accent hover:underline">{pagerText(next)} →</Link>}
               </div>
               <span className="text-xs text-muted">Prints on one portrait page.</span>
@@ -220,11 +235,11 @@ export default function ScaleSheetPage({ params }) {
           ) : (
             <>
               <h2 className={groupLabel}>Ascending</h2>
-              <ol className="grid grid-cols-4 md:grid-cols-8 gap-2 print:grid-cols-8 print:gap-[0.06in]">
+              <ol className={columnGrid}>
                 {ascending.map(({ n, degree }) => <li key={`a${n.midi}`}>{cell(n, degree)}</li>)}
               </ol>
               <h2 className={groupLabel}>Descending</h2>
-              <ol className="grid grid-cols-4 md:grid-cols-8 gap-2 print:grid-cols-8 print:gap-[0.06in]">
+              <ol className={columnGrid}>
                 {scale.descending.map((n, k) => <li key={`d${n.midi}`}>{cell(n, descendingDegrees[k])}</li>)}
               </ol>
             </>
@@ -244,7 +259,7 @@ export default function ScaleSheetPage({ params }) {
                 {withKey.filter(x => x.inst.id !== id).map(x => (
                   <li key={x.inst.id}>
                     <Link href={`/scales/${x.inst.id}/${keySlug}`} className={RELATED_LINK}>
-                      {x.inst.shortName} ({x.s.writtenKey.name})
+                      {labelOf(x.inst)} ({x.s.writtenKey.name})
                     </Link>
                   </li>
                 ))}

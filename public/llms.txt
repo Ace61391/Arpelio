@@ -19,7 +19,7 @@ The site does three things:
    Sibelius, Dorico and most other notation programs), pick an instrument, and print the
    part, transposed, with a fingering diagram under every note.
 2. **Browse fingering charts** — every note for an instrument, with a diagram,
-   the fingering in words, and alternates (none on recorder).
+   the fingering in words, and alternates where the chart has them.
 3. **Build printable worksheets** — pick an instrument and a set of notes, then
    print one of three sheets: a reference chart, an "identify the note" quiz, or
    a "fill the blank diagram" quiz. Quizzes can print a teacher answer key.
@@ -41,6 +41,7 @@ Clarinet and saxophone charts are not available yet.
 - [Home](https://www.arpelio.com/): what Arpelio is: score import, charts, and the three worksheet types
 - [Score import](https://www.arpelio.com/import): open a MusicXML file and print it with a fingering under every note
 - [Fingering charts](https://www.arpelio.com/instruments): index of all instruments
+- [Find a note](https://www.arpelio.com/fingerings): every note of every instrument, linked to its note page; pick the instrument, then the note
 - [Worksheet builder](https://www.arpelio.com/builder): pick notes, print a chart or quiz
 - [FAQ](https://www.arpelio.com/faq): how to read the diagrams, worksheet types, score import, printing, accuracy
 - [Contact](https://www.arpelio.com/contact): report a fingering error or ask a question
@@ -55,7 +56,7 @@ Clarinet and saxophone charts are not available yet.
   ("How to play B♭ (A♯) on flute"). Each has the fingering diagram, the note on
   the staff, what it sounds (concert pitch) on band instruments, notes with the
   same fingering or slide position, the fingering in words, alternates where the
-  chart has them (none on recorder), and the same concert pitch on the other band instruments. Slugs use one
+  chart has them, and the same concert pitch on the other band instruments. Slugs use one
   spelling per note (b-flat, e-flat, a-flat, f-sharp; c-sharp on treble-clef
   instruments, d-flat on trombone, euphonium and tuba); the other spelling
   redirects.

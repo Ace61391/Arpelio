@@ -26,9 +26,15 @@
   --staff-line: #b0b5c0;
 }
 
+/* The sticky header is 65px tall. scroll-padding keeps whatever the browser scrolls to (a #fragment, the skip
+   link's #main, a focused control, the <main> Next.js focuses after a client navigation) below it. */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
+/* The header itself sits inside that padding. Without this, focusing one of its controls makes the browser
+   scroll the page up to "reveal" it. */
+header.sticky :is(a, button) { scroll-margin-top: -80px; }
 
 body {
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
@@ -48,6 +54,20 @@ body {
    (design review v45 H1), so monospace text is set without ligatures. */
 .font-mono, code, kbd, samp { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
 
+/* Header menu rows (src/components/Nav.js), written once here because every page carries the menus twice. */
+@layer components {
+  .nav-row { @apply flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold text-ink hover:bg-[#f8f9fb]; }
+  .nav-row-phone { @apply flex min-h-11 items-center gap-3 rounded-lg px-2 text-base font-semibold text-ink hover:bg-[#f8f9fb]; }
+  .nav-row[aria-current], .nav-row-phone[aria-current] { @apply bg-accent-light text-accent; }
+  .nav-ws { @apply block min-h-11 rounded-lg px-3 py-2 hover:bg-[#f8f9fb]; }
+  .nav-ws-phone { @apply flex min-h-11 flex-col justify-center rounded-lg px-2 py-2 hover:bg-[#f8f9fb]; }
+  .nav-ws[aria-current], .nav-ws-phone[aria-current] { @apply bg-accent-light; }
+  .nav-ws-title { @apply flex items-center gap-2 text-sm font-semibold text-ink; }
+  .nav-ws-phone .nav-ws-title { @apply text-base; }
+  .nav-ws-desc { @apply block text-xs text-muted; }
+  .nav-ws-phone .nav-ws-desc { @apply text-sm; }
+}
+
 /* One focus ring for the whole site (DESIGN-PRINCIPLES "Focus and page frame"); components with their own
    ring (focus-visible:ring-*) keep it. */
 :focus-visible { outline: 2px solid #3d5be3; outline-offset: 2px; }
@@ -61,8 +81,8 @@ body {
   animation: fadeUp 0.5s ease both;
 }
 
-/* Anchor targets (e.g. /first-five-notes#bb-trumpet) land below the sticky nav (73px) instead of under it. */
-main [id] { scroll-margin-top: 88px; }
+/* Anchor targets land below the sticky header through html's scroll-padding-top (above); no scroll-margin, or
+   the two would add up. */
 
 /* Print — hide app chrome, fit content to page */
 @media print {

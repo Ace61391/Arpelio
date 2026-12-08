@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -270,11 +271,12 @@ export default function NotePage({ params }) {
                   <dt className="font-semibold text-muted">{sameLabel}</dt>
                   <dd className="text-ink">
                     {same.length
+                      // Each name stays on one line ("B♭3 (A♯3)"); the line may break only between names.
                       ? same.map((n, k) => (
-                        <span key={n.slug}>
+                        <Fragment key={n.slug}>
                           {k > 0 && ' · '}
-                          <Link href={noteHref(id, n.slug)} className={linkCls}>{n.title.symbolWithOctave}</Link>
-                        </span>
+                          <Link href={noteHref(id, n.slug)} className={`${linkCls} whitespace-nowrap`}>{n.title.symbolWithOctave}</Link>
+                        </Fragment>
                       ))
                       : `No other note on this chart uses ${text}.`}
                   </dd>

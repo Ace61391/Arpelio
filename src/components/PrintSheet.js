@@ -6,7 +6,7 @@ import PrintButton from './PrintButton';
 
 export default function PrintSheet({ children, className = '' }) {
   return (
-    <article className={`sheet bg-white border border-line rounded-2xl p-5 md:p-8 print:border-0 print:rounded-none print:p-0 print:shadow-none ${className}`}>
+    <article className={`sheet bg-white border border-line rounded-2xl p-4 sm:p-5 md:p-8 print:border-0 print:rounded-none print:p-0 print:shadow-none ${className}`}>
       {children}
     </article>
   );

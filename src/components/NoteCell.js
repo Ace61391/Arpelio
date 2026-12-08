@@ -29,7 +29,7 @@ const DEFAULTS = {
   row: {
     degree: 'block text-xs font-mono text-muted print:text-[7pt]',
     name: 'block text-xl font-bold text-ink leading-tight print:text-[12pt]',
-    text: 'block font-mono text-xs text-ink leading-tight print:text-[8pt]',
+    text: 'block font-mono text-xs text-ink leading-tight whitespace-nowrap print:text-[8pt]',
     caption: 'block text-xs text-muted leading-tight print:text-[7pt]',
   },
   inline: {
@@ -41,7 +41,7 @@ const DEFAULTS = {
 export default function NoteCell({
   instrumentId, clef = 'treble', label, written, elements = [], text, span = null,
   layout = 'column', diagramClass = '', href, current = false, degree, caption,
-  className = '', srLabel, staffWidth = 52, staffClass = 'h-[80px] w-auto', classes = {},
+  className = '', srLabel, staffWidth = 52, staffClass = 'h-[80px] w-auto', classes = {}, textWidth = null,
 }) {
   const c = { ...DEFAULTS[layout], ...classes };
   const staff = <StaffNote note={written} clef={clef} width={staffWidth} span={span} className={staffClass} />;
@@ -59,7 +59,10 @@ export default function NoteCell({
   if (layout === 'row') {
     body = (
       <>
-        <div className="w-[84px] shrink-0 print:w-[0.85in]">
+        {/* textWidth { screen: px, print: in }: the column fits the longest shorthand on the sheet on one line,
+            so every row's diagram starts at the same x (v45 gate: "T 12-|--- Eb" wrapped at 84px). */}
+        <div className="w-[var(--nc-w,84px)] shrink-0 print:w-[var(--nc-pw,0.85in)]"
+          style={textWidth ? { '--nc-w': `${textWidth.screen}px`, '--nc-pw': `${textWidth.print}in` } : undefined}>
           {degree != null && <span className={c.degree}>{degree}</span>}
           {name}
           <span className={c.text}>{text}</span>

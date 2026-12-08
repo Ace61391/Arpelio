@@ -13,7 +13,7 @@ export const metadata = {
     title: 'Contact Us | Arpelio',
     description: 'Get in touch with the Arpelio team.',
     url: `${SITE_URL}/contact`,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — Fingering Charts for Every Band Instrument' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — fingering charts for recorder, flute and brass' }],
   },
   twitter: {
     card: 'summary',

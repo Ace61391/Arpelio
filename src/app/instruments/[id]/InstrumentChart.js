@@ -1,8 +1,6 @@
 'use client';
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import Nav from '@/components/Nav';
-import Footer from '@/components/Footer';
 import StaffNote from '@/components/StaffNote';
 import FingeringDiagram from '@/components/FingeringDiagram';
 import KeyReference from '@/components/KeyReference';
@@ -10,11 +8,12 @@ import Breadcrumb from '@/components/Breadcrumb';
 import RelatedLink from '@/components/RelatedLink';
 import { BTN_PRIMARY, BTN_SECONDARY } from '@/components/buttons';
 import { getInstrument, VISIBLE_INSTRUMENTS, chartNameOf, chartTitleOf, chartSubtitleOf } from '@/data/instruments';
-import { getInstrumentData } from '@/data/loader';
 
-// The chart data's prose is shown only when SHOW_DATA_PROSE (chartProse.js) is true; the words shown instead
-// are computed on the server from the fingerings themselves (src/lib/fingeringWords.js) and arrive in noteLinks.
-import { SHOW_DATA_PROSE, BEGINNER_FILTER_INSTRUMENTS, showAlternatesOn } from './chartProse';
+// This client component never imports the chart data: page.js (server) passes `notes`, only the fields the
+// chart draws (elements, shorthand, octave group, beginner flag), so no client chunk carries the data's
+// prose (practice tips, common errors, descriptions). The words shown are computed on the server from the
+// fingerings themselves (src/lib/fingeringWords.js) and arrive in noteLinks.
+import { BEGINNER_FILTER_INSTRUMENTS } from './chartProse';
 
 // Compact phone layouts by family (below sm; design reviews v43 "Chart pages" and v45 H4/H5): valves and
 // recorder two cards across; flute and trombone (long diagrams) one row per note in fixed columns: the name
@@ -46,6 +45,7 @@ const familyOf = id => (id === 'recorder' ? 'recorder' : id === 'flute' || id ==
 const PILL = 'inline-flex items-center rounded-full border min-h-10 sm:min-h-9 px-4 text-sm font-semibold whitespace-nowrap transition-colors';
 const pillCls = on => `${PILL} ${on ? 'border-accent bg-accent-light text-accent' : 'border-line bg-white text-body hover:border-[#c9ced8]'}`;
 
+// The pill labels; the FAQ names them the same way.
 const OCTAVE_FILTERS = [
   { id: 'all', label: 'All notes' },
   { id: 'beginner', label: 'Beginner' },
@@ -54,53 +54,34 @@ const OCTAVE_FILTERS = [
   { id: '3', label: '3rd octave' },
 ];
 
-// The interactive chart. page.js (server) renders it with the metadata and JSON-LD, and passes noteLinks:
+// The interactive chart, the page's <main> (page.js renders the header and footer around it, so their
+// server-built menus stay out of this bundle). page.js (server) renders it with the metadata and JSON-LD, and passes notes (see
+// above; hasAlternates: whether this chart shows alternates at all) and noteLinks:
 // for each chart entry (keyed by the chart's written name) the note page's href, its names in the library's
 // primary spelling (label "B♭4 (A♯4)", primary "B♭4", secondary "A♯4"), the fingering sentence and the
 // alternates' words ({ text, sentence, label, name }), so the word and spelling rules stay on the server and
 // the client bundle does not carry them.
-export default function InstrumentChart({ id, noteLinks = {}, scalesHref = null, firstFiveHref = null, scalesLabel = '', allNotesTable = null }) {
+export default function InstrumentChart({ id, notes = [], hasAlternates = false, noteLinks = {}, scalesHref = null, firstFiveHref = null, scalesLabel = '', allNotesTable = null }) {
   const instMeta = getInstrument(id);
-  const instData = getInstrumentData(id);
   const [octaveFilter, setOctaveFilter] = useState('all');
   const [selectedNote, setSelectedNote] = useState(null);
   const [holeStyle, setHoleStyle] = useState('double');
 
-  // Memoised so the filters below do not recompute on every render (instData is a static import per id).
-  const fingerings = useMemo(() => instData?.fingerings || [], [instData]);
+  const availableOctaves = useMemo(() => new Set(notes.flatMap(f => f.octaves)), [notes]);
 
-  const availableOctaves = useMemo(() => {
-    const octaves = new Set();
-    fingerings.forEach(f => {
-      const o = (f.octave || f.register || '').toLowerCase();
-      if (o.includes('1st') || o.includes('chalumeau') || o.includes('low')) octaves.add('1');
-      if (o.includes('2nd') || o.includes('clarion') || o.includes('mid') || o.includes('palm')) octaves.add('2');
-      if (o.includes('3rd') || o.includes('altissimo') || o.includes('high') || o.includes('upper')) octaves.add('3');
-    });
-    return octaves;
-  }, [fingerings]);
+  const filteredNotes = useMemo(() => notes.filter(f => {
+    if (octaveFilter === 'all') return true;
+    if (octaveFilter === 'beginner') return f.beginner;
+    return f.octaves.includes(octaveFilter);
+  }), [notes, octaveFilter]);
 
-  const filteredNotes = useMemo(() => {
-    return fingerings.filter(f => {
-      if (octaveFilter === 'all') return true;
-      if (octaveFilter === 'beginner') return f.pedagogy?.beginner_note;
-      const o = (f.octave || f.register || '').toLowerCase();
-      if (octaveFilter === '1') return o.includes('1st') || o.includes('chalumeau') || o.includes('low');
-      if (octaveFilter === '2') return o.includes('2nd') || o.includes('clarion') || o.includes('mid') || o.includes('palm');
-      if (octaveFilter === '3') return o.includes('3rd') || o.includes('altissimo') || o.includes('high') || o.includes('upper');
-      return true;
-    });
-  }, [fingerings, octaveFilter]);
-
-  if (!instMeta || !instData) {
+  if (!instMeta || !notes.length) {
     return (
       <>
-        <Nav />
         <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-20 max-w-[1160px] mx-auto text-center">
           <h1 className="text-2xl font-bold text-ink mb-4">Instrument not found</h1>
           <Link href="/instruments" className="text-accent font-semibold">← Back to instruments</Link>
         </main>
-        <Footer />
       </>
     );
   }
@@ -109,17 +90,16 @@ export default function InstrumentChart({ id, noteLinks = {}, scalesHref = null,
   const otherCharts = VISIBLE_INSTRUMENTS.filter(i => i.id !== id);
   const instWord = instMeta.shortName === 'French Horn' ? 'French horn' : instMeta.shortName.toLowerCase();
   const filterName = OCTAVE_FILTERS.find(o => o.id === octaveFilter)?.label || 'All notes';
-  const words = f => noteLinks[f.note.written] || {};
-  // Alternates as the page shows them: the server's computed words when present, else (recorder, whose
-  // alternates have no verified words) the diagram and text fingering only.
+  const words = f => noteLinks[f.written] || {};
+  // Alternates as the page shows them: the server's computed words when present, else the diagram and text
+  // fingering only. None when the chart shows no alternates (recorder while SHOW_RECORDER_ALTERNATES is
+  // false, and charts with none in the data): no badge, no panel.
   const phone = PHONE[familyOf(id)];
-  // Recorder shows none while SHOW_RECORDER_ALTERNATES is false (chartProse.js): no badge, no panel.
-  const altsOf = f => (!showAlternatesOn(id) ? [] : words(f).alternates || (f.alternates || []).map(a => ({ text: a.text_notation, sentence: null, name: null })));
+  const altsOf = f => (!hasAlternates ? [] : words(f).alternates || f.alternates.map(a => ({ text: a.text, sentence: null, name: null })));
   const showBeginner = BEGINNER_FILTER_INSTRUMENTS.includes(id);
 
   return (
     <>
-      <Nav />
       <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0">
         {/* Same three steps as the BreadcrumbList JSON-LD in page.js */}
         <Breadcrumb className="mb-4 text-sm" items={[
@@ -128,15 +108,17 @@ export default function InstrumentChart({ id, noteLinks = {}, scalesHref = null,
           { name: chartNameOf(instMeta), href: `/instruments/${id}` },
         ]} />
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 print:mb-3">
-          <div>
+        {/* Below lg the buttons sit in one row under the title (as on phones); from lg beside it, never wrapping
+            (design review v45 M1: at 768 they stacked at uneven widths). */}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8 print:mb-3">
+          <div className="min-w-0 lg:max-w-[60%]">
             <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-1 print:text-2xl">{chartTitleOf(instMeta)}</h1>
             {/* Two lines reserved on phones: a one-line subtitle near the edge (trumpet at 375) can take two lines
                 in the fallback font, and the page shifted when the web font arrived (QA v45 Q2). */}
             <p className="text-sm text-body max-w-prose max-sm:min-h-10">{chartSubtitleOf(instMeta)}</p>
             <p className="hidden print:block text-sm text-ink mt-1">Showing: {filterName} ({filteredNotes.length} notes)</p>
           </div>
-          <div className="flex gap-2 flex-wrap print:hidden">
+          <div className="flex flex-wrap lg:flex-nowrap gap-2 shrink-0 print:hidden">
             <Link href={`/builder?instrument=${id}&mode=reference`} className={BTN_PRIMARY}>
               Build a printable chart
             </Link>
@@ -173,15 +155,20 @@ export default function InstrumentChart({ id, noteLinks = {}, scalesHref = null,
         {/* Cards in a row share a height; an opened card spans the whole row, so it never stretches neighbours. */}
         <div className={`grid ${phone.grid} sm:grid-cols-2 md:grid-cols-3 sm:gap-4 print:grid-cols-4 print:gap-2`}>
           {filteredNotes.map(f => {
-            const isSelected = selectedNote === f.note.written;
+            const isSelected = selectedNote === f.written;
             const w = words(f);
             const alts = altsOf(f);
             const altCount = alts.length;
             // An opened card with alternates spans the row from sm up (v45 H3): the primary keeps one column's
             // width on the left and the alternates sit beside it in the same column width.
             const open = isSelected && altCount > 0;
+            // Only a card with alternates to show is a toggle (v45 gate); the others are plain cards.
+            const Head = altCount > 0 ? 'button' : 'div';
+            const headProps = altCount > 0
+              ? { type: 'button', onClick: () => setSelectedNote(isSelected ? null : f.written), 'aria-pressed': isSelected }
+              : {};
             return (
-              <div key={f.note.written}
+              <div key={f.written}
                 className={`bg-white border rounded-card ${phone.card} flex flex-col items-center gap-2 transition-colors print:p-1.5 print:gap-1 print:break-inside-avoid ${
                   open ? 'col-span-full sm:grid sm:grid-cols-2 md:grid-cols-3 sm:gap-x-4 sm:items-start print:col-span-1 print:flex' : ''
                 } ${
@@ -189,14 +176,12 @@ export default function InstrumentChart({ id, noteLinks = {}, scalesHref = null,
                 }`}>
                 {/* A real button (keyboard and screen readers) that opens the alternates; spans with block/flex
                     classes keep the layout, since a button may only contain phrasing content. */}
-                <button type="button"
-                  onClick={() => setSelectedNote(isSelected ? null : f.note.written)}
-                  aria-pressed={isSelected}
-                  className={`w-full flex flex-col items-center gap-2 print:gap-1 cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${phone.button}`}>
+                <Head {...headProps}
+                  className={`w-full flex flex-col items-center gap-2 print:gap-1 rounded-lg ${altCount > 0 ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2' : ''} ${phone.button}`}>
                   {/* On phones (row layout) this is the left column; from sm up it dissolves (contents) into the card. */}
                   <span className={phone.head}>
                     <span className={`flex items-baseline gap-x-2 ${phone.name}`}>
-                      <span className="block text-xl font-bold text-ink print:text-base">{w.primary || f.note.display}</span>
+                      <span className="block text-xl font-bold text-ink print:text-base">{w.primary || f.written}</span>
                       {w.secondary && <span className="text-xs font-semibold text-muted">{w.secondary}</span>}
                       {altCount > 0 && (
                         <span className="self-center text-xs font-semibold text-accent bg-accent-light px-1.5 py-0.5 rounded-full whitespace-nowrap print:hidden">
@@ -204,18 +189,18 @@ export default function InstrumentChart({ id, noteLinks = {}, scalesHref = null,
                         </span>
                       )}
                     </span>
-                    <StaffNote note={w.written || f.note.written} clef={clef} width={52} className={`print:h-[0.4in] print:w-auto ${phone.staff}`} />
+                    <StaffNote note={w.written || f.written} clef={clef} width={52} className={`print:h-[0.4in] print:w-auto ${phone.staff}`} />
                   </span>
                   <span className={`flex justify-center w-full min-w-0 [&_svg]:max-w-full [&_svg]:h-auto ${phone.diagram || ''}`}>
-                    <FingeringDiagram instrumentId={id} elements={f.primary.elements} size="md" holeStyle={holeStyle} />
+                    <FingeringDiagram instrumentId={id} elements={f.elements} size="md" holeStyle={holeStyle} />
                   </span>
-                  <span className={`block font-mono text-sm text-body text-center whitespace-nowrap max-sm:col-span-2 ${phone.text}`}>{f.primary.text_notation}</span>
-                  {w.sentence && <span className="block text-xs text-body text-center leading-snug max-sm:col-span-2 print:text-[7pt] print:leading-tight">{w.sentence}</span>}
-                </button>
+                  <span className={`block font-mono text-sm text-body text-center whitespace-nowrap max-sm:col-span-2 ${phone.text}`}>{f.text}</span>
+                  {w.sentence && <span className="block text-xs text-body text-center leading-snug [text-wrap:pretty] max-sm:col-span-2 print:text-[7pt] print:leading-tight">{w.sentence}</span>}
+                </Head>
 
                 {open && (
                   <div className="block w-full mt-2 pt-3 border-t border-line sm:mt-0 sm:pt-0 sm:border-t-0 sm:border-l sm:pl-4 md:col-span-2 print:mt-2 print:pt-2 print:pl-0 print:border-l-0 print:border-t">
-                    <span className="block text-xs font-semibold text-muted mb-2 text-center whitespace-nowrap">Alternate fingerings</span>
+                    <span className="block text-xs font-semibold text-muted mb-2 text-center whitespace-nowrap">{id === 'trombone' ? 'Alternate positions' : 'Alternate fingerings'}</span>
                     <span className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 print:grid-cols-1">
                       {alts.map((alt, i) => (
                         <span key={i} className={`flex flex-col items-center gap-1 ${phone.alt}`}>
@@ -225,10 +210,7 @@ export default function InstrumentChart({ id, noteLinks = {}, scalesHref = null,
                             <FingeringDiagram instrumentId={id} elements={f.alternates[i].elements} size="md" holeStyle={holeStyle} />
                           </span>
                           <span className="block font-mono text-xs text-body">{alt.text}</span>
-                          {alt.sentence && <span className="block text-xs text-body text-center leading-snug">{alt.sentence}</span>}
-                          {SHOW_DATA_PROSE && f.alternates[i].description && (
-                            <span className="block text-xs text-muted text-center italic">{f.alternates[i].description}</span>
-                          )}
+                          {alt.sentence && <span className="block text-xs text-body text-center leading-snug [text-wrap:pretty]">{alt.sentence}</span>}
                         </span>
                       ))}
                     </span>
@@ -275,7 +257,6 @@ export default function InstrumentChart({ id, noteLinks = {}, scalesHref = null,
           </ul>
         </section>
       </main>
-      <Footer />
     </>
   );
 }

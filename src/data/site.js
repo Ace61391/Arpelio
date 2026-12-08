@@ -5,7 +5,7 @@ export const SITE_NAME = 'Arpelio';
 
 // The home page's meta description, also its WebSite JSON-LD description.
 export const HOME_DESCRIPTION =
-  'Free fingering charts for 7 band instruments, printable quiz worksheets with answer keys, and score import that puts a fingering under every note.';
+  'Free fingering charts for recorder, flute, trumpet, horn, trombone, euphonium and tuba: a page per note, printable quizzes and fingerings under your music.';
 
 // Absolute URL for a path on the site: absoluteUrl('/faq') -> https://www.arpelio.com/faq
 export const absoluteUrl = (path = '/') => (path === '/' ? SITE_URL : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`);

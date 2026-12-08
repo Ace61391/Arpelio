@@ -200,3 +200,14 @@ Measured on production with headless Chrome at 375, 768 and 1280 px.
 19. **At most one callout per card; warnings sit in the content, in neutral amber, with no alarm words.** Each status is said once, next to the thing it describes. Sources: https://design-system.service.gov.uk/components/notification-banner/ , https://www.nngroup.com/articles/indicators-validations-notifications/
 20. **Every row action says which row it acts on to screen readers.** Source: https://design-system.service.gov.uk/components/summary-list/
 21. **A printed answer key names itself in the page title and in every running header, once.** Source: Carnegie Hall Music Educators Toolbox student and teacher worksheets.
+
+## Added from the Release 4 reviews (2026-12-08)
+
+22. **The visible sentence is the diagram's text alternative.** Where a fingering is stated in words next to its diagram, the diagram is hidden from screen readers; where no sentence is visible, the link carries the words. Source: https://www.w3.org/WAI/tutorials/images/complex/
+23. **On phones, rows people compare keep name, staff and diagram in fixed positions and at one width.**
+24. **Every printed page except the last is at least two-thirds full.**
+25. **Fingering shorthand is set without ligatures.** `-|` must print as two characters.
+26. **Never use dense grid packing on ordered reference grids.** Visual order equals pitch order equals DOM order (WCAG 1.3.2, 2.4.3). An opened card spans its row instead.
+27. **Finders are progressive enhancement over real links.** Every destination is a link in the server HTML.
+28. **Site navigation uses the disclosure pattern, never `role="menu"`.** Source: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/
+29. **Cards in a row share one height; actions align along the bottom.**

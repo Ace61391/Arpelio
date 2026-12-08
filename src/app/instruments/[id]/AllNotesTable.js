@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SHOW_DATA_PROSE, showAlternatesOn } from './chartProse';
+import { SHOW_DATA_PROSE } from './chartProse';
 
 // Every note of the chart in plain text, rendered on the server: readable without the filters, and by search
 // engines and screen readers. noteLinks is the same per-note object InstrumentChart gets (page.js): names,
@@ -7,11 +7,10 @@ import { SHOW_DATA_PROSE, showAlternatesOn } from './chartProse';
 // there are no computed alternate words, so its alternates show as text fingerings only (orchestrator decision 3).
 const TH = 'px-4 py-2 text-xs font-semibold uppercase tracking-wide text-muted bg-[#f8f9fb]';
 
-export default function AllNotesTable({ id, fingerings, noteLinks, instWord }) {
+// withAlts: whether the chart shows alternates (page.js: off on recorder, and on charts with none in the data).
+export default function AllNotesTable({ id, fingerings, noteLinks, instWord, withAlts = false }) {
   const words = f => noteLinks[f.note.written] || {};
   const altsOf = f => words(f).alternates || (f.alternates || []).map(a => ({ text: a.text_notation, sentence: null, name: null }));
-  // No Alternates column on recorder while SHOW_RECORDER_ALTERNATES is false (chartProse.js).
-  const withAlts = showAlternatesOn(id);
   return (
     <section className="mt-14 print:hidden" aria-labelledby="all-notes">
       <h2 id="all-notes" className="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-2">

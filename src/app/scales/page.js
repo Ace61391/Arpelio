@@ -72,7 +72,7 @@ export default function ScalesHub() {
         </section>
 
         <section className="mt-10 md:mt-12">
-          <h2 className={h2Cls}>Concert key to written key for every band instrument</h2>
+          <h2 className={h2Cls}>Concert key to written key for flute and brass</h2>
           <div className="overflow-x-auto border border-line rounded-card bg-white">
             <table className="w-full text-sm text-left">
               <thead className="bg-[#f8f9fb] text-xs font-semibold uppercase tracking-wide text-muted">

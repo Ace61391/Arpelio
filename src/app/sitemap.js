@@ -36,6 +36,7 @@ export default function sitemap() {
   return [
     { url: SITE_URL, lastModified: LASTMOD.home, changeFrequency: 'weekly', priority: 1.0 },
     { url: `${SITE_URL}/instruments`, lastModified: LASTMOD.indexes, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${SITE_URL}/fingerings`, lastModified: LASTMOD.indexes, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/import`, lastModified: LASTMOD.tools, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/builder`, lastModified: LASTMOD.tools, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/sight-reading`, lastModified: LASTMOD.tools, changeFrequency: 'monthly', priority: 0.8 },

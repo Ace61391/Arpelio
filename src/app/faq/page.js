@@ -13,7 +13,7 @@ export const metadata = {
     title: 'FAQ & Help | Arpelio',
     description: 'Answers to common questions about Arpelio fingering charts, worksheets, and supported instruments.',
     url: `${SITE_URL}/faq`,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — Fingering Charts for Every Band Instrument' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — fingering charts for recorder, flute and brass' }],
   },
   twitter: {
     card: 'summary',
@@ -93,7 +93,7 @@ const FAQS = [
       },
       {
         q: 'Can I filter by octave?',
-        a: 'Yes. Each instrument page has filter buttons for All Notes, 1st Octave, 2nd Octave, and 3rd Octave (where applicable), and Beginner on recorder, trumpet and French horn. The available filters depend on the instrument\'s range.',
+        a: 'Yes. Each instrument page has filter buttons for All notes, 1st octave, 2nd octave and 3rd octave (where the range has them), and Beginner on recorder, trumpet and French horn. The available filters depend on the instrument\'s range.',
       },
     ],
   },

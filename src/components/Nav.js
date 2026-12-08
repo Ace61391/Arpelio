@@ -1,101 +1,120 @@
-'use client';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useState, useRef, useEffect } from 'react';
-import { BTN_SECONDARY } from './buttons';
+import NavLink from './NavLink';
+import NavShell from './NavShell';
+import { VISIBLE_INSTRUMENTS, labelOf } from '@/data/instruments';
 
-// The Worksheets dropdown: links, '-' for a divider, { heading } for a small group title.
-const MENU = [
-  { href: '/builder?mode=reference', title: 'Reference chart', desc: 'Pick notes → print a study guide' },
-  { href: '/builder?mode=identify', title: 'Quiz: identify the note', desc: 'Diagram shown → students name the note' },
-  { href: '/builder?mode=fill', title: 'Quiz: fill the chart', desc: 'Note shown → students fill a blank diagram' },
+// Site header (Release 5 spec, section 3). APG disclosure navigation: buttons with aria-expanded show lists
+// of links; never role="menu". This file builds the menu markup on the server; NavShell (client) holds the
+// open/close behaviour. Every panel is always rendered (closed = `hidden`), so all menu links are in the
+// server HTML. With JavaScript off the buttons do nothing, and the same pages are reachable from the footer,
+// /instruments, /fingerings and /builder.
+
+const WORKSHEETS = [
+  { href: '/builder?mode=reference', title: 'Reference chart', desc: 'Pick notes, print a study guide' },
+  { href: '/builder?mode=identify', title: 'Quiz: identify the note', desc: 'Diagram shown, students name the note' },
+  { href: '/builder?mode=fill', title: 'Quiz: fill the chart', desc: 'Note shown, students fill a blank diagram' },
+  { href: '/first-five-notes', title: 'First five notes', desc: 'Concert B♭ to F for brass and flute' },
   '-',
-  { href: '/import', title: 'Score import', desc: 'Add fingerings under every note of your MusicXML music' },
+  { href: '/import', title: 'Score import', desc: 'Fingerings under every note of your MusicXML music' },
   { href: '/sight-reading', title: 'Sight-reading builder', beta: true, desc: 'Fresh exercises from the notes students know' },
   { href: '/rhythm-reading', title: 'Rhythm reading', beta: true, desc: 'Rhythm-only sheets with a counting answer key' },
-  '-',
-  { heading: 'Printable sheets' },
-  { href: '/scales', title: 'Scale sheets', desc: '12 concert scales with fingerings' },
-  { href: '/first-five-notes', title: 'First five notes', desc: 'Concert B♭ to F for brass and flute' },
 ];
 
-export default function Nav() {
-  const pathname = usePathname();
-  const [toolsOpen, setToolsOpen] = useState(false);
-  const menuRef = useRef(null);
+const TAG = 'rounded-md bg-[#f3f4f7] px-2 py-0.5 text-xs text-body whitespace-nowrap';
+const TINT = inst => (inst.family === 'brass' ? 'bg-[#fdf3e3]' : 'bg-[#e8f6f0]');
+// Every page carries these menus twice (HTML and the RSC payload), so the row styles are short component
+// classes in globals.css (nav-row, nav-row-phone, nav-ws, nav-ws-phone) with the spec's utilities, and the
+// phone menu's instrument pictures are static files (public/nav/*.svg, the InstrumentArt drawings in the
+// InstrumentTile tint) instead of inline SVG.
+const DESK_ROW = 'nav-row';
+const PHONE_ROW = 'nav-row-phone';
+const PHONE_H = 'text-sm font-semibold text-muted';
+const PHONE_GROUP = 'mt-6 border-t border-line pt-4';
 
-  useEffect(() => {
-    const onClick = (e) => {
-      if (menuRef.current && !menuRef.current.contains(e.target)) setToolsOpen(false);
-    };
-    document.addEventListener('mousedown', onClick);
-    return () => document.removeEventListener('mousedown', onClick);
-  }, []);
-
-  // Close the menu whenever the route changes
-  useEffect(() => { setToolsOpen(false); }, [pathname]);
-
-  // Escape closes the menu and returns focus to its button
-  const onMenuKeyDown = (e) => {
-    if (e.key === 'Escape' && toolsOpen) {
-      setToolsOpen(false);
-      menuRef.current?.querySelector('button')?.focus();
-    }
-  };
-
-  const linkCls = (active) =>
-    `text-sm font-semibold transition-colors ${active ? 'text-accent' : 'text-body hover:text-accent'}`;
-
+function WorksheetRow({ w, phone }) {
   return (
-    <nav aria-label="Main" className="px-4 sm:px-6 md:px-8 py-4 flex items-center justify-between max-w-[1160px] mx-auto sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-line">
-      <Link href="/" className="flex items-center gap-2">
-        <img src="/logo.svg" alt="Arpelio" width={32} height={32} className="w-8 h-8 rounded-lg" />
-        <span className="text-xl font-extrabold text-ink tracking-tight">Arpelio</span>
-      </Link>
-      {/* min-h-10: on phones "Fingering charts" wraps to two lines once the web font arrives; keeping two
-          lines' height from the first paint stops the whole page shifting down (as tall as the button on wider screens) */}
-      <div className="flex items-center gap-5 md:gap-7 min-h-10">
-        <Link href="/instruments" className={linkCls(pathname?.startsWith('/instruments'))}>
-          Fingering charts
-        </Link>
-        <Link href="/scales" className={`hidden md:inline ${linkCls(pathname?.startsWith('/scales'))}`}>
-          Scales
-        </Link>
+    <NavLink href={w.href} className={phone ? 'nav-ws-phone' : 'nav-ws'}>
+      <span className="nav-ws-title">{w.title}{w.beta && <span className={TAG}>Beta</span>}</span>
+      <span className="nav-ws-desc">{w.desc}</span>
+    </NavLink>
+  );
+}
 
-        {/* Worksheet builder — the primary tool, with its three types one click away */}
-        {/* The links are always in the HTML so crawlers can follow them; when closed the panel is display:none
-            (`hidden`), which also takes the links out of the tab order and the accessibility tree. */}
-        <div className="relative" ref={menuRef} onKeyDown={onMenuKeyDown}>
-          <button type="button"
-            onClick={() => setToolsOpen(o => !o)}
-            className={`flex items-center gap-1 ${linkCls(['/builder', '/import', '/sight-reading', '/rhythm-reading', '/first-five-notes'].some(p => pathname?.startsWith(p)))}`}
-            aria-expanded={toolsOpen} aria-controls="nav-tools-menu">
-            Worksheets
-            <span aria-hidden="true" className={`text-xs transition-transform ${toolsOpen ? 'rotate-180' : ''}`}>▾</span>
-          </button>
-          <div id="nav-tools-menu" onClick={() => setToolsOpen(false)}
-            className={`${toolsOpen ? 'block' : 'hidden'} absolute right-0 mt-2 w-72 bg-white border border-line rounded-xl shadow-lg p-1.5 z-50`}>
-              {MENU.map((item, i) => (item === '-' ? <div key={i} className="border-t border-[#eef0f4] my-1.5" />
-                : item.heading ? <div key={i} className="px-3 pt-1 pb-0.5 text-xs font-bold uppercase tracking-wide text-muted">{item.heading}</div>
-                : (
-                  <Link key={item.href} href={item.href} className="block px-3 py-2.5 rounded-lg hover:bg-[#f8f9fb] transition-colors">
-                    {item.beta ? (
-                      <div className="text-sm font-semibold text-ink flex items-center gap-2">
-                        {item.title}
-                        <span className="text-xs font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-1.5 py-0.5">Beta</span>
-                      </div>
-                    ) : <div className="text-sm font-semibold text-ink">{item.title}</div>}
-                    <div className="text-xs text-muted">{item.desc}</div>
-                  </Link>
-                )))}
-          </div>
-        </div>
+export default function Nav() {
+  const charts = (
+    <>
+      <ul>
+        {VISIBLE_INSTRUMENTS.map(inst => (
+          <li key={inst.id}>
+            <NavLink href={`/instruments/${inst.id}`} section className={DESK_ROW}>
+              {labelOf(inst)}<span className="ml-auto text-xs font-normal text-muted">{inst.notes} notes</span>
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+      <ul className="my-1.5 border-t border-[#eef0f4] pt-1.5">
+        <li><NavLink href="/instruments" className={DESK_ROW}>All charts</NavLink></li>
+        <li><NavLink href="/fingerings" className={DESK_ROW}>Find a note</NavLink></li>
+      </ul>
+    </>
+  );
 
-        {/* Secondary style: each page keeps the solid style for its own primary action. */}
-        <Link href="/builder" className={`${BTN_SECONDARY} hidden sm:inline-flex`}>
-          Print a worksheet
-        </Link>
+  const worksheets = (
+    <ul>
+      {WORKSHEETS.map((w, i) => (w === '-'
+        ? <li key={`d${i}`} aria-hidden="true" className="my-1.5 border-t border-[#eef0f4]" />
+        : <li key={w.href}><WorksheetRow w={w} /></li>))}
+    </ul>
+  );
+
+  const mobile = (
+    <>
+      <h2 className={PHONE_H}>Fingering charts</h2>
+      <ul className="mt-2">
+        {VISIBLE_INSTRUMENTS.map(inst => (
+          <li key={inst.id}>
+            <NavLink href={`/instruments/${inst.id}`} section className={PHONE_ROW}>
+              <span className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${TINT(inst)}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/nav/${inst.id}.svg`} alt="" width={33} height={20} loading="lazy" className="h-5 w-auto" />
+              </span>
+              {labelOf(inst)}
+            </NavLink>
+          </li>
+        ))}
+        {/* Same leading space as the instrument pictures, so the names line up (design review v46 L2). */}
+        <li><NavLink href="/instruments" className={PHONE_ROW}><span aria-hidden="true" className="size-8 shrink-0" />All charts</NavLink></li>
+        <li><NavLink href="/fingerings" className={PHONE_ROW}><span aria-hidden="true" className="size-8 shrink-0" />Find a note</NavLink></li>
+      </ul>
+      <div className={PHONE_GROUP}>
+        <h2 className={PHONE_H}>Scales</h2>
+        <ul className="mt-2">
+          <li><NavLink href="/scales" section className={PHONE_ROW}>Scale sheets</NavLink></li>
+        </ul>
       </div>
-    </nav>
+      <div className={PHONE_GROUP}>
+        <h2 className={PHONE_H}>Print and practice</h2>
+        <ul className="mt-2">
+          {WORKSHEETS.filter(w => w !== '-').map(w => <li key={w.href}><WorksheetRow w={w} phone /></li>)}
+        </ul>
+      </div>
+      <div className={PHONE_GROUP}>
+        <h2 className={PHONE_H}>Help</h2>
+        <ul className="mt-2">
+          <li><NavLink href="/faq" className={PHONE_ROW}>FAQ</NavLink></li>
+          <li><NavLink href="/contact" className={PHONE_ROW}>Contact</NavLink></li>
+        </ul>
+      </div>
+    </>
+  );
+
+  // The empty div is the first element of every page. After a client-side navigation Next.js scrolls to the
+  // top only when the page's first (non-sticky) element is above the viewport; with <main> first, a page left
+  // scrolled less than the header's height opened that far down (QA v46 Q3). This div sits at y=0, so any
+  // scroll counts, and every in-site navigation opens at the top, as a full page load does.
+  return (
+    <>
+      <div aria-hidden="true" className="h-0" />
+      <NavShell charts={charts} worksheets={worksheets} mobile={mobile} />
+    </>
   );
 }

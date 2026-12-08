@@ -17,7 +17,7 @@ export const metadata = {
     title: `${TITLE} | Arpelio`,
     description: DESCRIPTION,
     url: `${SITE_URL}/import`,
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — Fingering Charts for Every Band Instrument' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — fingering charts for recorder, flute and brass' }],
   },
   twitter: {
     card: 'summary_large_image',

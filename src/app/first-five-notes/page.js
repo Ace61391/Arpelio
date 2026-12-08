@@ -7,11 +7,11 @@ import Breadcrumb from '@/components/Breadcrumb';
 import JsonLd from '@/components/JsonLd';
 import NoteCell from '@/components/NoteCell';
 import PrintSheet, { SheetHeader, SheetControls, SheetFooter } from '@/components/PrintSheet';
-import { INSTRUMENTS } from '@/data/instruments';
+import { INSTRUMENTS, labelOf } from '@/data/instruments';
 import { getInstrumentData } from '@/data/loader';
 import { SITE_URL, OG_BASE } from '@/data/site';
 import { breadcrumbList } from '@/data/structuredData';
-import { scalePages, startName, notesParam, isTransposing } from '@/data/musicPages';
+import { scalePages, startName, sentenceName, notesParam, isTransposing } from '@/data/musicPages';
 import { concertChart, FIRST_FIVE_CONCERT } from '@/lib/concertChart';
 import { spokenNote, prettyInstrumentName } from '@/lib/noteSlug';
 import { fingeringLabel } from '@/lib/fingeringWords';
@@ -40,6 +40,7 @@ const playerName = inst => (inst.id === 'french-horn' ? 'Horn' : startName(inst)
 
 function subLine(meta) {
   const clef = `${meta.clef === 'bass' ? 'bass' : 'treble'} clef`;
+  if (meta.id === 'bb-tuba') return `BB♭ tuba · concert pitch · ${clef}`; // the fingerings depend on the tuba's key
   if (!isTransposing(meta)) return `Concert pitch · ${clef}`;
   const t = prettyInstrumentName(meta.transposition);
   return meta.id === 'french-horn' ? `Horn in ${t} · ${clef}` : `Reads in ${t} · ${clef}`;
@@ -102,7 +103,7 @@ export default function FirstFiveNotesPage() {
                     <tr key={row.id}>
                       <th scope="row" id={row.id}
                         className="sticky left-0 z-10 bg-white w-[150px] px-2 py-2 text-left align-middle border-t border-line print:static print:w-[1.2in] print:px-[0.05in] print:py-[0.03in] print:border-gray-400">
-                        <Link href={`/instruments/${row.id}`} className="inline-flex items-center min-h-6 font-bold text-ink hover:text-accent print:min-h-0 print:text-[10pt] print:leading-tight">{inst.name}</Link>
+                        <Link href={`/instruments/${row.id}`} className="inline-flex items-center min-h-6 font-bold text-ink hover:text-accent print:min-h-0 print:text-[10pt] print:leading-tight">{labelOf(inst)}</Link>
                         <span className="block text-xs text-muted font-normal print:text-[7pt] print:leading-tight">{subLine(meta)}</span>
                       </th>
                       {row.cells.map((c, k) => (
@@ -119,7 +120,7 @@ export default function FirstFiveNotesPage() {
                           ) : (
                             <div className="p-1.5">
                               <span className="block text-2xl text-muted">—</span>
-                              <span className="block text-xs text-muted">Not on the {inst.shortName} chart</span>
+                              <span className="block text-xs text-muted">Not on the {sentenceName(inst)} chart</span>
                             </div>
                           )}
                         </td>
@@ -157,12 +158,12 @@ export default function FirstFiveNotesPage() {
                 const cells = row.cells.filter(c => c.written);
                 return (
                   <li key={row.id} className="grid grid-cols-2 sm:grid-cols-[1fr_auto_auto] items-center gap-2 sm:gap-3 py-3 border-t border-line">
-                    <span className="col-span-2 sm:col-span-1 min-w-0 text-base font-bold text-ink">{row.shortName}</span>
+                    <span className="col-span-2 sm:col-span-1 min-w-0 text-base font-bold text-ink">{labelOf(byId[row.id])}</span>
                     <Link href={`/builder?instrument=${row.id}&mode=reference&notes=${notesParam(cells.map(c => c.chartWritten))}`} className={BTN_SECONDARY_SM}>
-                      <span className="sr-only">{row.shortName} </span>Worksheet
+                      <span className="sr-only">{labelOf(byId[row.id])} </span>Worksheet
                     </Link>
                     <Link href={`/sight-reading?inst=${row.id}&notes=${notesParam(cells.map(c => c.written))}`} className={BTN_SECONDARY_SM}>
-                      <span className="sr-only">{row.shortName} </span>Sight-reading
+                      <span className="sr-only">{labelOf(byId[row.id])} </span>Sight-reading
                     </Link>
                   </li>
                 );
@@ -176,7 +177,7 @@ export default function FirstFiveNotesPage() {
               {chart.byInstrument.filter(row => scaleIds.has(row.id)).map(row => (
                 <li key={row.id}>
                   <Link href={`/scales/${row.id}/b-flat-major`} className={RELATED_LINK}>
-                    {`${row.shortName === 'French Horn' ? 'French horn' : row.shortName}: concert B♭ major`}
+                    {`${labelOf(byId[row.id])}: concert B♭ major`}
                   </Link>
                 </li>
               ))}

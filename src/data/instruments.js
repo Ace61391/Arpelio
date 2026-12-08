@@ -2,7 +2,7 @@
 // chartTitle: the h1 on the chart page. seoTitle / seoDescription: the page <title> (before " | Arpelio") and meta description.
 // Keep `}` and the field names id / clef / notes / hidden out of these strings: scripts/ read this file with regexes.
 export const INSTRUMENTS = [
-  { id: 'recorder', name: 'Recorder', shortName: 'Recorder', family: 'woodwind', familyColor: 'recorder', clef: 'treble', transposition: 'C', audience: 'Elementary', notes: 27, description: 'Soprano recorder. English (Baroque) fingering. Alto uses the same finger patterns with different note names.', chartName: 'Recorder fingering chart', chartTitle: 'Recorder Fingering Chart (Soprano)', seoTitle: 'Soprano Recorder Fingering Chart – All 27 Notes', seoDescription: 'Soprano recorder fingering chart: all 27 notes from low C to high D, English (Baroque) fingering, double holes and each fingering in words.' },
+  { id: 'recorder', name: 'Recorder', shortName: 'Recorder', family: 'woodwind', familyColor: 'recorder', clef: 'treble', transposition: 'C', audience: 'Elementary', notes: 27, description: 'Soprano recorder. English (Baroque) fingering. Alto recorder uses the same finger patterns with different note names.', chartName: 'Recorder fingering chart', chartTitle: 'Recorder Fingering Chart (Soprano)', seoTitle: 'Soprano Recorder Fingering Chart – All 27 Notes', seoDescription: 'Soprano recorder fingering chart: all 27 notes from low C to high D, English (Baroque) fingering, double holes and each fingering in words.' },
   { id: 'flute', name: 'Flute', shortName: 'Flute', family: 'woodwind', familyColor: 'woodwind', clef: 'treble', transposition: 'C', audience: 'Band', notes: 38, description: 'Concert C flute. Boehm system, closed G♯.', chartName: 'Flute fingering chart', chartTitle: 'Flute Fingering Chart – All Notes, 3 Octaves', seoTitle: 'Flute Fingering Chart – All Notes, Printable', seoDescription: 'Flute fingering chart with all 38 notes from low B to high C: Boehm system key diagrams, each fingering in words and alternates. Print a chart or quiz.' },
   { id: 'clarinet', name: 'Clarinet', shortName: 'Clarinet', family: 'woodwind', familyColor: 'woodwind', clef: 'treble', transposition: 'Bb', audience: 'Band', notes: 40, description: 'Boehm system. Same fingerings for B♭ soprano and bass clarinet.', hidden: true },
   { id: 'saxophone', name: 'Saxophone', shortName: 'Saxophone', family: 'woodwind', familyColor: 'woodwind', clef: 'treble', transposition: 'variable', audience: 'Band / Jazz', notes: 33, description: 'All saxophones share the same fingerings — alto, tenor, baritone, soprano.', hidden: true },
@@ -27,6 +27,11 @@ export const VISIBLE_INSTRUMENTS = INSTRUMENTS.filter(i => !i.hidden);
 
 // Fallbacks so a page never breaks if an instrument has no SEO copy yet.
 export const chartNameOf = inst => inst.chartName || `${inst.name} fingering chart`;
+// Short sentence-case name for chips, menus and jump links: "Trumpet", "French horn", "Tuba".
+export const labelOf = inst => (inst.id === 'french-horn' ? 'French horn' : inst.shortName);
+// The specific name in sentence case, for subtitles, descriptions and print footers: "B♭ trumpet", "French horn",
+// "BB♭ tuba". Page titles and chart h1s keep their own strings (chartTitle, seoTitle).
+export const fullNameOf = inst => inst.name.replace(/ (\p{Lu})(?=\p{Ll})/gu, (m, c) => ` ${c.toLowerCase()}`);
 export const chartTitleOf = inst => inst.chartTitle || `${inst.name} Fingering Chart`;
 // The chart page's sub-line: the description's sentences joined with " · ", then the note count
 // ("Concert C flute · Boehm system, closed G♯ · 38 notes").
