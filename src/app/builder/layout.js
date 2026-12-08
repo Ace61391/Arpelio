@@ -1,9 +1,11 @@
-import { SITE_URL } from '@/data/site';
+import { SITE_URL, OG_BASE } from '@/data/site';
 
 export const metadata = {
-  title: 'Fingering Chart & Quiz Worksheet Builder — Free, Printable',
-  description: 'Build free printable fingering charts and quiz worksheets for band instruments. Pick your notes, add a title, print — answer key included. No account needed.',
+  title: 'Fingering Chart & Quiz Worksheet Builder – Free',
+  description: 'Build free printable fingering charts and quiz worksheets for band instruments. Pick your notes, add a title, print. Answer key included, no account.',
   openGraph: {
+    ...OG_BASE,
+    type: 'website',
     title: 'Fingering Chart & Quiz Worksheet Builder | Arpelio',
     description: 'Build free printable fingering charts and quiz worksheets for band instruments. Answer key included.',
     url: `${SITE_URL}/builder`,

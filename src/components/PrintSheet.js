@@ -6,7 +6,7 @@ import PrintButton from './PrintButton';
 
 export default function PrintSheet({ children, className = '' }) {
   return (
-    <article className={`sheet bg-white border border-[#e5e8ed] rounded-2xl p-5 md:p-8 print:border-0 print:rounded-none print:p-0 print:shadow-none ${className}`}>
+    <article className={`sheet bg-white border border-line rounded-2xl p-5 md:p-8 print:border-0 print:rounded-none print:p-0 print:shadow-none ${className}`}>
       {children}
     </article>
   );
@@ -14,7 +14,7 @@ export default function PrintSheet({ children, className = '' }) {
 
 export function SheetHeader({ children }) {
   return (
-    <header className="text-center mb-5 pb-4 border-b border-[#e5e8ed] print:border-black print:mb-[0.12in] print:pb-[0.08in]">
+    <header className="text-center mb-5 pb-4 border-b border-line print:border-black print:mb-[0.12in] print:pb-[0.08in]">
       {children}
     </header>
   );
@@ -23,7 +23,7 @@ export function SheetHeader({ children }) {
 // Same wording as the worksheet builder.
 export function NameLine() {
   return (
-    <p className="hidden md:block print:block text-xs text-[#6b7385] mt-3 print:text-[10pt] print:text-black print:mt-[0.08in]">
+    <p className="hidden md:block print:block text-xs text-muted mt-3 print:text-[10pt] print:text-black print:mt-[0.08in]">
       Name: __________________ Period: ____ Date: ________
     </p>
   );
@@ -40,7 +40,7 @@ export function SheetControls({ children }) {
 
 export function SheetFooter({ children }) {
   return (
-    <div className="mt-6 pt-3 border-t border-[#e5e8ed] text-center text-xs text-[#6b7385] print:mt-[0.15in] print:pt-[0.06in] print:border-gray-300 print:text-[8pt]">
+    <div className="mt-6 pt-3 border-t border-line text-center text-xs text-muted print:mt-[0.15in] print:pt-[0.06in] print:border-gray-300 print:text-[8pt]">
       {children}
     </div>
   );

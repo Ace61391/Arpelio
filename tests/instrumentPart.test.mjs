@@ -190,6 +190,50 @@ test('octave-shift lines stay exactly as they were when the part is not moved by
   assert.equal(sha(prep(lowered(2), 'bb-trumpet').xml), '6f3976569fa91063411d79de2beccbf05c9d21d72c9055a045d010e288103fc5');
 });
 
+test('octave-shift removal keeps a <sound> (tempo) from the same direction', () => {
+  const src = truth('20_ottava.musicxml');
+  const first = /<direction placement="above">\s*<direction-type>\s*<octave-shift number="1" size="8" type="down" \/>\s*<\/direction-type>\s*<\/direction>/;
+  assert.match(src, first);
+  // the brief's case: octave-shift and a tempo in one direction
+  const withTempo = src.replace(first, '<direction><direction-type><octave-shift type="down" size="8"/></direction-type><sound tempo="96"/></direction>');
+  // a direction that also has words, in its own direction-type, plus an offset
+  const withWords = src.replace(first, '<direction><direction-type><words>Allegro</words></direction-type><direction-type><octave-shift type="down" size="8"/></direction-type><offset>2</offset><sound tempo="96"/></direction>');
+  // offset carried to the moved sound
+  const withOffset = src.replace(first, '<direction><direction-type><octave-shift type="down" size="8"/></direction-type><offset>2</offset><sound tempo="96"/></direction>');
+  const noShift = src.replace(/<direction placement="above">\s*<direction-type>\s*<octave-shift[^>]*\/>\s*<\/direction-type>\s*<\/direction>/g, '');
+  const parse = x => new DOMParser().parseFromString(x, 'text/xml');
+  for (const id of VISIBLE7) {
+    const ref = prep(noShift, id);
+    const a = prep(withTempo, id);
+    assert.notEqual(a.report.octaves, 0, id);
+    assert.equal(a.report.removedOctaveShifts, 2, id);
+    assert.doesNotMatch(a.xml, /octave-shift/, id);
+    assert.doesNotMatch(a.xml, /<direction-type\s*\/>|<direction-type>\s*<\/direction-type>|<direction[^>]*\/>|<direction[^>]*>\s*<\/direction>/, id);
+    const sounds = Array.from(parse(a.xml).getElementsByTagName('sound'));
+    assert.equal(sounds.length, 1, id);
+    assert.equal(sounds[0].getAttribute('tempo'), '96');
+    assert.equal(sounds[0].parentNode.nodeName, 'measure', `${id}: sound moved to the measure`);
+    // at the direction's place: right before the note that followed it
+    let next = sounds[0].nextSibling;
+    while (next && next.nodeType !== 1) next = next.nextSibling;
+    assert.equal(next.nodeName, 'note', id);
+    assert.deepEqual(pitchesOf(a.xml), pitchesOf(ref.xml), id);
+
+    const b = prep(withWords, id);
+    assert.doesNotMatch(b.xml, /octave-shift/, id);
+    const dirs = Array.from(parse(b.xml).getElementsByTagName('direction'));
+    assert.equal(dirs.length, 1, id);
+    assert.deepEqual(Array.from(dirs[0].childNodes).filter(n => n.nodeType === 1).map(n => n.nodeName), ['direction-type', 'offset', 'sound'], id);
+    assert.match(b.xml, /<words>Allegro<\/words>/);
+
+    const c = prep(withOffset, id);
+    const cs = parse(c.xml).getElementsByTagName('sound')[0];
+    assert.equal(cs.parentNode.nodeName, 'measure', id);
+    assert.equal(cs.getElementsByTagName('offset')[0]?.textContent, '2', id);
+    assert.equal(parse(c.xml).getElementsByTagName('direction').length, 0, id);
+  }
+});
+
 const RHYTHM_ONLY = `<?xml version="1.0"?><score-partwise><part-list><score-part id="P1"><part-name>Rhythm</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>percussion</sign></clef><staff-details><staff-lines>1</staff-lines></staff-details></attributes>`
   + '<note><unpitched><display-step>B</display-step><display-octave>4</display-octave></unpitched><duration>1</duration><type>quarter</type></note>'.repeat(3)
   + '<note><rest/><duration>1</duration><type>quarter</type></note></measure></part></score-partwise>';

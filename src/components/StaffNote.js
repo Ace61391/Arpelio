@@ -1,6 +1,7 @@
 'use client';
 import { staffStep, parseNote, STAFF_LINES } from './staffPosition.mjs';
 
+// Always aria-hidden: pages that show a staff say where the note sits in words (Release 4 spec).
 // Note positions are computed in staffPosition.mjs (no lookup tables).
 //
 // span={{ low: 'Bb3', high: 'D5' }} (optional): the drawing's vertical extent also covers every note from low to high, and
@@ -56,13 +57,13 @@ export default function StaffNote({ note, clef = 'treble', width = 56, className
   const height = span ? h : Math.max(50, Math.min(100, h));
 
   return (
-    <svg width={width} height={height} viewBox={`0 ${minY} ${width} ${h}`} className={className}>
+    <svg width={width} height={height} viewBox={`0 ${minY} ${width} ${h}`} className={className} aria-hidden="true" focusable="false">
       {/* Staff lines */}
       {staffLineSteps.map(s => (
         <line key={s} x1={2} y1={BASE_Y - s * SP} x2={width - 2} y2={BASE_Y - s * SP} stroke="#b0b5c0" strokeWidth={0.6} />
       ))}
       {/* Clef */}
-      <text x={3} y={clefY + (clef === 'bass' ? 8 : 13)} fontSize={clef === 'bass' ? 22 : 28} fill="#7a8294" fontFamily="serif">
+      <text x={3} y={clefY + (clef === 'bass' ? 8 : 13)} fontSize={clef === 'bass' ? 22 : 28} fill="#6b7385" fontFamily="serif">
         {clef === 'bass' ? '𝄢' : '𝄞'}
       </text>
       {/* Ledger lines */}

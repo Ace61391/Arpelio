@@ -1,12 +1,15 @@
 import Link from 'next/link';
+import { BTN_PRIMARY, BTN_SECONDARY } from '@/components/buttons';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import { SITE_URL } from '@/data/site';
+import { SITE_URL, OG_BASE } from '@/data/site';
 
 export const metadata = {
   title: 'FAQ & Help — Frequently Asked Questions',
-  description: 'Answers about Arpelio fingering charts, the worksheet builder, adding fingerings to your own sheet music with score import, the sight-reading builder, and printing.',
+  description: 'Answers about the fingering charts, the worksheet builder, score import with a fingering under every note, the sight-reading builder and printing.',
   openGraph: {
+    ...OG_BASE,
+    type: 'website',
     title: 'FAQ & Help | Arpelio',
     description: 'Answers to common questions about Arpelio fingering charts, worksheets, and supported instruments.',
     url: `${SITE_URL}/faq`,
@@ -29,7 +32,7 @@ const FAQS = [
     questions: [
       {
         q: 'What is Arpelio?',
-        a: 'Arpelio is a free music education tool that provides interactive fingering charts and printable worksheets for band instruments. Fingerings are checked against independent published charts.',
+        a: 'Arpelio is a free music education tool that provides interactive fingering charts and printable worksheets for band instruments. Fingerings are checked against independent fingering charts and, for brass, the harmonic series.',
       },
       {
         q: 'Is Arpelio really free?',
@@ -37,7 +40,7 @@ const FAQS = [
       },
       {
         q: 'Who is Arpelio for?',
-        a: 'Band directors, private lesson teachers, and students at any level. The beginner filters make it great for elementary and middle school programs, while full-range charts serve high school and college players.',
+        a: 'Band directors, private lesson teachers, and students at any level. Full-range charts serve high school and college players.',
       },
     ],
   },
@@ -49,14 +52,14 @@ const FAQS = [
         a: 'Arpelio currently covers 7 band instruments across 239 notes: Recorder, Flute, Trumpet (B♭), French Horn (F), Trombone, Euphonium, and Tuba (BB♭). Clarinet and saxophone charts are not available yet.',
       },
       {
-        q: 'Are the fingerings accurate?',
-        a: <>Every primary fingering is checked against at least two independent published charts (the Woodwind Fingering Guide, the Dolmetsch recorder chart and others), and every brass fingering is checked against the harmonic series. Flute fingerings follow the standard Boehm system (closed G#). Brass instruments use standard valve combinations. Recorder uses English (Baroque) fingering. If you find an error, <Link href="/contact" className="text-accent font-semibold hover:underline">please let us know</Link>.</>,
+        id: 'accuracy', q: 'Are the fingerings accurate?',
+        a: <>Every primary fingering is compared with independent fingering charts (for example the Woodwind Fingering Guide and, for recorder, the Dolmetsch chart): at least two charts for recorder, flute, trumpet and trombone, and at least one for euphonium, tuba, and French horn up to written C6. Every brass fingering is also checked against the harmonic series, which shows whether the valves or slide position can sound the note. Five high horn notes, written C♯6 to F6, are above every single F horn chart we could check, so they rest on the harmonic series alone. Flute fingerings follow the standard Boehm system (closed G♯). The horn chart is for single F horn and the tuba chart for three-valve BB♭ tuba. Recorder uses English (Baroque) fingering. If you find an error, <Link href="/contact" className="text-accent font-semibold hover:underline">please let us know</Link>.</>,
         // Plain-text copy for structured data — JSON.stringify cannot serialize the JSX above.
-        text: 'Every primary fingering is checked against at least two independent published charts (the Woodwind Fingering Guide, the Dolmetsch recorder chart and others), and every brass fingering is checked against the harmonic series. Flute fingerings follow the standard Boehm system (closed G#). Brass instruments use standard valve combinations. Recorder uses English (Baroque) fingering. If you find an error, please let us know.',
+        text: 'Every primary fingering is compared with independent fingering charts (for example the Woodwind Fingering Guide and, for recorder, the Dolmetsch chart): at least two charts for recorder, flute, trumpet and trombone, and at least one for euphonium, tuba, and French horn up to written C6. Every brass fingering is also checked against the harmonic series, which shows whether the valves or slide position can sound the note. Five high horn notes, written C♯6 to F6, are above every single F horn chart we could check, so they rest on the harmonic series alone. Flute fingerings follow the standard Boehm system (closed G♯). The horn chart is for single F horn and the tuba chart for three-valve BB♭ tuba. Recorder uses English (Baroque) fingering. If you find an error, please let us know.',
       },
       {
         q: 'What fingering system does the recorder use?',
-        a: 'English (Baroque) fingering — the professional standard used worldwide. The key difference from German fingering is how F and B♭ are played. Arpelio also offers a simple/baroque hole style toggle to show single circles or double holes for RH3 and RH4.',
+        a: 'English (Baroque) fingering — the professional standard used worldwide. German fingering differs mainly in how F is played. Arpelio also offers a Single holes / Double holes toggle for holes 6 and 7.',
       },
       {
         q: 'What system does the flute use?',
@@ -64,11 +67,11 @@ const FAQS = [
       },
       {
         q: 'What about trombone slide positions?',
-        a: 'Trombone uses slide positions 1 through 7 instead of valves. Position 1 is fully in (shortest), position 7 is fully extended (longest). Arpelio shows the correct position for every note across the full range.',
+        a: 'Trombone uses slide positions 1 through 7 instead of valves. Position 1 is fully in (shortest), position 7 is fully extended (longest). Arpelio shows the correct position for every note across the charted range, E2 to B♭4.',
       },
       {
         q: 'Will you add more instruments?',
-        a: 'Clarinet and saxophone charts are not available yet. An instrument is added only once every fingering has been checked against published charts.',
+        a: 'Clarinet and saxophone charts are not available yet.',
       },
     ],
   },
@@ -85,11 +88,12 @@ const FAQS = [
       },
       {
         q: 'What are beginner notes?',
-        a: 'Beginner notes are the subset of notes typically taught in the first year of instruction. They are marked in each instrument\'s data and can be filtered using the "Beginner" button on any instrument page.',
+        a: <>On recorder, trumpet and French horn the Beginner button shows the notes most first-year books start with. For flute, trombone, euphonium and tuba, use the <Link href="/first-five-notes" className="text-accent font-semibold hover:underline">first five notes chart</Link>.</>,
+        text: 'On recorder, trumpet and French horn the Beginner button shows the notes most first-year books start with. For flute, trombone, euphonium and tuba, use the first five notes chart.',
       },
       {
         q: 'Can I filter by octave?',
-        a: 'Yes. Each instrument page has filter buttons for All Notes, Beginner, 1st Octave, 2nd Octave, and 3rd Octave (where applicable). The available filters depend on the instrument\'s range.',
+        a: 'Yes. Each instrument page has filter buttons for All Notes, 1st Octave, 2nd Octave, and 3rd Octave (where applicable), and Beginner on recorder, trumpet and French horn. The available filters depend on the instrument\'s range.',
       },
     ],
   },
@@ -187,22 +191,22 @@ export default function FAQPage() {
   return (
     <>
       <Nav />
-      <main className="px-6 md:px-8 py-10 max-w-[800px] mx-auto">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-[#1a1d23] mb-2 tracking-tight">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-10 max-w-[800px] mx-auto">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-ink mb-2 tracking-tight">
           FAQ & Help
         </h1>
-        <p className="text-base text-[#4a5060] mb-10">
+        <p className="text-base text-body mb-10">
           Everything you need to know about Arpelio fingering charts, worksheets, score import, and supported instruments.
         </p>
 
         {FAQS.map(section => (
           <div key={section.category} className="mb-10">
-            <h2 className="text-xs font-bold text-[#7a8294] uppercase tracking-widest mb-4">{section.category}</h2>
+            <h2 className="text-xs font-bold text-muted uppercase tracking-widest mb-4">{section.category}</h2>
             <div className="space-y-4">
               {section.questions.map((item, i) => (
-                <div key={i} className="border border-[#e5e8ed] rounded-xl p-5 bg-white">
-                  <h3 className="text-base font-bold text-[#1a1d23] mb-2">{item.q}</h3>
-                  <p className="text-sm text-[#4a5060] leading-relaxed">{item.a}</p>
+                <div key={i} id={item.id} className="border border-line rounded-xl p-5 bg-white">
+                  <h3 className="text-base font-bold text-ink mb-2">{item.q}</h3>
+                  <p className="text-sm text-body leading-relaxed">{item.a}</p>
                 </div>
               ))}
             </div>
@@ -210,13 +214,13 @@ export default function FAQPage() {
         ))}
 
         <div className="border border-accent rounded-xl p-6 bg-accent-light text-center mt-12">
-          <h2 className="text-lg font-bold text-[#1a1d23] mb-2">Still have questions?</h2>
-          <p className="text-sm text-[#4a5060] mb-4">We are always happy to help with instrument fingerings, worksheets, or anything else.</p>
-          <div className="flex gap-3 justify-center">
-            <Link href="/contact" className="bg-accent hover:bg-accent-hover text-white rounded-lg px-6 py-2.5 text-sm font-bold transition-all">
+          <h2 className="text-xl font-bold text-ink mb-2">Still have questions?</h2>
+          <p className="text-sm text-body mb-4">We are always happy to help with instrument fingerings, worksheets, or anything else.</p>
+          <div className="flex flex-wrap gap-3 justify-center">
+            <Link href="/contact" className={BTN_PRIMARY}>
               Contact Us
             </Link>
-            <Link href="/builder" className="bg-white text-[#4a5060] border border-[#e5e8ed] hover:border-accent hover:text-accent rounded-lg px-6 py-2.5 text-sm font-semibold transition-all">
+            <Link href="/builder" className={BTN_SECONDARY}>
               Build a Worksheet
             </Link>
           </div>

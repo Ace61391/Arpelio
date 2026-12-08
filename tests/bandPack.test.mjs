@@ -406,3 +406,23 @@ test('empty: a part with no pitched notes (an Arpelio rhythm sheet re-opened) ha
   assert.equal(prepareBandPack(fixture('01_c_major_quarters.musicxml'), instruments, dom).empty, false);
   assert.equal(prepareBandPack('<not xml', instruments, dom).empty, false);
 });
+
+test('pack file names: one title length for the whole pack, cut for the longest instrument name', () => {
+  const title = 'The Exceptionally Long Title Of A Concert March For Young Band Arranged From The Exceptionally Long Folk Song Collection';
+  for (const includeNonBand of [false, true]) {
+    const pack = prepareBandPack(fixture(FIXTURES[0]), instruments, dom, { title, includeNonBand });
+    const titles = pack.parts.map(p => p.filename.slice(0, -` - ${asciiFileName(p.name)}.musicxml`.length));
+    assert.equal(new Set(titles).size, 1, titles.join(' | '));
+    for (const p of pack.parts) assert.ok(p.filename.length <= PACK_FILENAME_MAX, p.filename);
+    // the longest name sets the room: its file is the longest one, and the title is cut at a word break
+    assert.ok(titles[0].length < title.length);
+    assert.ok(title.startsWith(titles[0]) && title[titles[0].length] === ' ', titles[0]);
+  }
+  // used directly: the same title for short and long names
+  const names = ['Flute', 'B♭ Trumpet', 'A Very Long Instrument Name For Testing'];
+  const files = names.map(n => packFileName(title, n, new Set(), { instrumentNames: names }));
+  assert.equal(new Set(files.map((f, i) => f.slice(0, -` - ${asciiFileName(names[i])}.musicxml`.length))).size, 1, files.join(' | '));
+  // without instrumentNames: unchanged behaviour
+  assert.equal(packFileName('Tune', 'Flute', new Set(), {}), 'Tune - Flute.musicxml');
+  assert.equal(packFileName(title, 'Flute'), packFileName(title, 'Flute', new Set(), { instrumentNames: ['Flute'] }));
+});

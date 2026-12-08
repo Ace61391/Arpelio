@@ -5,11 +5,12 @@
 > instruments. Built for band directors, elementary music teachers, and
 > private lesson teachers. No account, no paywall, no download limit.
 
-Arpelio covers 7 instruments across 239 individually verified notes. For every
-note it holds the primary fingering, common alternates, whether it is a
-first-year "beginner note", common student errors, and practice tips. Primary
-fingerings are checked against at least two independent published charts, and
-brass fingerings against the harmonic series.
+Arpelio covers 7 instruments and 239 notes. For every note it shows the primary
+fingering as a diagram and in words, and alternates where the chart has them.
+Primary fingerings are compared with independent fingering charts: at least two
+for recorder, flute, trumpet and trombone; at least one for euphonium, tuba, and
+French horn up to written C6. Brass fingerings are also checked against the
+harmonic series; horn C♯6 to F6 rest on the harmonic series alone.
 
 The site does three things:
 
@@ -17,15 +18,15 @@ The site does three things:
    MusicXML file of a concert-pitch score (exported from MuseScore, Finale,
    Sibelius, Dorico and most other notation programs), pick an instrument, and print the
    part, transposed, with a fingering diagram under every note.
-2. **Browse fingering charts** — every note and octave for an instrument, with
-   alternates and teaching notes.
+2. **Browse fingering charts** — every note for an instrument, with a diagram,
+   the fingering in words, and alternates (none on recorder).
 3. **Build printable worksheets** — pick an instrument and a set of notes, then
    print one of three sheets: a reference chart, an "identify the note" quiz, or
    a "fill the blank diagram" quiz. Quizzes can print a teacher answer key.
 
 ## Instruments
 
-- [Recorder](https://www.arpelio.com/instruments/recorder): 27 notes, soprano & alto, English (Baroque) fingering
+- [Recorder](https://www.arpelio.com/instruments/recorder): 27 notes, soprano, English (Baroque) fingering
 - [Flute](https://www.arpelio.com/instruments/flute): 38 notes, Boehm system, closed G#
 - [B♭ Trumpet](https://www.arpelio.com/instruments/bb-trumpet): 31 notes, three valves
 - [French Horn](https://www.arpelio.com/instruments/french-horn): 43 notes, horn in F
@@ -53,8 +54,8 @@ Clarinet and saxophone charts are not available yet.
   [/instruments/flute/b-flat-4](https://www.arpelio.com/instruments/flute/b-flat-4)
   ("How to play B♭ (A♯) on flute"). Each has the fingering diagram, the note on
   the staff, what it sounds (concert pitch) on band instruments, notes with the
-  same fingering or slide position, alternates and tips where the data has them,
-  and the same concert pitch on the other band instruments. Slugs use one
+  same fingering or slide position, the fingering in words, alternates where the
+  chart has them (none on recorder), and the same concert pitch on the other band instruments. Slugs use one
   spelling per note (b-flat, e-flat, a-flat, f-sharp; c-sharp on treble-clef
   instruments, d-flat on trombone, euphonium and tuba); the other spelling
   redirects.
@@ -88,7 +89,7 @@ and saxophone charts are not available yet.
 
 Band parts: after opening a single-melody score, "Make parts for the whole
 band" gives a flute, trumpet, French horn, trombone, euphonium and tuba part of
-the same melody (each in its own key and a comfortable octave, with a fingering
+the same melody (each in its own key and an octave that fits the instrument's chart, with a fingering
 under every note when printed), plus an optional soprano recorder part. All
 parts download as MusicXML in one ZIP file. It copies one melody line to every
 instrument; it does not split a full score into separate parts.

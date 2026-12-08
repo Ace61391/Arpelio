@@ -7,7 +7,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fingeringSentence, fingeringLabel, fingeringParts, alternateWords, instrumentNoun, listWords, fluteBflatName, fingeringPageNote } from '../src/lib/fingeringWords.js';
-import { spokenTitle, otherOctaves } from '../src/lib/noteSlug.js';
+import { spokenTitle, otherOctaves, noteSlug, noteAliasRedirects } from '../src/lib/noteSlug.js';
+const otherSpellingRedirects = id => noteAliasRedirects(data(id).fingerings, id);
 import { availableScales, scaleFor, scaleSummary } from '../src/lib/scales.js';
 import { parseNoteName } from '../src/lib/instrumentPart.js';
 
@@ -141,7 +142,7 @@ test('valves: the valve numbers read back out of the sentence are the pressed el
   assert.equal(fingeringLabel('bb-trumpet', entry('bb-trumpet', 'C#4').primary, 'C#4'), 'Trumpet C sharp 4 fingering: valves 1, 2 and 3');
   assert.equal(fingeringLabel('bb-trumpet', entry('bb-trumpet', 'C#4')), 'Trumpet C sharp 4 fingering: valves 1, 2 and 3');
   assert.equal(fingeringLabel('euphonium', entry('euphonium', 'Bb2')), 'Euphonium B flat 2 fingering: open, no valves pressed');
-  assert.equal(fingeringLabel('french-horn', entry('french-horn', 'E3').primary, 'E3'), 'French horn E 3 fingering: valves 1 and 2');
+  assert.equal(fingeringLabel('french-horn', entry('french-horn', 'E3').primary, 'E3'), 'French horn E3 fingering: valves 1 and 2');
 });
 
 test('trombone: the position read back out of the sentence is the element, ♯ exactly when the text says ♯', () => {
@@ -155,10 +156,10 @@ test('trombone: the position read back out of the sentence is the element, ♯ e
   assert.equal(fingeringSentence('trombone', entry('trombone', 'G2').primary), 'Play in 4th position.');
   assert.equal(fingeringSentence('trombone', entry('trombone', 'G4').primary), 'Play in ♯2nd position: the slide a little further in than 2nd position.');
   assert.equal(fingeringSentence('trombone', entry('trombone', 'F#4').primary), 'Play in ♯3rd position: the slide a little further in than 3rd position.');
-  assert.equal(fingeringLabel('trombone', entry('trombone', 'F3').primary, 'F3'), 'Trombone F 3 slide position: 1st');
-  assert.equal(fingeringLabel('trombone', entry('trombone', 'G4').primary, 'G4'), 'Trombone G 4 slide position: sharp 2nd, slightly in from 2nd');
+  assert.equal(fingeringLabel('trombone', entry('trombone', 'F3').primary, 'F3'), 'Trombone F3 slide position: 1st');
+  assert.equal(fingeringLabel('trombone', entry('trombone', 'G4').primary, 'G4'), 'Trombone G4 slide position: sharp 2nd, slightly in from 2nd');
   assert.equal(fingeringLabel('trombone', entry('trombone', 'F#4')), 'Trombone F sharp 4 slide position: sharp 3rd, slightly in from 3rd');
-  assert.equal(fingeringLabel('trombone', entry('trombone', 'F3').alternates[0], 'F3', { alternate: true }), 'Trombone F 3 alternate slide position: 6th');
+  assert.equal(fingeringLabel('trombone', entry('trombone', 'F3').alternates[0], 'F3', { alternate: true }), 'Trombone F3 alternate slide position: 6th');
 });
 
 test('recorder: the holes read back out of the sentence are the pressed elements', () => {
@@ -186,9 +187,9 @@ test('recorder: hand-checked sentences and labels across the range', () => {
     ['C#6', 'Pinch the thumb hole (leave a small gap open), cover holes 1, 3, 4 and 6, and close the bottom end of the recorder.'],
   ];
   for (const [n, want] of table) assert.equal(fingeringSentence('recorder', entry('recorder', n).primary), want, n);
-  assert.equal(fingeringLabel('recorder', entry('recorder', 'B4').primary, 'B4'), 'Soprano recorder B 4 fingering: thumb hole and hole 1 covered');
-  assert.equal(fingeringLabel('recorder', entry('recorder', 'D5').primary, 'D5'), 'Soprano recorder D 5 fingering: hole 2 covered, thumb hole open');
-  assert.equal(fingeringLabel('recorder', entry('recorder', 'E5').primary, 'E5'), 'Soprano recorder E 5 fingering: thumb hole pinched, small gap open, holes 1 to 5 covered');
+  assert.equal(fingeringLabel('recorder', entry('recorder', 'B4').primary, 'B4'), 'Soprano recorder B4 fingering: thumb hole and hole 1 covered');
+  assert.equal(fingeringLabel('recorder', entry('recorder', 'D5').primary, 'D5'), 'Soprano recorder D5 fingering: hole 2 covered, thumb hole open');
+  assert.equal(fingeringLabel('recorder', entry('recorder', 'E5').primary, 'E5'), 'Soprano recorder E5 fingering: thumb hole pinched, small gap open, holes 1 to 5 covered');
   assert.equal(fingeringLabel('recorder', entry('recorder', 'C#4').primary, 'C♯4'), 'Soprano recorder C sharp 4 fingering: thumb hole and holes 1 to 6 covered, one of the two small holes at hole 7 covered');
   assert.equal(fingeringLabel('recorder', entry('recorder', 'C#6')), 'Soprano recorder C sharp 6 fingering: thumb hole pinched, small gap open, holes 1, 3, 4 and 6 covered, bottom end closed');
   const c6 = entry('recorder', 'C6').alternates[0];
@@ -227,6 +228,18 @@ test('flute: hand-checked sentences across the range', () => {
   assert.equal(fingeringLabel('flute', entry('flute', 'Bb4').primary, 'B♭4'), 'Flute B flat 4 fingering: left hand thumb and index finger; right hand index finger and little finger on the E flat key');
   assert.equal(fingeringLabel('flute', thumbBb, 'B♭4', { alternate: 1 }), 'Flute B flat 4 alternate fingering 1: left hand index finger, with the thumb on the B flat thumb key; right hand little finger on the E flat key');
   assert.equal(fingeringLabel('flute', entry('flute', 'C#4')), 'Flute C sharp 4 fingering: left hand thumb, index, middle and ring fingers; right hand index, middle and ring fingers, and little finger on the C sharp key');
+  // a hand that presses nothing is named in the label too, as in the sentence
+  assert.equal(fingeringLabel('flute', entry('flute', 'C#5')), 'Flute C sharp 5 fingering: left hand no keys pressed; right hand little finger on the E flat key');
+  assert.equal(fingeringLabel('flute', entry('flute', 'C#6')), 'Flute C sharp 6 fingering: left hand no keys pressed; right hand little finger on the E flat key');
+  assert.equal(fingeringLabel('flute', { elements: ['thumb', 'L1'] }, 'C5'), 'Flute C5 fingering: left hand thumb and index finger; right hand no keys pressed');
+});
+
+test('flute: every label names both hands, and says "no keys pressed" exactly when the sentence does', () => {
+  for (const { note, which, fg } of allFingerings('flute')) {
+    const s = fingeringSentence('flute', fg), l = fingeringLabel('flute', fg, note);
+    assert.match(l, /: left hand .+; right hand .+$/, `${note} ${which}: ${l}`);
+    assert.equal((l.match(/no keys pressed/g) || []).length, (s.match(/no keys pressed/g) || []).length, `${note} ${which}`);
+  }
 });
 
 test('fluteBflatName: exact element sets, B♭4 and B♭5 only', () => {
@@ -272,7 +285,7 @@ test('alternates: labelled from their elements, numbered when there are several;
   const t = alternateWords('bb-trumpet', entry('bb-trumpet', 'A4'));
   assert.equal(t.length, 1);
   assert.equal(t[0].sentence, 'Press valve 3.');
-  assert.equal(t[0].label, 'Trumpet A 4 alternate fingering: valve 3');
+  assert.equal(t[0].label, 'Trumpet A4 alternate fingering: valve 3');
   assert.deepEqual(alternateWords('bb-tuba', entry('bb-tuba', 'Bb1')), []);
   for (const id of VISIBLE) for (const f of data(id).fingerings) {
     const scrubbed = { ...f, alternates: f.alternates.map(x => ({ ...x, description: 'ZZZ', use_case: 'ZZZ' })) };
@@ -294,7 +307,8 @@ test('small helpers', () => {
 
 test('spokenTitle: ASCII words for the primary spelling', () => {
   const t = spokenTitle(entry('bb-trumpet', 'C#4'), 'bb-trumpet');
-  assert.deepEqual(t, { words: 'C Sharp', wordsWithOctave: 'C Sharp 4', symbol: 'C♯', symbolWithOctave: 'C♯4', written: 'C#4', slug: 'c-sharp-4' });
+  assert.deepEqual(t, { words: 'C Sharp', wordsWithOctave: 'C Sharp 4', symbol: 'C♯', symbolWithOctave: 'C♯4', written: 'C#4', slug: 'c-sharp-4',
+    secondaryWritten: 'Db4', secondaryWords: 'D Flat', secondaryWordsWithOctave: 'D Flat 4', secondarySymbol: 'D♭', secondarySymbolWithOctave: 'D♭4' });
   assert.equal(spokenTitle(entry('flute', 'A#4'), 'flute').words, 'B Flat'); // chart spells A#4
   assert.equal(spokenTitle(entry('trombone', 'C#3'), 'trombone').wordsWithOctave, 'D Flat 3');
   assert.equal(spokenTitle(entry('french-horn', 'F4'), 'french-horn').words, 'F');
@@ -385,4 +399,56 @@ test('validate-fingerings skips redirects.json by name; an instrument file saved
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('labels: a natural reads letter then octave (C4), an accidental reads "sharp 4" / "flat 2", on every visible chart note', () => {
+  assert.equal(fingeringLabel('bb-trumpet', entry('bb-trumpet', 'C4')), 'Trumpet C4 fingering: open, no valves pressed');
+  assert.equal(fingeringLabel('bb-trumpet', entry('bb-trumpet', 'C#4')), 'Trumpet C sharp 4 fingering: valves 1, 2 and 3');
+  assert.equal(fingeringLabel('trombone', entry('trombone', 'Bb2')), 'Trombone B flat 2 slide position: 1st');
+  for (const id of VISIBLE) {
+    for (const f of data(id).fingerings) {
+      const t = spokenTitle(f, id);
+      const expected = t.words.includes(' ') ? `${t.words.toLowerCase().replace(/^./, c => c.toUpperCase())} ${t.symbolWithOctave.replace(/^\D+/, '')}` : t.symbolWithOctave;
+      const l = fingeringLabel(id, f);
+      assert.ok(l.startsWith(`${instrumentNoun(id, { capital: true })} ${expected} `), `${id} ${f.note.written}: ${l}`);
+      assert.ok(!/ [A-G] -?\d/.test(l), l);
+    }
+  }
+});
+
+test('spokenTitle: secondary spelling (D-006) in words and symbols, null on white keys, every visible note', () => {
+  const cs = spokenTitle(entry('bb-trumpet', 'C#4'), 'bb-trumpet');
+  assert.equal(cs.secondaryWords, 'D Flat');
+  assert.equal(cs.secondaryWordsWithOctave, 'D Flat 4');
+  assert.equal(cs.secondarySymbol, 'D♭');
+  assert.equal(cs.secondarySymbolWithOctave, 'D♭4');
+  const db = spokenTitle(entry('trombone', 'C#3'), 'trombone');
+  assert.deepEqual([db.words, db.secondaryWords, db.secondaryWordsWithOctave, db.secondarySymbolWithOctave], ['D Flat', 'C Sharp', 'C Sharp 3', 'C♯3']);
+  const bb = spokenTitle(70, 'flute');
+  assert.deepEqual([bb.secondaryWords, bb.secondarySymbolWithOctave], ['A Sharp', 'A♯4']);
+  const f = spokenTitle(entry('french-horn', 'F4'), 'french-horn');
+  assert.deepEqual([f.secondaryWritten, f.secondaryWords, f.secondaryWordsWithOctave, f.secondarySymbol, f.secondarySymbolWithOctave], [null, null, null, null, null]);
+  let black = 0;
+  for (const id of VISIBLE) {
+    for (const e of data(id).fingerings) {
+      const t = spokenTitle(e, id);
+      const isBlack = [1, 3, 6, 8, 10].includes(((e.note.midi % 12) + 12) % 12);
+      if (!isBlack) {
+        assert.equal(t.secondaryWords, null, `${id} ${e.note.written}`);
+        assert.equal(t.secondarySymbolWithOctave, null);
+        continue;
+      }
+      black++;
+      assert.equal(parseNoteName(t.secondaryWritten), e.note.midi, `${id} ${e.note.written}: same pitch`);
+      assert.notEqual(t.secondaryWritten[0], t.written[0], 'other letter');
+      assert.match(t.secondaryWords, /^[A-G] (Sharp|Flat)$/);
+      assert.ok(t.words.endsWith('Sharp') !== t.secondaryWords.endsWith('Sharp'), `${id} ${t.words} / ${t.secondaryWords}`);
+      assert.equal(t.secondaryWordsWithOctave, `${t.secondaryWords} ${t.secondaryWritten.replace(/^[A-G][#b]/, '')}`);
+      assert.equal(t.secondarySymbolWithOctave, `${t.secondarySymbol}${t.secondaryWritten.replace(/^[A-G][#b]/, '')}`);
+      assert.match(t.secondarySymbol, /^[A-G][♯♭]$/);
+      // the secondary spelling's slug redirects to this page
+      assert.ok(otherSpellingRedirects(id).some(r => r.from === noteSlug(t.secondaryWritten) && r.to === t.slug), `${id} ${t.secondaryWritten}`);
+    }
+  }
+  assert.ok(black > 50, `checked ${black} black-key notes`);
 });

@@ -12,6 +12,7 @@ import { parseNoteName, withTransposeDeclaration } from '@/lib/instrumentPart';
 import { generateSheet, presetsFor, newSeedCode, noteName, notesLabel, phraseOf, rhythmSheetTitle, RHYTHM_LEVELS, MELODY_MOTION, TIME_SIGNATURES } from '@/lib/sightReading';
 import { playSheet } from '@/lib/playback';
 import { downloadMusicXml, musicXmlFileName } from '@/lib/download';
+import { BTN_PRIMARY, BTN_SECONDARY, LABEL, CHECKBOX, HELP } from '@/components/buttons';
 
 const NS = 'http://www.w3.org/2000/svg';
 const BAR_CHOICES = [4, 8, 12, 16];
@@ -22,9 +23,10 @@ const HINTS = [
   { id: 'none', label: 'None' },
 ];
 // Rhythm mode: counts under the notes. 'key' (the answer key) is never written to the URL.
+// Labels say who the copy is for; the ids (and the URL values) stay none / shown / key.
 const COUNTS = [
-  { id: 'none', label: 'None' },
-  { id: 'shown', label: 'Shown' },
+  { id: 'none', label: 'Student' },
+  { id: 'shown', label: 'Practice' },
   { id: 'key', label: 'Answer key' },
 ];
 const PRINT_LABEL = { none: 'Print student copy', shown: 'Print practice copy', key: 'Print answer key' };
@@ -80,11 +82,11 @@ function readUrl() {
   };
 }
 
-const Select = ({ label, value, onChange, children, name, textCls = 'text-sm' }) => (
+const Select = ({ label, value, onChange, children, name, textCls = 'text-base sm:text-sm' }) => (
   <label className="block">
-    <span className="block text-xs font-semibold text-[#7a8294] mb-1">{label}</span>
+    <span className={LABEL}>{label}</span>
     <select name={name} value={value} onChange={e => onChange(e.target.value)}
-      className={`w-full border border-[#e5e8ed] rounded-lg px-3 py-2 ${textCls} text-[#1a1d23] bg-white`}>
+      className={`min-h-11 w-full rounded-lg border border-control bg-white px-3 ${textCls} text-ink`}>
       {children}
     </select>
   </label>
@@ -102,10 +104,10 @@ function Segmented({ label, options, value, onChange, dataKey }) {
     e.currentTarget.querySelector(`[data-${dataKey}="${next.id}"]`)?.focus();
   };
   return (
-    <div className="inline-flex rounded-lg border border-[#e5e8ed] p-0.5 bg-[#f8f9fb]" role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
+    <div className={SEG_GROUP} role="radiogroup" aria-label={label} onKeyDown={onKeyDown}>
       {options.map(o => (
-        <button key={o.id} role="radio" aria-checked={value === o.id} {...{ [`data-${dataKey}`]: o.id }} onClick={() => onChange(o.id)}
-          className={`text-xs font-semibold px-3 py-1.5 rounded-md transition-colors ${value === o.id ? 'bg-white text-accent shadow-sm' : 'text-[#4a5060] hover:text-accent'}`}>
+        <button key={o.id} type="button" role="radio" aria-checked={value === o.id} tabIndex={value === o.id ? 0 : -1}
+          {...{ [`data-${dataKey}`]: o.id }} onClick={() => onChange(o.id)} className={segItem(value === o.id)}>
           {o.label}
         </button>
       ))}
@@ -113,7 +115,12 @@ function Segmented({ label, options, value, onChange, dataKey }) {
   );
 }
 
-const switchCls = current => `text-sm font-semibold px-4 py-2 rounded-md transition-colors ${current ? 'bg-white text-accent shadow-sm' : 'text-[#4a5060] hover:text-accent'}`;
+// One segmented-control style (DESIGN-PRINCIPLES 18): Sheet type, Counts under the notes, Fingering diagrams.
+// The selected item has a ring as well as colour.
+const SEG_GROUP = 'inline-flex flex-wrap rounded-lg border border-control bg-[#f3f4f7] p-0.5';
+const segItem = on => `inline-flex items-center justify-center min-h-10 px-4 text-sm font-semibold rounded-md whitespace-nowrap transition-colors ${on ? 'bg-white text-accent ring-1 ring-accent shadow-sm' : 'text-body hover:text-accent'}`;
+const switchCls = segItem;
+const ROW_LINK = 'inline-flex items-center min-h-11 text-sm font-semibold text-accent hover:underline disabled:opacity-50';
 
 export default function SightReadingBuilder({ mode = 'notes' }) {
   const rhythmMode = mode === 'rhythm';
@@ -292,7 +299,9 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
         result = engraveFingerings(osmd, {
           instrumentId: null,
           title: `Rhythm Reading — Level ${opts.rhythm}, ${opts.time}${answerKey ? ' (Answer Key)' : ''}`,
-          instrumentName: answerKey ? `Sheet ${seed} · Answer key` : `Sheet ${seed}`,
+          // The title already says (Answer Key): the running header on pages 2+ is title — instrumentName, so
+          // the answer key is named there once (DESIGN-PRINCIPLES 21).
+          instrumentName: `Sheet ${seed}`,
           display,
           footnote: counts === 'none' ? '' : COUNT_FOOTNOTE,
         });
@@ -393,13 +402,13 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
 
   const statsLine = sheet && stats && !rendering && (
     rhythmMode ? (
-      <div className="mt-3 text-xs text-[#7a8294]" data-stats>
+      <div className="mt-3 text-xs text-muted" data-stats>
         Rhythm only · {opts.exercises} {opts.exercises === 1 ? 'exercise' : 'exercises'} · {stats.notes} notes · {stats.pages} {stats.pages === 1 ? 'page' : 'pages'}
         {counts === 'shown' && ' · counts shown'}
         {counts === 'key' && ' · answer key'}
       </div>
     ) : (
-      <div className="mt-3 text-xs text-[#7a8294]" data-stats>
+      <div className="mt-3 text-xs text-muted" data-stats>
         {meta?.name} · {opts.exercises} {opts.exercises === 1 ? 'exercise' : 'exercises'} · {stats.notes} notes · {stats.pages} {stats.pages === 1 ? 'page' : 'pages'}
         {sheet?.fifths !== 0 && <> · key signature with {Math.abs(sheet.fifths)} {sheet.fifths > 0 ? 'sharp' : 'flat'}{Math.abs(sheet.fifths) > 1 ? 's' : ''}</>}
       </div>
@@ -408,9 +417,11 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
 
   return (
     <>
-      <div className="no-print bg-white border border-[#e5e8ed] rounded-2xl p-5 md:p-6 mb-6">
+      {/* Full width on phones (no side border or padding of its own) so the longest Rhythms label fits at 16px from 360px up. */}
+      <div className="no-print bg-white border-y sm:border border-line sm:rounded-2xl -mx-4 px-4 py-5 sm:mx-0 sm:p-5 md:p-6 mb-6">
         <nav aria-label="Sheet type" className="mb-5">
-          <div className="inline-flex rounded-lg border border-[#e5e8ed] p-0.5 bg-[#f8f9fb]">
+          <span className={LABEL} aria-hidden="true">Sheet type</span>
+          <div className={SEG_GROUP}>
             <Link href={switchHrefs.notes} aria-current={!rhythmMode ? 'page' : undefined} className={switchCls(!rhythmMode)}>Notes and rhythm</Link>
             <Link href={switchHrefs.rhythm} aria-current={rhythmMode ? 'page' : undefined} className={switchCls(rhythmMode)}>Rhythm only</Link>
           </div>
@@ -423,16 +434,16 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
                 {instruments.map(i => <option key={i.id} value={i.id}>{i.name}</option>)}
               </Select>
               <div>
-                <span className="block text-xs font-semibold text-[#7a8294] mb-1">Quick start</span>
+                <span className={LABEL}>Quick start</span>
                 <div className="flex flex-wrap gap-2">
                   {chart?.presets.map(p => (
                     <button key={p.id} data-preset={p.id}
                       onClick={() => { setNotes(p.notes); setHome(null); }}
                       // min width on phones: the row then wraps the same way before and after the web font loads (no layout shift)
-                      className={`min-w-[132px] sm:min-w-0 text-xs font-semibold px-3 py-2 rounded-lg border transition-colors ${activePreset?.id === p.id ? 'border-accent bg-accent-light text-accent' : 'border-[#e5e8ed] text-[#4a5060] hover:border-accent'}`}>
+                      type="button" className={`min-w-[132px] sm:min-w-0 min-h-11 text-sm font-semibold px-3 py-1.5 rounded-lg border transition-colors ${activePreset?.id === p.id ? 'border-accent bg-accent-light text-accent' : 'border-line bg-white text-body hover:border-accent'}`}>
                       {p.label}
                       {!/^[A-G♭♯ ]+$/.test(p.label) && (
-                        <span className="block font-normal text-[10px] text-[#7a8294]">
+                        <span className="block font-normal text-xs text-body">
                           {p.notes.length > 6 ? `${p.notes.length} notes` : p.notes.map(m => prettyNoteName(noteName(m))).join(' ')}
                         </span>
                       )}
@@ -444,8 +455,8 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
 
             <div className="mt-5">
               <div className="flex items-baseline justify-between gap-3 mb-2 flex-wrap">
-                <span className="text-xs font-semibold text-[#7a8294]">Notes your students know <span className="font-normal">(tap to add or remove)</span></span>
-                <button onClick={() => setShowAll(s => !s)} className="text-xs font-semibold text-accent hover:underline">
+                <span className="text-sm font-semibold text-ink">Notes your students know <span className="font-normal text-muted">(tap to add or remove)</span></span>
+                <button type="button" onClick={() => setShowAll(s => !s)} className="inline-flex items-center min-h-10 text-sm font-semibold text-accent hover:underline">
                   {showAll ? 'Beginner range only' : 'Show full range'}
                 </button>
               </div>
@@ -455,8 +466,8 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
                   const name = noteName(n.midi);
                   return (
                     <button key={n.midi} data-note={name} aria-pressed={on} onClick={() => toggleNote(n.midi)}
-                      className={`min-w-[44px] px-2 py-1.5 rounded-lg border text-sm font-bold transition-colors ${on ? 'bg-accent border-accent text-white' : 'bg-white border-[#e5e8ed] text-[#4a5060] hover:border-accent'}`}>
-                      {prettyNoteName(name)}<sub className={`ml-0.5 text-[10px] font-semibold ${on ? 'text-white/80' : 'text-[#9aa1b1]'}`}>{name.match(/-?\d+$/)[0]}</sub>
+                      type="button" className={`min-w-11 min-h-10 px-2 rounded-lg border text-sm font-bold transition-colors ${on ? 'bg-accent border-accent text-white' : 'bg-white border-line text-body hover:border-accent'}`}>
+                      {prettyNoteName(name)}<sub className={`ml-0.5 text-xs font-semibold ${on ? 'text-white' : 'text-muted'}`}>{name.match(/-?\d+$/)[0]}</sub>
                     </button>
                   );
                 })}
@@ -466,13 +477,14 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
           </>
         )}
 
-        <div className={rhythmMode ? 'grid gap-4 grid-cols-2 md:grid-cols-6' : 'mt-5 grid gap-4 grid-cols-2 md:grid-cols-6'}>
-          <div className="col-span-2 md:col-span-3">
-            {/* 13px on phones: the longest level label is clipped at 14px in a 375px screen */}
-            <Select label="Rhythms" value={opts.rhythm} onChange={v => set('rhythm', Number(v))} name="rhythm" textCls="text-[13px] sm:text-sm max-sm:px-2">
+        {/* One column on phones, so no select cuts its option text ("Steps and skips") */}
+        <div className={`${rhythmMode ? '' : 'mt-5 '}grid gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-6`}>
+          <div className="sm:col-span-2 md:col-span-3">
+            {/* On phones the field spans the full-bleed card and pads less, so the longest label fits at 16px from 360px up */}
+            <Select label="Rhythms" value={opts.rhythm} onChange={v => set('rhythm', Number(v))} name="rhythm" textCls="text-base sm:text-sm max-sm:px-2">
               {RHYTHM_LEVELS.map(r => <option key={r.level} value={r.level}>{rhythmMode ? r.rhythmLabel : r.label}</option>)}
             </Select>
-            {rhythmMode && level && <p className="text-xs text-[#7a8294] mt-1" data-rhythm-description>{level.rhythmDescription[opts.time]}</p>}
+            {rhythmMode && level && <p className={HELP} data-rhythm-description>Level {level.level} of 4. Each level adds to the one before.</p>}
           </div>
           <Select label="Time signature" value={opts.time} onChange={v => set('time', v)} name="time">
             {TIME_SIGNATURES.map(t => <option key={t} value={t}>{t}</option>)}
@@ -492,23 +504,23 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
 
         {rhythmMode ? (
           <div className="mt-4">
-            <span className="block text-xs font-semibold text-[#7a8294] mb-1">Counts under the notes</span>
+            <span className={LABEL} aria-hidden="true">Counts under the notes</span>
             <Segmented label="Counts under the notes" options={COUNTS} value={counts} onChange={setCounts} dataKey="counts" />
-            <p className="text-xs text-[#7a8294] mt-1.5 max-w-[520px]">
-              Print with None for students, then choose Answer key and print again for yourself. The sheet code keeps the rhythms the same.
+            <p className={`${HELP} max-w-prose`}>
+              Student: no counts. Practice: counts under every note. Answer key: the same counts, marked Answer Key, for you. The sheet code keeps the rhythms the same.
             </p>
           </div>
         ) : (
           <div className="mt-4 flex flex-wrap items-end gap-x-6 gap-y-4">
             <div>
-              <span className="block text-xs font-semibold text-[#7a8294] mb-1">Fingering diagrams</span>
+              <span className={LABEL} aria-hidden="true">Fingering diagrams</span>
               <Segmented label="Fingering diagrams" options={HINTS} value={opts.hints} onChange={v => set('hints', v)} dataKey="hints" />
             </div>
-            <label className="flex items-center gap-2 text-sm text-[#4a5060] pb-1.5">
-              <input type="checkbox" checked={opts.names} onChange={e => set('names', e.target.checked)} className="accent-[#4f6df5] w-4 h-4" />
+            <label className="inline-flex items-center gap-3 min-h-11 text-sm text-ink cursor-pointer">
+              <input type="checkbox" checked={opts.names} onChange={e => set('names', e.target.checked)} className={CHECKBOX} />
               Note names
             </label>
-            <div className="w-40">
+            <div className="w-full sm:w-48">
               <Select label="End on" value={home ?? ''} onChange={v => setHome(v === '' ? null : Number(v))} name="end">
                 <option value="">Lowest note (auto)</option>
                 {sorted.map(m => <option key={m} value={m}>{prettyNoteName(noteName(m))}{noteName(m).match(/-?\d+$/)[0]}</option>)}
@@ -518,41 +530,37 @@ export default function SightReadingBuilder({ mode = 'notes' }) {
         )}
 
         <div className="mt-6 pt-5 border-t border-[#eef0f4] flex flex-wrap items-center gap-3">
-          <button onClick={() => setSeed(newSeedCode())} disabled={!sheet} data-action="new"
-            className="bg-accent hover:bg-accent-hover disabled:opacity-50 text-white text-sm font-bold px-5 py-2.5 rounded-lg transition-colors">
+          <button type="button" onClick={() => setSeed(newSeedCode())} disabled={!sheet} data-action="new" className={BTN_PRIMARY}>
             New exercises
           </button>
-          <button onClick={() => window.print()} disabled={!stats} data-action="print"
-            className="border border-[#d0d4dc] hover:border-accent disabled:opacity-50 text-[#1a1d23] text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors">
+          <button type="button" onClick={() => window.print()} disabled={!stats} data-action="print" className={BTN_SECONDARY}>
             {rhythmMode ? PRINT_LABEL[counts] : 'Print / Export PDF'}
           </button>
           {rhythmMode ? (
-            <button onClick={togglePlay} disabled={!stats} data-action="play" aria-pressed={playing} aria-label={playing ? 'Stop' : 'Play the rhythm'}
-              className="border border-[#d0d4dc] hover:border-accent disabled:opacity-50 text-[#1a1d23] text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors">
+            <button type="button" onClick={togglePlay} disabled={!stats} data-action="play" aria-pressed={playing} aria-label={playing ? 'Stop' : 'Play the rhythm'} className={BTN_SECONDARY}>
               <span aria-hidden="true">{playing ? '■' : '▶'}</span> {playing ? 'Stop' : 'Play'}
             </button>
           ) : (
-            <button onClick={togglePlay} disabled={!stats} data-action="play" aria-pressed={playing}
-              className="border border-[#d0d4dc] hover:border-accent disabled:opacity-50 text-[#1a1d23] text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors">
+            <button type="button" onClick={togglePlay} disabled={!stats} data-action="play" aria-pressed={playing} className={BTN_SECONDARY}>
               {playing ? '■ Stop' : '▶ Play'}
             </button>
           )}
-          <label className="flex items-center gap-2 text-xs text-[#7a8294]">
+          <label className="flex items-center gap-2 min-h-11 text-sm text-muted">
             Tempo
-            <input type="range" min="40" max="160" step="4" value={opts.tempo} onChange={e => set('tempo', Number(e.target.value))} className="w-24" aria-label="Tempo" />
-            <span className="font-semibold text-[#4a5060] w-12">♩ = {opts.tempo}</span>
+            <input type="range" min="40" max="160" step="4" value={opts.tempo} onChange={e => set('tempo', Number(e.target.value))} className="w-24 h-11 accent-[#3d5be3]" aria-label="Tempo" />
+            <span className="font-semibold text-body w-12">♩ = {opts.tempo}</span>
           </label>
           <div className="flex items-center gap-3 ml-auto flex-wrap">
-            <button onClick={download} disabled={!sheet} data-download="sheet" className="text-xs font-semibold text-accent hover:underline disabled:opacity-50">Download MusicXML</button>
-            <button onClick={copyLink} disabled={!sheet} data-action="copy" className="text-xs font-semibold text-accent hover:underline disabled:opacity-50">{copied ? 'Link copied' : 'Copy link'}</button>
-            <label className="flex items-center gap-1.5 text-xs text-[#7a8294]">
+            <button type="button" onClick={download} disabled={!sheet} data-download="sheet" className={ROW_LINK}>Download MusicXML</button>
+            <button type="button" onClick={copyLink} disabled={!sheet} data-action="copy" className={ROW_LINK}>{copied ? 'Link copied' : 'Copy link'}</button>
+            <label className="flex items-center gap-2 min-h-11 text-sm text-muted">
               Sheet code
               <input value={codeInput} onChange={e => typeCode(e.target.value)} onBlur={() => setCodeInput(seed)}
-                aria-label="Sheet code" className="w-20 border border-[#e5e8ed] rounded-md px-2 py-1 font-mono text-xs text-[#1a1d23] tracking-wider" />
+                aria-label="Sheet code" className="w-28 min-h-11 rounded-lg border border-control bg-white px-2 font-mono text-base text-ink tracking-wider" />
             </label>
           </div>
         </div>
-        {error && <div className="mt-3 text-sm text-red-600 bg-red-50 rounded-lg px-4 py-2">{error}</div>}
+        {error && <div className="mt-3 text-sm text-error bg-error-light rounded-lg px-4 py-2">{error}</div>}
         {/* the stats line's height is kept while a sheet engraves, so the score below does not jump */}
         <div role={rhythmMode ? 'status' : undefined} className="min-h-[28px]">{statsLine}</div>
       </div>

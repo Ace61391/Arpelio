@@ -7,6 +7,7 @@ import { INSTRUMENTS, getInstrument } from '@/data/instruments';
 import { getFingeringsForInstrument } from '@/data/loader';
 import InstrumentTile from '@/components/InstrumentTile';
 import WorksheetIcon from '@/components/WorksheetIcon';
+import { BTN_PRIMARY, LABEL, INPUT, CHECKBOX } from '@/components/buttons';
 
 const MODES = [
   { id: 'reference', label: 'Reference Chart', desc: 'Study guide — filled diagrams with note names' },
@@ -177,7 +178,7 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
         <div className="print:hidden">
           {/* Step 1: Choose instrument */}
           <div className="mb-8">
-            <h2 className="text-sm font-bold text-[#7a8294] uppercase tracking-widest mb-3">1. Choose instrument</h2>
+            <h2 className="text-sm font-bold text-muted uppercase tracking-widest mb-3">1. Choose instrument</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
               {INSTRUMENTS.filter(i => !i.hidden).map(inst => (
                 <button key={inst.id} aria-pressed={instrumentId === inst.id}
@@ -190,7 +191,7 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
                   className={`text-left p-3 rounded-xl transition-all border ${
                     instrumentId === inst.id
                       ? 'border-accent bg-accent-light shadow-sm'
-                      : 'border-[#e5e8ed] bg-white hover:border-accent hover:-translate-y-0.5 hover:shadow-md'
+                      : 'border-line bg-white hover:border-[#c9ced8] hover:shadow-sm'
                   }`}>
                   <InstrumentTile inst={inst} compact selected={instrumentId === inst.id} />
                 </button>
@@ -207,8 +208,8 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
                 ['4', 'Print', 'Add a title, tick the answer key if you want one, and print or save as PDF.'],
               ].map(([n, t, d]) => (
                 <li key={n} className="border border-dashed border-[#d0d4dc] rounded-xl p-4 bg-[#f8f9fb]">
-                  <div className="text-xs font-bold text-[#7a8294] uppercase tracking-widest mb-1">{n}. {t}</div>
-                  <div className="text-[#4a5060]">{d}</div>
+                  <div className="text-xs font-bold text-muted uppercase tracking-widest mb-1">{n}. {t}</div>
+                  <div className="text-body">{d}</div>
                 </li>
               ))}
             </ol>
@@ -222,18 +223,18 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
             <div className="print:hidden lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-2">
               {/* Step 2: Choose mode */}
               <div className="mb-8">
-                <h2 className="text-sm font-bold text-[#7a8294] uppercase tracking-widest mb-3">2. Choose worksheet type</h2>
+                <h2 className="text-sm font-bold text-muted uppercase tracking-widest mb-3">2. Choose worksheet type</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
                   {MODES.map(m => (
                     <button key={m.id} type="button" aria-pressed={mode === m.id} onClick={() => chooseMode(m.id)}
                       className={`text-left p-4 rounded-xl border transition-all ${
                         mode === m.id
                           ? 'border-accent bg-accent-light'
-                          : 'border-[#e5e8ed] bg-white hover:border-[#d0d4dc]'
+                          : 'border-line bg-white hover:border-[#c9ced8]'
                       }`}>
-                      <div className={`mb-2 ${mode === m.id ? 'text-accent' : 'text-[#4a5060]'}`}><WorksheetIcon mode={m.id} /></div>
-                      <div className={`text-sm font-bold ${mode === m.id ? 'text-accent' : 'text-[#1a1d23]'}`}>{m.label}</div>
-                      <div className="text-xs text-[#7a8294] mt-1">{m.desc}</div>
+                      <div className={`mb-2 ${mode === m.id ? 'text-accent' : 'text-body'}`}><WorksheetIcon mode={m.id} /></div>
+                      <div className={`text-sm font-bold ${mode === m.id ? 'text-accent' : 'text-ink'}`}>{m.label}</div>
+                      <div className={`text-xs mt-1 ${mode === m.id ? 'text-body' : 'text-muted'}`}>{m.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -241,22 +242,22 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
 
               {/* Step 3: Select notes */}
               <div className="mb-8">
-                <h2 className="text-sm font-bold text-[#7a8294] uppercase tracking-widest mb-3">3. Select notes</h2>
+                <h2 className="text-sm font-bold text-muted uppercase tracking-widest mb-3">3. Select notes</h2>
                 {/* Quick picks replace the selection; the groups below add to or trim it */}
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="text-xs text-[#7a8294] mr-1">Quick pick:</span>
+                  <span className="text-sm text-muted mr-1">Quick pick:</span>
                   {beginnerIds.length > 0 && (
                     <button onClick={() => setSelectedNotes(new Set(beginnerIds))}
-                      className="px-3 py-2 rounded-full text-sm font-semibold border border-[#e5e8ed] text-[#4a5060] hover:border-accent hover:text-accent">
+                      type="button" className="inline-flex items-center rounded-full border border-line bg-white min-h-10 sm:min-h-9 px-4 text-sm font-semibold text-body hover:border-accent hover:text-accent">
                       Beginner
                     </button>
                   )}
                   <button onClick={() => setSelectedNotes(new Set(fingerings.map(f => f.note.written)))}
-                    className="px-3 py-2 rounded-full text-sm font-semibold border border-[#e5e8ed] text-[#4a5060] hover:border-accent hover:text-accent">
+                    type="button" className="inline-flex items-center rounded-full border border-line bg-white min-h-10 sm:min-h-9 px-4 text-sm font-semibold text-body hover:border-accent hover:text-accent">
                     All notes
                   </button>
                   <button onClick={() => setSelectedNotes(new Set())}
-                    className="px-3 py-2 rounded-full text-sm font-semibold border border-[#e5e8ed] text-[#4a5060] hover:border-accent hover:text-accent">
+                    type="button" className="inline-flex items-center rounded-full border border-line bg-white min-h-10 sm:min-h-9 px-4 text-sm font-semibold text-body hover:border-accent hover:text-accent">
                     Clear
                   </button>
                 </div>
@@ -269,12 +270,12 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
                     return (
                       <div key={g.label} role="group" aria-label={g.label}>
                         <div className="flex items-center justify-between mb-1.5">
-                          <div className="text-sm font-bold text-[#1a1d23]">
-                            {g.label} <span className="font-normal text-[#7a8294]">· {picked} of {ids.length}</span>
+                          <div className="text-sm font-bold text-ink">
+                            {g.label} <span className="font-normal text-muted">· {picked} of {ids.length}</span>
                           </div>
                           <button onClick={() => setGroup(ids, !allOn)}
                             aria-label={`${allOn ? 'Clear' : 'Select all of'} ${g.label}`}
-                            className="text-sm font-semibold text-accent hover:underline px-2 py-1">
+                            type="button" className="inline-flex items-center min-h-10 text-sm font-semibold text-accent hover:underline px-2">
                             {allOn ? 'Clear' : 'Select all'}
                           </button>
                         </div>
@@ -286,10 +287,10 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
                               <button key={f.note.written} onClick={() => toggleNote(f.note.written)}
                                 aria-pressed={on}
                                 title={f.pedagogy?.beginner_note ? 'Beginner note' : undefined}
-                                className={`relative w-full h-10 px-0 rounded-md text-[13px] font-semibold border transition-all whitespace-nowrap ${
+                                className={`relative w-full h-10 px-0 rounded-md text-sm font-semibold border transition-all whitespace-nowrap ${
                                   on
                                     ? 'border-accent bg-accent text-white'
-                                    : 'border-[#e5e8ed] bg-white text-[#7a8294] hover:border-[#d0d4dc]'
+                                    : 'border-line bg-white text-body hover:border-[#c9ced8]'
                                 }`}>
                                 {f.note.display}
                                 {f.pedagogy?.beginner_note && (
@@ -303,33 +304,33 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
                     );
                   })}
                 </div>
-                <p className="text-xs text-[#7a8294] mt-3">
+                <p className="text-xs text-muted mt-3">
                   {selectedNotes.size} notes selected · <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent align-middle" /> marks a beginner note
                 </p>
               </div>
 
               {/* Step 4: Customize */}
               <div className="mb-8">
-                <h2 className="text-sm font-bold text-[#7a8294] uppercase tracking-widest mb-3">4. Customize</h2>
+                <h2 className="text-sm font-bold text-muted uppercase tracking-widest mb-3">4. Customize</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
                   <div>
-                    <label htmlFor="ws-title" className="text-xs font-semibold text-[#4a5060] block mb-1">Title</label>
+                    <label htmlFor="ws-title" className={LABEL}>Title</label>
                     <input id="ws-title" type="text" value={title} onChange={e => setTitle(e.target.value)}
                       placeholder={`${instMeta?.name || ''} Fingering Chart`}
-                      className="w-full px-3 py-2 rounded-lg border border-[#e5e8ed] text-sm focus:border-accent focus:outline-none" />
+                      className={INPUT} />
                   </div>
                   <div>
-                    <label htmlFor="ws-school" className="text-xs font-semibold text-[#4a5060] block mb-1">School / teacher name</label>
+                    <label htmlFor="ws-school" className={LABEL}>School / teacher name</label>
                     <input id="ws-school" type="text" value={schoolName} onChange={e => setSchoolName(e.target.value)}
                       placeholder="Optional"
-                      className="w-full px-3 py-2 rounded-lg border border-[#e5e8ed] text-sm focus:border-accent focus:outline-none" />
+                      className={INPUT} />
                   </div>
                 </div>
                 {(mode === 'identify' || mode === 'fill') && (
-                  <label className="flex items-center gap-2 mt-3 cursor-pointer">
+                  <label className="inline-flex items-center gap-3 min-h-11 mt-2 cursor-pointer">
                     <input type="checkbox" checked={showAnswerKey} onChange={e => setShowAnswerKey(e.target.checked)}
-                      className="w-4 h-4 rounded border-[#e5e8ed] text-accent focus:ring-accent" />
-                    <span className="text-sm text-[#4a5060]">Generate answer key (teacher copy)</span>
+                      className={CHECKBOX} />
+                    <span className="text-sm text-body">Generate answer key (teacher copy)</span>
                   </label>
                 )}
               </div>
@@ -339,33 +340,32 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
             {/* Live preview — always shown, updates as notes are ticked */}
             <div className="min-w-0">
               <div className="print:hidden flex items-center justify-between gap-3 mb-3 flex-wrap">
-                <div className="text-sm text-[#7a8294]">
-                  <span className="font-bold text-[#1a1d23]">Live preview</span> · {selectedFingerings.length} {selectedFingerings.length === 1 ? 'note' : 'notes'}
+                <div className="text-sm text-muted">
+                  <span className="font-bold text-ink">Live preview</span> · {selectedFingerings.length} {selectedFingerings.length === 1 ? 'note' : 'notes'}
                   {showAnswerKey && mode !== 'reference' ? ' · answer key' : ''}
                 </div>
-                <button onClick={handlePrint} disabled={selectedFingerings.length === 0}
-                  className="bg-accent hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-lg px-6 py-3 text-sm font-bold transition-all">
+                <button type="button" onClick={handlePrint} disabled={selectedFingerings.length === 0} className={BTN_PRIMARY}>
                   Print / Save as PDF
                 </button>
               </div>
 
               {selectedFingerings.length === 0 && (
-                <div className="print:hidden border border-dashed border-[#d0d4dc] rounded-2xl p-10 text-center text-[#7a8294] bg-[#f8f9fb]">
+                <div className="print:hidden border border-dashed border-[#d0d4dc] rounded-2xl p-10 text-center text-muted bg-[#f8f9fb]">
                   Select at least one note to see the worksheet.
                 </div>
               )}
 
               {selectedFingerings.length > 0 && (
-          <div className="border border-[#e5e8ed] rounded-2xl p-5 md:p-8 bg-white print:border-none print:rounded-none print:p-0">
+          <div className="border border-line rounded-2xl p-5 md:p-8 bg-white print:border-none print:rounded-none print:p-0">
             {/* Header */}
-            <div className="text-center mb-6 pb-4 border-b border-[#e5e8ed] print:border-black">
-              <h2 className="text-2xl font-extrabold text-[#1a1d23]">
+            <div className="text-center mb-6 pb-4 border-b border-line print:border-black">
+              <h2 className="text-2xl font-extrabold text-ink">
                 {title || `${instMeta?.name || ''} ${mode === 'reference' ? 'Fingering Chart' : mode === 'identify' ? 'Fingering Quiz — Identify the Note' : 'Fingering Quiz — Fill the Chart'}`}
               </h2>
-              {schoolName && <p className="text-sm text-[#7a8294] mt-1">{schoolName}</p>}
-              <p className="text-xs text-[#6b7385] mt-1">Name: __________________ Period: ____ Date: ________</p>
+              {schoolName && <p className="text-sm text-muted mt-1">{schoolName}</p>}
+              <p className="text-xs text-muted mt-1">Name: __________________ Period: ____ Date: ________</p>
               {groupByFingering && (
-                <p className="text-sm text-[#4a5060] mt-3">
+                <p className="text-sm text-body mt-3">
                   Each fingering plays more than one note. Write every note you have learned that uses it, lowest first — one per blank.
                 </p>
               )}
@@ -374,27 +374,27 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
             {/* Notes grid — 3 per row for readability */}
             <div className="grid gap-4 grid-cols-2 md:grid-cols-3 print:grid-cols-3">
               {cards.map(({ f, notes }, idx) => (
-                <div key={f.note.written} className="border border-[#e5e8ed] rounded-xl p-5 flex flex-col items-center gap-3 print:border-gray-400 print:rounded-lg print:p-4 overflow-hidden">
-                  <span className="text-xs text-[#6b7385] font-mono">{idx + 1}.</span>
+                <div key={f.note.written} className="border border-line rounded-xl p-5 flex flex-col items-center gap-3 print:border-gray-400 print:rounded-lg print:p-4 overflow-hidden">
+                  <span className="text-xs text-muted font-mono">{idx + 1}.</span>
 
                   {mode === 'reference' && (
                     <>
-                      <div className="text-xl font-bold text-[#1a1d23]">{f.note.display}</div>
+                      <div className="text-xl font-bold text-ink">{f.note.display}</div>
                       <StaffNote note={f.note.written} clef={clef} width={64} />
                       <div className="w-full flex justify-center"><FingeringDiagram instrumentId={instrumentId} elements={f.primary.elements} size="md" /></div>
-                      <div className="font-mono text-sm text-[#4a5060]">{f.primary.text_notation}</div>
+                      <div className="font-mono text-sm text-body">{f.primary.text_notation}</div>
                     </>
                   )}
 
                   {mode === 'identify' && (
                     <>
                       <div className="w-full flex justify-center"><FingeringDiagram instrumentId={instrumentId} elements={f.primary.elements} size="md" /></div>
-                      <div className="font-mono text-sm text-[#4a5060]">{f.primary.text_notation}</div>
+                      <div className="font-mono text-sm text-body">{f.primary.text_notation}</div>
                       {showAnswerKey ? (
                         <div className="text-base font-bold text-accent">{notes.map(n => n.note.display).join(' · ')}</div>
                       ) : (
                         <div className="flex gap-3 flex-wrap justify-center">
-                          {notes.map(n => <div key={n.note.written} className="border-b-2 border-[#6b7385] w-14 h-6 mt-1" />)}
+                          {notes.map(n => <div key={n.note.written} className="border-b-2 border-muted w-14 h-6 mt-1" />)}
                         </div>
                       )}
                     </>
@@ -402,7 +402,7 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
 
                   {mode === 'fill' && (
                     <>
-                      <div className="text-xl font-bold text-[#1a1d23]">{f.note.display}</div>
+                      <div className="text-xl font-bold text-ink">{f.note.display}</div>
                       <StaffNote note={f.note.written} clef={clef} width={64} />
                       {showAnswerKey ? (
                         <div className="w-full flex justify-center"><FingeringDiagram instrumentId={instrumentId} elements={f.primary.elements} size="md" /></div>
@@ -416,8 +416,8 @@ export default function Builder({ query = null, modeParam = null, instrumentPara
             </div>
 
             {/* Footer */}
-            <div className="text-center mt-6 pt-4 border-t border-[#e5e8ed] print:border-gray-300">
-              <p className="text-xs text-[#6b7385]">
+            <div className="text-center mt-6 pt-4 border-t border-line print:border-gray-300">
+              <p className="text-xs text-muted">
                 {showAnswerKey && '✓ ANSWER KEY — '}
                 Generated by Arpelio · arpelio.com · {selectedFingerings.length} notes{groupByFingering ? ` · ${cards.length} fingerings` : ''}
               </p>

@@ -1,24 +1,27 @@
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { VISIBLE_INSTRUMENTS, chartNameOf } from '@/data/instruments';
-import { SITE_URL } from '@/data/site';
+import { SITE_URL, OG_BASE } from '@/data/site';
 import InstrumentGrid from './InstrumentGrid';
 
+const TITLE = 'Band Instrument Fingering Charts – Printable';
 const DESCRIPTION =
-  'Free fingering charts for 7 band instruments: recorder, flute, trumpet, French horn, trombone, euphonium, and tuba. Every note and octave, with alternates — plus printable charts and quiz worksheets.';
+  'Free fingering charts for recorder, flute, trumpet, French horn, trombone, euphonium and tuba: every note with a diagram. Print a chart or a quiz.';
 
 export const metadata = {
-  title: 'Band Instrument Fingering Charts — Flute, Trumpet, Recorder & More',
+  title: TITLE,
   description: DESCRIPTION,
   openGraph: {
-    title: 'Band Instrument Fingering Charts | Arpelio',
+    ...OG_BASE,
+    type: 'website',
+    title: `${TITLE} | Arpelio`,
     description: DESCRIPTION,
     url: `${SITE_URL}/instruments`,
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Arpelio — Fingering Charts for Every Band Instrument' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Band Instrument Fingering Charts | Arpelio',
+    title: `${TITLE} | Arpelio`,
     description: DESCRIPTION,
     images: ['/og-image.png'],
   },
@@ -63,11 +66,11 @@ export default function InstrumentsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Nav />
-      <main className="px-6 md:px-8 py-10 max-w-[1160px] mx-auto">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-[#1a1d23] mb-2 tracking-tight">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-10 max-w-[1160px] mx-auto">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-ink mb-2 tracking-tight">
           Band Instrument Fingering Charts
         </h1>
-        <p className="text-base text-[#4a5060] mb-8">
+        <p className="text-base leading-relaxed text-body mb-8 max-w-prose">
           Pick an instrument to see every note, its fingering, and common alternates — then turn any selection into a printable chart or quiz worksheet.
         </p>
 

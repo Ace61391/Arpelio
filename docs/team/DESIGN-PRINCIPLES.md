@@ -192,3 +192,11 @@ Measured on production with headless Chrome at 375, 768 and 1280 px.
   - Chart page (flute) prints on 6 pages with controls visible
   - The default 13-note builder worksheet prints on 2 pages in all 3 modes
   - Note pages, scale sheets, first-five (landscape), the import part and the sight-reading sheet print cleanly
+
+## Added from the Release 3 pre-ship review (2026-12-08)
+
+17. **The primary button produces what the visitor came for.** For import and the band pack that is the printed part with fingerings; file exports are secondary. Source: https://www.nngroup.com/articles/progressive-disclosure/
+18. **One segmented-control style; the selected state has a non-colour cue at 3:1 or better (a ring or border).** Arrow keys move the selection. Sources: https://www.nngroup.com/articles/toggle-switch-guidelines/ , WCAG 1.4.11, https://www.w3.org/WAI/ARIA/apg/patterns/radio/
+19. **At most one callout per card; warnings sit in the content, in neutral amber, with no alarm words.** Each status is said once, next to the thing it describes. Sources: https://design-system.service.gov.uk/components/notification-banner/ , https://www.nngroup.com/articles/indicators-validations-notifications/
+20. **Every row action says which row it acts on to screen readers.** Source: https://design-system.service.gov.uk/components/summary-list/
+21. **A printed answer key names itself in the page title and in every running header, once.** Source: Carnegie Hall Music Educators Toolbox student and teacher worksheets.

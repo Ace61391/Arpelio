@@ -10,7 +10,7 @@
 //   fingeringSentence('recorder', f.primary)          -> 'Cover the thumb hole and holes 1, 2 and 3.'
 //   fingeringSentence('flute', f.primary)             -> 'Left hand: thumb and index finger. Right hand: index finger and little finger on the E♭ key.'
 //   fingeringLabel('bb-trumpet', f.primary, 'C♯4')    -> 'Trumpet C sharp 4 fingering: valves 1, 2 and 3'   (labels use words, not ♯/♭)
-//   fingeringLabel('trombone', alt, 'F3', { alternate: true }) -> 'Trombone F 3 alternate slide position: 6th'
+//   fingeringLabel('trombone', alt, 'F3', { alternate: true }) -> 'Trombone F3 alternate slide position: 6th'
 //   alternateWords('flute', entry)                    -> [{ index, fingering, text, sentence, label }] (none for recorder)
 //   fluteBflatName(alt, entry)                        -> 'thumb B♭' | 'one-and-one B♭' | 'side-lever B♭' | null
 //   fingeringPageNote('french-horn')                  -> one fixed line for the note page, or null
@@ -55,10 +55,16 @@ const symbolsToWords = s => String(s)
   .replace(/([A-G])♯/g, '$1 sharp').replace(/([A-G])♭/g, '$1 flat')
   .replace(/♯/g, 'sharp ').replace(/♭/g, 'flat ');
 
-/** A note title in words: 'C♯4' / 'C#4' -> 'C sharp 4', 'B♭4' -> 'B flat 4'; anything else symbol-free. */
+/** A written note for a label: 'C4' -> 'C4' (letter then octave), 'C#4' -> 'C sharp 4', 'Bb2' -> 'B flat 2'. */
+function labelNote(written) {
+  const s = spokenNote(written);
+  return s.accidentalWord ? s.plainWithOctave : `${s.letter}${s.octave}`;
+}
+
+/** A note title in words: 'C♯4' / 'C#4' -> 'C sharp 4', 'B♭4' -> 'B flat 4', 'C4' -> 'C4'; anything else symbol-free. */
 function titleWords(title) {
   const ascii = String(title).trim().replace(/♯/g, '#').replace(/♭/g, 'b');
-  if (/^[A-G](#{1,2}|b{1,2})?-?\d+$/.test(ascii)) return spokenNote(ascii).plainWithOctave;
+  if (/^[A-G](#{1,2}|b{1,2})?-?\d+$/.test(ascii)) return labelNote(ascii);
   return symbolsToWords(title);
 }
 
@@ -260,7 +266,9 @@ function labelDetail(p) {
     }
     case 'keys': {
       const l = fluteHandWords(p.left), r = fluteHandWords(p.right);
-      return symbolsToWords([l && `left hand ${l}`, r && `right hand ${r}`].filter(Boolean).join('; ') || 'no keys pressed');
+      // a hand that presses nothing is said, as in the sentence: 'left hand no keys pressed; right hand ...'
+      if (!l && !r) return 'no keys pressed';
+      return symbolsToWords(`left hand ${l || 'no keys pressed'}; right hand ${r || 'no keys pressed'}`);
     }
     default:
       throw new Error(`Unknown fingering kind ${p.kind}`);
@@ -270,8 +278,8 @@ function labelDetail(p) {
 /**
  * A short accessible name for a fingering diagram, in words (no ♯/♭ symbols):
  *   'Trumpet C sharp 4 fingering: valves 1, 2 and 3'
- *   'Trombone F 3 slide position: 1st', 'Trombone G 4 slide position: sharp 2nd, slightly in from 2nd'
- *   'Soprano recorder B 4 fingering: thumb hole and hole 1 covered'
+ *   'Trombone F3 slide position: 1st', 'Trombone B flat 2 slide position: 1st'
+ *   'Soprano recorder B4 fingering: thumb hole and hole 1 covered'
  * noteTitle is the note ('C♯4', 'C#4'), turned into words; when omitted and a chart
  * entry is passed, its primary spelling is used. { alternate: true } ->
  * '... alternate fingering: ...', { alternate: 2 } -> '... alternate fingering 2: ...'.
@@ -279,7 +287,7 @@ function labelDetail(p) {
 export function fingeringLabel(instrumentId, fingering, noteTitle, { alternate = false } = {}) {
   const p = fingeringParts(instrumentId, fingering);
   let title = noteTitle == null ? null : titleWords(noteTitle);
-  if (title == null && fingering?.note?.midi != null) title = spokenNote(primaryWritten(fingering.note.midi, instrumentId)).plainWithOctave;
+  if (title == null && fingering?.note?.midi != null) title = labelNote(primaryWritten(fingering.note.midi, instrumentId));
   const what = p.kind === 'slide' ? 'slide position' : 'fingering';
   const alt = alternate === true || typeof alternate === 'number' ? 'alternate ' : '';
   const num = typeof alternate === 'number' ? ` ${alternate}` : '';

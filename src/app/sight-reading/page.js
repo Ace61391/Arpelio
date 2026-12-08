@@ -8,13 +8,13 @@ export default function SightReadingPage() {
   return (
     <>
       <Nav />
-      <main className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
         <div className="no-print mb-6">
-          <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-2 flex items-center gap-3 flex-wrap">
-            Sight-Reading Builder
-            <span className="text-[11px] font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-2 py-1">Beta</span>
-          </h1>
-          <p className="text-sm text-[#4a5060] max-w-[720px]">
+          <div className="flex items-center gap-3 flex-wrap mb-2">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Sight-Reading Builder</h1>
+            <span className="text-xs font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-2 py-1">Beta</span>
+          </div>
+          <p className="text-sm text-body max-w-prose">
             Tick the notes your students know. You get fresh reading exercises that use only those notes, with fingering
             diagrams you can fade out as they learn. Print a new sheet every lesson, or share the link so the whole class
             gets the same one.

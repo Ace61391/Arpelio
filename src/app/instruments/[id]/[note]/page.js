@@ -4,17 +4,21 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Breadcrumb from '@/components/Breadcrumb';
 import JsonLd from '@/components/JsonLd';
-import NoteCell from '@/components/NoteCell';
+import NoteCell, { STRETCH } from '@/components/NoteCell';
 import StaffNote from '@/components/StaffNote';
 import FingeringDiagram from '@/components/FingeringDiagram';
+import PrintButton from '@/components/PrintButton';
+import RelatedLink, { RELATED_LINK } from '@/components/RelatedLink';
+import { BTN_PRIMARY } from '@/components/buttons';
 import { INSTRUMENTS, chartNameOf } from '@/data/instruments';
 import { getInstrumentData } from '@/data/loader';
-import { SITE_URL } from '@/data/site';
+import { SITE_URL, OG_BASE } from '@/data/site';
 import { breadcrumbList } from '@/data/structuredData';
 import {
   pageInstrument, titleName, sentenceName, startName, isTransposing, capitalise, notesParam,
 } from '@/data/musicPages';
-import { allNoteSlugs, noteFromSlug, canonicalNoteSlug, noteTitle, primaryWritten } from '@/lib/noteSlug';
+import { allNoteSlugs, noteFromSlug, canonicalNoteSlug, noteTitle, primaryWritten, spokenTitle, otherOctaves } from '@/lib/noteSlug';
+import { fingeringSentence, fingeringLabel, alternateWords, fluteBflatName, fingeringPageNote } from '@/lib/fingeringWords';
 import { sameConcertPitchOn } from '@/lib/concertChart';
 import { noteFacts } from '@/lib/noteFacts';
 import { availableScales } from '@/lib/scales';
@@ -52,26 +56,44 @@ function load(params) {
 }
 
 const fingeringWord = id => (id === 'trombone' ? 'Slide Position' : 'Fingering');
+const lowerAccidental = w => w.replace(/ (Sharp|Flat|Double Sharp|Double Flat)\b/g, m => m.toLowerCase());
+const DESCRIPTION_MAX = 155;
+
+// Title, description and h1 text, shared by the metadata and the page's JSON-LD (Release 4 spec §1).
+function pageWords(d) {
+  const { inst, hit } = d;
+  const id = inst.id;
+  const f = hit.fingering;
+  const st = spokenTitle(f, id);
+  const words = st.secondaryWords ? `${st.words} / ${st.secondaryWords}` : st.words;
+  const title = `${titleName(inst)} ${words} ${fingeringWord(id)} (${st.symbolWithOctave})`;
+  const who = id === 'recorder' ? 'soprano recorder' : sentenceName(inst);
+  const head = st.secondarySymbolWithOctave
+    ? `How to play ${lowerAccidental(st.wordsWithOctave)} (${st.symbolWithOctave} / ${st.secondarySymbolWithOctave}) on ${who}.`
+    : `How to play ${st.symbolWithOctave} on ${who}.`;
+  const sentence = fingeringSentence(id, f);
+  const what = id === 'flute' ? 'The keys for each hand in words' : 'The fingering in words';
+  const description = [
+    `${head} ${sentence} Diagram, staff position and other octaves.`,
+    `${head} ${sentence}`,
+    `${head} ${what}, a diagram, the note on the staff and other octaves.`,
+  ].find(c => c.length <= DESCRIPTION_MAX);
+  const h1 = `How to play ${d.facts.title.symbol} on ${sentenceName(inst)}`;
+  return { st, title, description, h1, sentence };
+}
 
 export function generateMetadata({ params }) {
   const d = load(params);
   if (!d) return { title: 'Note Not Found' };
-  const { inst, facts, hit } = d;
+  const { inst, hit } = d;
   const url = `${SITE_URL}/instruments/${inst.id}/${hit.canonicalSlug}`;
-  const name = titleName(inst);
-  const title = `${name} ${facts.title.symbolWithOctave} ${fingeringWord(inst.id)} – How to Play ${facts.title.symbol} on ${name}`;
-  const plain = facts.secondary ? `${facts.written.plain} (${facts.secondary.plain})` : facts.written.plain;
-  const ascii = facts.title.secondary ? `${facts.title.primary}/${facts.title.secondary}` : facts.title.primary;
-  const who = facts.isRecorder ? 'soprano recorder' : sentenceName(inst);
-  const how = inst.id === 'trombone' ? 'slide position' : 'fingering';
-  const sounds = facts.transposition ? ` ${facts.transposition.sentencePlain}` : '';
-  const description = `How to play ${plain} (${ascii}) on ${who}: the ${how} is ${facts.fingering.text}.${sounds} Diagram, staff position and nearby notes.`;
+  const { title, description } = pageWords(d);
   return {
     title,
     description,
     alternates: { canonical: url },
     openGraph: {
-      title: `${title} | Arpelio`, description, url, type: 'article',
+      ...OG_BASE, title: `${title} | Arpelio`, description, url, type: 'article',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: `${title} — Arpelio` }],
     },
     twitter: { card: 'summary_large_image', title: `${title} | Arpelio`, description, images: ['/og-image.png'] },
@@ -86,24 +108,25 @@ function staffWords(pos) {
 
 const noteHref = (id, slug) => `/instruments/${id}/${slug}`;
 const linkCls = 'font-semibold text-accent hover:underline';
-const otherCls = 'block text-sm font-semibold text-[#4a5060] px-4 py-3 rounded-lg border border-[#e5e8ed] bg-white hover:border-accent hover:text-accent transition-colors';
+const capFirst = s => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const sectionCls = 'mt-10 md:mt-12 print:hidden';
-const h2Cls = 'text-xl font-extrabold text-[#1a1d23] tracking-tight mb-3';
+const h2Cls = 'text-xl sm:text-2xl font-bold text-ink tracking-tight mb-3';
 
 function PagerLink({ refNote, id, direction }) {
   const lower = direction === 'lower';
-  const box = 'flex flex-col rounded-lg border border-[#e5e8ed] px-4 py-3';
+  const box = 'flex flex-col rounded-lg border border-line px-4 py-3';
   if (!refNote) {
     return (
-      <div className={`${box} bg-[#f8f9fb] text-[#7a8294] text-sm justify-center ${lower ? '' : 'text-right'}`}>
+      <div className={`${box} bg-[#f8f9fb] text-muted text-sm justify-center ${lower ? '' : 'text-right'}`}>
         {lower ? 'Lowest note on the chart' : 'Highest note on the chart'}
       </div>
     );
   }
   return (
     <Link href={noteHref(id, refNote.slug)} className={`${box} bg-white hover:border-accent transition-colors ${lower ? '' : 'text-right'}`}>
-      <span className="text-xs text-[#7a8294]">{lower ? '← Half step lower' : 'Half step higher →'}</span>
-      <span className="text-lg font-bold text-[#1a1d23]">{refNote.title.symbolWithOctave}</span>
+      <span className="text-xs text-muted">{lower ? <><span aria-hidden="true">←</span> Half step lower</> : <>Half step higher <span aria-hidden="true">→</span></>}</span>
+      {' '}
+      <span className="text-xl font-bold text-ink">{refNote.title.symbolWithOctave}</span>
     </Link>
   );
 }
@@ -118,14 +141,22 @@ export default function NotePage({ params }) {
   const family = familyOf(id);
   const recorder = facts.isRecorder;
   const sym = facts.title.symbol;
+  // "B♭" from "B♭ (A♯)": the page's primary spelling alone, for short link labels.
+  const plainSym = sym.split(' (')[0];
   const symOct = facts.title.symbolWithOctave;
   const chartName = chartNameOf(inst);
-  const name = titleName(inst);
   const text = facts.fingering.text;
-  const description = facts.fingering.description;
-  // Recorder descriptions are not printed (Music Specialist: two were wrong or confusing).
-  const showDescription = !recorder && description && description.toLowerCase().replace(/\s*position$/, '') !== text.toLowerCase();
   const slide = id === 'trombone';
+  const url = `${SITE_URL}/instruments/${id}/${facts.slug}`;
+  // Every word about the fingering comes from src/lib/fingeringWords.js, never the chart data's prose.
+  const { st, description, h1, sentence: fingeringWords } = pageWords(d);
+  const bflatName = capFirst(fluteBflatName(f.primary, f));
+  const pageNote = fingeringPageNote(id);
+  // Music Specialist ruling 2026-12-08: no published single F horn chart reaches these five notes.
+  const HORN_HARMONIC_ONLY = ['c-sharp-6', 'd-6', 'e-flat-6', 'e-6', 'f-6'];
+  const sourceNote = id === 'french-horn' && HORN_HARMONIC_ONLY.includes(facts.slug)
+    ? 'No single F horn chart we could check goes this high; this fingering follows the harmonic series.' : null;
+  const octaves = otherOctaves(fingerings, f, id);
 
   const crumbs = [
     { name: 'Home', href: '/' },
@@ -135,11 +166,11 @@ export default function NotePage({ params }) {
   ];
 
   // Facts column
-  const factsHeading = recorder ? `Soprano recorder ${symOct} fingering` : slide ? `Trombone ${symOct} slide position` : `${name} ${symOct} fingering`;
+  const factsHeading = recorder ? `Soprano recorder ${symOct} fingering` : slide ? `Trombone ${symOct} slide position` : `${startName(inst)} ${symOct} fingering`;
   const sentence = recorder
-    ? 'Alto recorder uses the same fingerings with different note names.'
+    ? 'Alto uses the same finger patterns with different note names.'
     : isTransposing(meta)
-      ? facts.transposition.sentence
+      ? facts.transposition.sentence.replace('French Horn', 'French horn')
       : `${startName(inst)} reads at concert pitch: written ${facts.written.symbol} sounds concert ${facts.written.symbol}.`;
   // Trombone: only notes with exactly this position text ("♯2nd" is not "2nd"), and the row names it.
   const same = facts.valves?.sameFingeringNotes || facts.slide?.samePositionNotes.filter(n => n.fingeringText === text) || null;
@@ -160,9 +191,9 @@ export default function NotePage({ params }) {
   const above = facts.semitoneNeighbours.find(n => n.direction === 'above');
   const extraSemitones = [below, above].filter(n => n && n.slug !== facts.previous?.slug && n.slug !== facts.next?.slug);
 
-  // Alternates: diagram and text fingering only (their descriptions are not printed). None on recorder:
-  // its alternates are not verified (Music Specialist ruling).
-  const alternates = recorder ? [] : (f.alternates || []);
+  // Alternates with their computed sentence and label (never the data's descriptions). alternateWords returns
+  // none on recorder: its alternates are not verified (Music Specialist ruling).
+  const alternates = alternateWords(id, f).map(a => ({ ...a, name: capFirst(fluteBflatName(a.fingering, f)) }));
 
   // Notes around: 2 below, current, 2 above in chart order
   const i = facts.chartIndex;
@@ -186,46 +217,58 @@ export default function NotePage({ params }) {
 
   return (
     <>
-      <JsonLd data={{ '@context': 'https://schema.org', ...breadcrumbList(crumbs) }} />
+      <JsonLd data={{
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage', '@id': url, url, name: h1, description, inLanguage: 'en',
+            isPartOf: { '@id': `${SITE_URL}/#website` }, breadcrumb: { '@id': `${url}#breadcrumb` },
+          },
+          { '@id': `${url}#breadcrumb`, ...breadcrumbList(crumbs) },
+        ],
+      }} />
       <Nav />
-      <main className="px-6 md:px-8 py-6 md:py-8 max-w-[1160px] mx-auto">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-6 md:py-8 max-w-[1160px] mx-auto">
         <Breadcrumb items={crumbs} />
 
-        <h1 className="text-2xl md:text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-4 md:mb-6">
-          How to play {sym} on {sentenceName(inst)}
-          <span className="block mt-1 text-base font-semibold text-[#4a5060] tracking-normal">
-            {recorder ? `Soprano recorder ${symOct}` : symOct}
-          </span>
-        </h1>
+        <header className="mb-4 md:mb-6">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight print:text-3xl">{h1}</h1>
+          <p className="mt-1 text-base font-semibold text-body">{recorder ? `Soprano recorder ${symOct}` : symOct}</p>
+        </header>
 
         <div className="md:grid md:grid-cols-2 lg:grid-cols-[520px_minmax(0,1fr)] md:gap-8 md:items-start print:grid print:grid-cols-[3.5in_minmax(0,1fr)] print:gap-[0.3in] print:items-start">
-          <div className="bg-white border border-[#e5e8ed] rounded-card p-5 md:p-6 print:border-gray-400 print:p-[0.15in] print:break-inside-avoid">
+          <div className="bg-white border border-line rounded-card p-5 md:p-6 print:border-gray-400 print:p-[0.15in] print:break-inside-avoid">
             <div className={family === 'recorder' ? 'flex items-center justify-center gap-6' : 'flex flex-col items-center gap-4'}>
               <StaffNote note={facts.written.written} clef={facts.clef} width={64} className="w-[128px] h-auto" />
               <div className={`w-full flex justify-center ${HERO_PRINT[family]}`}>
+                {/* The fingering in words is shown right under the diagram and is its text alternative, so the
+                    drawing itself is aria-hidden (v45 M10). */}
                 <FingeringDiagram instrumentId={id} elements={f.primary.elements} size={family === 'recorder' || family === 'valves' ? 'lg' : 'md'} />
               </div>
             </div>
-            <p className="mt-4 text-center font-mono text-2xl font-bold text-[#1a1d23]">{text}</p>
-            {showDescription && <p className="mt-1 text-center text-sm text-[#4a5060]">{description}</p>}
+            <p className="mt-4 text-center font-mono text-2xl font-bold text-ink">{text}</p>
+            {bflatName && <p className="mt-1 text-center text-sm font-semibold text-body print:text-[10pt]">{bflatName}</p>}
+            <p className="mt-2 text-center text-base text-ink leading-snug print:text-[11pt]">{fingeringWords}</p>
+            {pageNote && <p className="mt-2 text-center text-sm text-body print:text-[8pt]">{pageNote}</p>}
+            {sourceNote && <p className="mt-1 text-center text-sm text-body print:text-[8pt]">{sourceNote}</p>}
           </div>
 
           <div className="mt-6 md:mt-0 print:mt-0">
-            <h2 className="text-lg font-extrabold text-[#1a1d23] tracking-tight mb-2">{factsHeading}</h2>
-            <p className="text-base text-[#1a1d23] mb-4">{sentence}</p>
+            <h2 className="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-2 print:text-xl">{factsHeading}</h2>
+            <p className="text-base text-ink mb-4">{sentence}</p>
             <dl className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-2.5 text-sm">
-              <dt className="font-semibold text-[#7a8294]">Fingering</dt>
-              <dd className="text-[#1a1d23] font-mono">{text}</dd>
+              <dt className="font-semibold text-muted">Fingering</dt>
+              <dd className="text-ink font-mono">{text}</dd>
               {!recorder && facts.concert && (
                 <>
-                  <dt className="font-semibold text-[#7a8294]">Sounds</dt>
-                  <dd className="text-[#1a1d23]">concert {facts.concert.symbolWithOctave}{facts.frequency ? ` · ${facts.frequency} Hz` : ''}</dd>
+                  <dt className="font-semibold text-muted">Sounds</dt>
+                  <dd className="text-ink">concert {facts.concert.symbolWithOctave}{facts.frequency ? ` · ${facts.frequency} Hz` : ''}</dd>
                 </>
               )}
               {same && (
                 <>
-                  <dt className="font-semibold text-[#7a8294]">{sameLabel}</dt>
-                  <dd className="text-[#1a1d23]">
+                  <dt className="font-semibold text-muted">{sameLabel}</dt>
+                  <dd className="text-ink">
                     {same.length
                       ? same.map((n, k) => (
                         <span key={n.slug}>
@@ -237,17 +280,33 @@ export default function NotePage({ params }) {
                   </dd>
                 </>
               )}
+              {octaves.length > 0 && (
+                <>
+                  <dt className="font-semibold text-muted print:hidden">Other octaves</dt>
+                  <dd className="text-ink print:hidden">
+                    {/* One octave per line, the fingering never broken inside (v45 M3). */}
+                    <ul className="space-y-1">
+                      {octaves.map(o => (
+                        <li key={o.slug} className="flex flex-wrap items-baseline gap-x-2">
+                          <Link href={noteHref(id, o.slug)} className={linkCls}>{o.title}</Link>
+                          <span className="font-mono text-sm text-body whitespace-nowrap">{o.fingeringText}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </>
+              )}
             </dl>
             {facts.valves && same && same.length > 0 && (
-              <p className="mt-3 text-sm text-[#4a5060]">One fingering plays several notes. The player changes between them with lips and air, not fingers.</p>
+              <p className="mt-3 text-sm text-body">One fingering plays several notes. The player changes between them with lips and air, not fingers.</p>
             )}
             {facts.slide && same && same.length > 0 && (
-              <p className="mt-3 text-sm text-[#4a5060]">One slide position plays several notes. The player changes between them with lips and air, not the slide.</p>
+              <p className="mt-3 text-sm text-body">One slide position plays several notes. The player changes between them with lips and air, not the slide.</p>
             )}
             {goodToKnow.length > 0 && (
               <>
-                <h3 className="mt-5 mb-1.5 text-xs font-bold uppercase tracking-wide text-[#7a8294]">Good to know</h3>
-                <ul className="list-disc pl-5 space-y-1 text-sm text-[#4a5060]">
+                <h3 className="mt-5 mb-1.5 text-xs font-bold uppercase tracking-wide text-muted">Good to know</h3>
+                <ul className="list-disc pl-5 space-y-1 text-sm text-body">
                   {goodToKnow.map((g, k) => <li key={k}>{g}</li>)}
                 </ul>
               </>
@@ -260,7 +319,7 @@ export default function NotePage({ params }) {
           <PagerLink refNote={facts.next} id={id} direction="higher" />
         </nav>
         {extraSemitones.length > 0 && (
-          <p className="mt-3 text-sm text-[#4a5060] print:hidden">
+          <p className="mt-3 text-sm text-body print:hidden">
             {extraSemitones.map((n, k) => (
               <span key={n.slug}>
                 {k > 0 && ' · '}
@@ -274,12 +333,17 @@ export default function NotePage({ params }) {
           <section className="mt-10 md:mt-12 print:mt-[0.25in] print:break-inside-avoid">
             <h2 className={`${h2Cls} print:text-[13pt] print:mb-[0.08in]`}>{slide ? `Alternate positions for ${symOct}` : `Alternate fingerings for ${symOct}`}</h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 print:flex print:flex-wrap print:gap-[0.12in]">
-              {alternates.map((alt, k) => (
-                <li key={k} className="bg-white border border-[#e5e8ed] rounded-card p-4 flex flex-col items-center gap-2 print:border-gray-400 print:break-inside-avoid print:p-[0.06in] print:gap-[0.04in]">
+              {alternates.map(alt => (
+                <li key={alt.index} className="bg-white border border-line rounded-card p-4 flex flex-col items-center gap-2 print:border-gray-400 print:break-inside-avoid print:p-[0.06in] print:gap-[0.04in]">
+                  {alt.name && <span className="text-sm font-bold text-ink print:text-[9pt]">{alt.name}</span>}
                   <div className={`w-full flex justify-center ${ALT_PRINT[family]}`}>
-                    <FingeringDiagram instrumentId={id} elements={alt.elements} size="md" />
+                    {/* aria-hidden: the sentence below is its text alternative (v45 M10). */}
+                    <FingeringDiagram instrumentId={id} elements={alt.fingering.elements} size="md" />
                   </div>
-                  <span className="font-mono text-sm text-[#1a1d23] print:text-[9pt]">{alt.text_notation}</span>
+                  <span className="font-mono text-sm text-ink print:text-[9pt]">{alt.text}</span>
+                  {/* Printed too (QA v45 Q4). In print the card is as wide as its diagram: w-0 min-w-full keeps the
+                      sentence from widening it, so the alternates stay side by side in one row. */}
+                  <p className="text-sm text-body text-center leading-snug print:text-[8pt] print:leading-tight print:w-0 print:min-w-full">{alt.sentence}</p>
                 </li>
               ))}
             </ul>
@@ -288,19 +352,20 @@ export default function NotePage({ params }) {
 
         <section className={sectionCls}>
           <h2 className={h2Cls}>Notes around {symOct}</h2>
-          <ol className="flex gap-3 overflow-x-auto snap-x pb-2 -mx-6 px-6 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:overflow-visible">
+          <ol className="flex gap-3 overflow-x-auto snap-x pb-2 -mx-4 px-4 sm:-mx-6 sm:px-6 md:mx-0 md:px-0 md:grid md:grid-cols-5 md:overflow-visible">
             {strip.map(s => {
               const t = noteTitle(s.note.midi, id);
               const current = s === f;
+              const sLabel = fingeringLabel(id, s.primary, spokenTitle(s, id).symbolWithOctave);
               return (
                 <li key={s.note.written} className={`snap-start shrink-0 ${stripCellWidth} md:w-auto`}>
                   <NoteCell
                     instrumentId={id} clef={facts.clef} label={t.symbolWithOctave} written={primaryWritten(s.note.midi, id)}
                     elements={s.primary.elements} text={s.primary.text_notation} span={span} layout="column"
                     diagramClass={stripDiagram} staffClass="h-[72px] w-auto" staffWidth={52}
-                    href={noteHref(id, canonicalNoteSlug(s.note.midi, id))} current={current}
-                    classes={{ name: 'text-sm font-bold text-[#1a1d23] text-center leading-tight' }}
-                    className={`h-full bg-white border rounded-card p-3 flex flex-col items-center gap-1.5 hover:border-accent transition-colors ${current ? 'border-accent bg-accent-light' : 'border-[#e5e8ed]'}`}
+                    href={noteHref(id, canonicalNoteSlug(s.note.midi, id))} current={current} srLabel={sLabel}
+                    classes={{ name: 'text-sm font-bold text-ink text-center leading-tight' }}
+                    className={`h-full bg-white border rounded-card p-3 flex flex-col items-center gap-1.5 hover:border-accent transition-colors ${current ? 'border-accent bg-accent-light' : 'border-line'}`}
                   />
                 </li>
               );
@@ -314,12 +379,14 @@ export default function NotePage({ params }) {
         {others.length > 0 && (
           <section className={sectionCls}>
             <h2 className={h2Cls}>Concert {concertSymOct} on other band instruments</h2>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+            {/* The related-link look, with the fingering on a second line outside the link text. */}
+            <ul className="flex flex-wrap gap-2">
               {others.map(o => (
-                <li key={o.id}>
-                  <Link href={noteHref(o.id, o.slug)} className={otherCls}>
-                    {`${o.shortName}: reads ${o.title.symbolWithOctave} · `}<span className="font-mono">{o.fingeringText}</span>
+                <li key={o.id} className="group relative inline-flex min-h-11 flex-col justify-center rounded-lg border border-line bg-white px-4 py-1.5 hover:border-accent transition-colors focus-within:ring-2 focus-within:ring-accent">
+                  <Link href={noteHref(o.id, o.slug)} className={`${STRETCH} block text-sm font-semibold text-ink group-hover:text-accent`}>
+                    {`${o.shortName === 'French Horn' ? 'French horn' : o.shortName}: reads ${o.title.symbolWithOctave}`}
                   </Link>
+                  <span className="block font-mono text-xs text-muted mt-0.5">{o.fingeringText}</span>
                 </li>
               ))}
             </ul>
@@ -332,14 +399,14 @@ export default function NotePage({ params }) {
             <ul className="flex flex-wrap gap-2">
               {scales.map(s => (
                 <li key={s.concertKey.slug}>
-                  <Link href={`/scales/${id}/${s.concertKey.slug}`} className={otherCls}>
+                  <Link href={`/scales/${id}/${s.concertKey.slug}`} className={RELATED_LINK}>
                     {transposing ? `Concert ${s.concertKey.name} (written ${s.writtenKey.name})` : `${s.concertKey.name} scale`}
                   </Link>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-[#4a5060] max-w-prose">
+            <p className="text-sm text-body max-w-prose">
               {symOct} is outside the one-octave scales on Arpelio.{' '}
               <Link href={`/scales/${id}`} className={linkCls}>All {scaleCount} {sentenceName(inst)} scales</Link>
             </p>
@@ -348,29 +415,24 @@ export default function NotePage({ params }) {
 
         <section className={sectionCls}>
           <h2 className={h2Cls}>Practice and print</h2>
+          {/* One primary and one secondary action; navigation goes in a related-link row (v45 M2). */}
           <div className="flex flex-wrap gap-3">
-            <Link href={`/builder?instrument=${id}&mode=fill&notes=${notesParam([f.note.written])}`}
-              className="bg-accent hover:bg-accent-hover text-white rounded-lg px-5 py-2.5 font-bold text-sm transition-colors">
+            <Link href={`/builder?instrument=${id}&mode=fill&notes=${notesParam([f.note.written])}`} className={BTN_PRIMARY}>
               Make a worksheet with {symOct}
             </Link>
-            <Link href={`/sight-reading?inst=${id}&notes=${sightNotes}`}
-              className="border border-accent text-accent rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-accent-light transition-colors">
-              Sight-reading with {sym} and nearby notes
-            </Link>
-            <Link href={`/instruments/${id}`}
-              className="border border-accent text-accent rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-accent-light transition-colors">
-              Full {chartName}
-            </Link>
-            {facts.firstFive?.isFirstFive && (
-              <Link href={`/first-five-notes#${id}`}
-                className="border border-accent text-accent rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-accent-light transition-colors">
-                Beginning band first five notes
-              </Link>
-            )}
+            <PrintButton label="Print this fingering" variant="secondary" />
           </div>
+          <h3 className="mt-6 mb-3 text-base font-bold text-ink">More for {sentenceName(inst)}</h3>
+          <ul className="flex flex-wrap gap-2">
+            <li><RelatedLink href={`/instruments/${id}`}>{chartName}</RelatedLink></li>
+            {facts.firstFive?.isFirstFive && (
+              <li><RelatedLink href={`/first-five-notes#${id}`}>Beginning band first five notes</RelatedLink></li>
+            )}
+            <li><RelatedLink href={`/sight-reading?inst=${id}&notes=${sightNotes}`}>Sight-read {plainSym} and nearby notes</RelatedLink></li>
+          </ul>
         </section>
 
-        <p className="hidden print:block mt-6 text-[8pt] text-[#6b7385]">arpelio.com/instruments/{id}/{facts.slug}</p>
+        <p className="hidden print:block mt-6 text-[8pt] text-muted">arpelio.com/instruments/{id}/{facts.slug}</p>
       </main>
       <Footer />
     </>

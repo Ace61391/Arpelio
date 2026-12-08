@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { RELATED_LINK } from '@/components/RelatedLink';
+import { BTN_SECONDARY } from '@/components/buttons';
 import { notFound } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
@@ -7,13 +9,14 @@ import JsonLd from '@/components/JsonLd';
 import NoteCell from '@/components/NoteCell';
 import PrintSheet, { SheetHeader, NameLine, SheetControls, SheetFooter } from '@/components/PrintSheet';
 import { chartNameOf } from '@/data/instruments';
-import { SITE_URL } from '@/data/site';
+import { SITE_URL, OG_BASE } from '@/data/site';
 import { breadcrumbList } from '@/data/structuredData';
 import {
   pageInstrument, scalePages, titleName, sentenceName, startName, isTransposing, isBand,
   keyTonic, scaleLabel, notesParam,
 } from '@/data/musicPages';
-import { availableScales, resolveConcertKey, scaleFor, CONCERT_MAJOR_KEYS } from '@/lib/scales';
+import { availableScales, resolveConcertKey, scaleFor, scaleSummary, CONCERT_MAJOR_KEYS } from '@/lib/scales';
+import { fingeringLabel } from '@/lib/fingeringWords';
 
 // /scales/{instrument}/{key}: a one-octave major scale, up and down, with a fingering under every note, on one
 // portrait page (spec §3). Pages exist only for availableScales(); other spellings of a key (F♯ major,
@@ -48,8 +51,8 @@ function words(d) {
   return {
     K, W, transposing,
     title: transposing
-      ? `Concert ${K} Major Scale for ${titleName(inst)} (Written ${W} Major) – Fingerings`
-      : `${K} Major Scale for ${titleName(inst)} – Fingerings, Printable`,
+      ? `${titleName(inst)} Concert ${K} Major Scale (Written ${W})`
+      : `${K} Major Scale for ${titleName(inst)} – Fingerings`,
     h1: transposing
       ? `Concert ${K} major scale for ${sentenceName(inst)} (written ${W} major)`
       : `${K} major scale for ${sentenceName(inst)} with fingerings`,
@@ -63,25 +66,29 @@ export function generateMetadata({ params }) {
   const w = words(d);
   const url = `${SITE_URL}/scales/${d.inst.id}/${d.scale.concertKey.slug}`;
   const who = d.inst.id === 'recorder' ? 'soprano recorder' : sentenceName(d.inst);
+  const { scale } = d;
+  // "2 flats (B♭, E♭)" -> "2 flats"
+  const sig = scale.writtenKey.signatureWords.replace(/\s*\(.*\)$/, '');
+  const lo = scale.ascending[0].spoken.symbolWithOctave;
+  const hi = scale.ascending[7].spoken.symbolWithOctave;
   const description = w.transposing
-    ? `Concert ${d.scale.concertKey.plain} scale for ${who}, written ${d.scale.writtenKey.plain}: one octave up and down with the note on the staff and the fingering under every note. Prints on one page.`
-    : `${d.scale.concertKey.plain[0].toUpperCase()}${d.scale.concertKey.plain.slice(1)} scale for ${who}: one octave up and down with the note on the staff and the fingering under every note. Prints on one page.`;
+    ? `Concert ${w.K} major scale for ${who}, written ${w.W} major (${sig}). ${lo} to ${hi}, up and down, with a fingering under every note. Prints on one page.`
+    : `${w.K} major scale for ${who} (${sig}): ${lo} to ${hi}, up and down, with a fingering under every note. Prints on one page.`;
   return {
     title: w.title,
     description,
     alternates: { canonical: url },
     openGraph: {
-      title: `${w.title} | Arpelio`, description, url, type: 'article',
+      ...OG_BASE, title: `${w.title} | Arpelio`, description, url, type: 'article',
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: `${w.title} — Arpelio` }],
     },
     twitter: { card: 'summary_large_image', title: `${w.title} | Arpelio`, description, images: ['/og-image.png'] },
   };
 }
 
-const groupLabel = 'text-[11px] font-bold uppercase tracking-wide text-[#7a8294] mb-2 mt-4 print:text-[8pt] print:text-black print:mb-[0.04in] print:mt-[0.1in]';
-const otherCls = 'block text-sm font-semibold text-[#4a5060] px-4 py-3 rounded-lg border border-[#e5e8ed] bg-white hover:border-accent hover:text-accent transition-colors';
-const h2Cls = 'text-xl font-extrabold text-[#1a1d23] tracking-tight mb-3';
-const secondaryBtn = 'border border-accent text-accent rounded-lg px-4 py-2.5 text-sm font-semibold hover:bg-accent-light transition-colors';
+const groupLabel = 'text-xs font-bold uppercase tracking-wide text-muted mb-2 mt-4 print:text-[8pt] print:text-black print:mb-[0.04in] print:mt-[0.1in]';
+const h2Cls = 'text-xl sm:text-2xl font-bold text-ink tracking-tight mb-3';
+const secondaryBtn = BTN_SECONDARY;
 
 export default function ScaleSheetPage({ params }) {
   const d = load(params);
@@ -125,25 +132,25 @@ export default function ScaleSheetPage({ params }) {
   const footerLine = `${recorder ? 'Soprano recorder' : inst.name} · ${sheetScaleWord} · Fingerings from Arpelio · arpelio.com`;
 
   const cell = (n, degree) => {
-    const how = id === 'trombone' ? 'position' : 'fingering';
     const common = {
       instrumentId: id, clef: scale.instrument.clef, label: n.spoken.symbol, written: n.written,
       elements: n.fingering.primary.elements, text: n.fingering.primary.text_notation, span: sheetSpan,
-      degree, caption: captionFor(n), href: `/instruments/${id}/${n.slug}`, ariaLabel: `${n.spoken.symbolWithOctave} ${how}: ${n.fingering.primary.text_notation}`,
+      degree, caption: captionFor(n), href: `/instruments/${id}/${n.slug}`,
+      srLabel: fingeringLabel(id, n.fingering.primary, n.spoken.symbolWithOctave),
     };
     if (rows) {
       return (
         <NoteCell {...common} layout="row" staffWidth={56}
           staffClass="h-[72px] w-auto shrink-0 print:h-[0.72in]"
           diagramClass="flex-1 min-w-0 print:flex-none print:w-[1.95in]"
-          className="flex items-center gap-3 rounded-xl border border-[#e5e8ed] bg-white px-3 py-1.5 hover:border-accent transition-colors print:rounded-md print:border-gray-400 print:px-[0.06in] print:py-[0.03in] print:gap-[0.08in] print:break-inside-avoid" />
+          className="flex items-center gap-3 rounded-xl border border-line bg-white px-3 py-1.5 hover:border-accent transition-colors print:rounded-md print:border-gray-400 print:px-[0.06in] print:py-[0.03in] print:gap-[0.08in] print:break-inside-avoid" />
       );
     }
     return (
       <NoteCell {...common} layout="column" staffWidth={52}
         staffClass="h-[80px] w-auto print:h-[0.8in]"
         diagramClass={recorder ? 'w-[44px] md:w-[56px] print:w-[0.62in]' : 'w-full max-w-[84px] print:w-[0.8in]'}
-        className="h-full flex flex-col items-center gap-1 rounded-xl border border-[#e5e8ed] bg-white px-1 py-2 hover:border-accent transition-colors print:rounded-md print:border-gray-400 print:py-[0.05in] print:break-inside-avoid" />
+        className="h-full flex flex-col items-center gap-1 rounded-xl border border-line bg-white px-1 py-2 hover:border-accent transition-colors print:rounded-md print:border-gray-400 print:py-[0.05in] print:break-inside-avoid" />
     );
   };
 
@@ -155,24 +162,25 @@ export default function ScaleSheetPage({ params }) {
     <>
       <JsonLd data={{ '@context': 'https://schema.org', ...breadcrumbList(crumbs) }} />
       <Nav />
-      <main className="px-6 md:px-8 py-6 md:py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-6 md:py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
         <Breadcrumb items={crumbs} />
 
         <PrintSheet>
           <SheetHeader>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-[#1a1d23] tracking-tight print:text-[18pt] print:leading-tight">{w.h1}</h1>
-            <p className="mt-2 text-sm text-[#4a5060] print:text-[10pt] print:text-black print:mt-[0.06in]">{keyLine}</p>
-            <p className="mt-1 text-xs text-[#6b7385] print:text-[9pt]">Accidentals are shown on every note.</p>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight print:text-[18pt] print:leading-tight">{w.h1}</h1>
+            <p className="mt-2 text-sm text-body print:text-[10pt] print:text-black print:mt-[0.06in]">{keyLine}</p>
+            <p className="mt-2 mx-auto max-w-[640px] text-sm text-ink leading-snug print:max-w-none print:text-[9pt] print:text-black print:mt-[0.04in]">{scaleSummary(scale, meta)}</p>
+            <p className="mt-1 text-xs text-muted print:text-[9pt]">Accidentals are shown on every note.</p>
             <NameLine />
           </SheetHeader>
 
           <SheetControls>
-            <span className="text-xs font-semibold text-[#7a8294] ml-2">Same scale for:</span>
+            <span className="text-sm font-semibold text-muted ml-2">Same scale for:</span>
             <ul className="flex flex-wrap gap-2">
               {withKey.map(x => (
                 <li key={x.inst.id}>
                   <Link href={`/scales/${x.inst.id}/${keySlug}`} aria-current={x.inst.id === id ? 'page' : undefined}
-                    className={`inline-block rounded-full text-xs font-semibold px-4 py-1.5 border transition-colors ${x.inst.id === id ? 'border-accent bg-accent-light text-accent' : 'border-[#e5e8ed] text-[#4a5060] hover:border-[#d0d4dc]'}`}>
+                    className={`inline-flex items-center rounded-full min-h-10 sm:min-h-9 px-4 text-sm font-semibold border whitespace-nowrap transition-colors ${x.inst.id === id ? 'border-accent bg-accent-light text-accent' : 'border-line bg-white text-body hover:border-[#c9ced8]'}`}>
                     {x.inst.shortName} ({x.s.writtenKey.name})
                   </Link>
                 </li>
@@ -180,16 +188,16 @@ export default function ScaleSheetPage({ params }) {
             </ul>
             <div className="w-full flex flex-wrap items-center justify-between gap-2 mt-1">
               <div className="flex flex-wrap gap-2 text-sm">
-                {prev && <Link href={`/scales/${id}/${prev.concertKey.slug}`} className="font-semibold text-accent hover:underline">← {pagerText(prev)}</Link>}
+                {prev && <Link href={`/scales/${id}/${prev.concertKey.slug}`} className="inline-flex items-center min-h-11 font-semibold text-accent hover:underline">← {pagerText(prev)}</Link>}
                 {prev && next && <span aria-hidden="true" className="text-[#d0d4dc]">|</span>}
-                {next && <Link href={`/scales/${id}/${next.concertKey.slug}`} className="font-semibold text-accent hover:underline">{pagerText(next)} →</Link>}
+                {next && <Link href={`/scales/${id}/${next.concertKey.slug}`} className="inline-flex items-center min-h-11 font-semibold text-accent hover:underline">{pagerText(next)} →</Link>}
               </div>
-              <span className="text-xs text-[#7a8294]">Prints on one portrait page.</span>
+              <span className="text-xs text-muted">Prints on one portrait page.</span>
             </div>
           </SheetControls>
 
           {sheetWarnings.length > 0 && (
-            <div className="rounded-lg border border-warm bg-warm-light px-4 py-3 text-sm text-[#1a1d23] mb-4 print:border-gray-400 print:bg-white print:text-[9pt] print:px-[0.08in] print:py-[0.04in]">
+            <div className="rounded-lg border border-warm bg-warm-light px-4 py-3 text-sm text-ink mb-4 print:border-gray-400 print:bg-white print:text-[9pt] print:px-[0.08in] print:py-[0.04in]">
               {sheetWarnings.map(x => <p key={x.type}>{x.text}</p>)}
             </div>
           )}
@@ -232,10 +240,10 @@ export default function ScaleSheetPage({ params }) {
           {withKey.length > 1 && (
             <section className="mt-10 md:mt-12">
               <h2 className={h2Cls}>{recorder ? `${w.K} major` : `Concert ${w.K} major`} for other instruments</h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+              <ul className="flex flex-wrap gap-2">
                 {withKey.filter(x => x.inst.id !== id).map(x => (
                   <li key={x.inst.id}>
-                    <Link href={`/scales/${x.inst.id}/${keySlug}`} className={otherCls}>
+                    <Link href={`/scales/${x.inst.id}/${keySlug}`} className={RELATED_LINK}>
                       {x.inst.shortName} ({x.s.writtenKey.name})
                     </Link>
                   </li>
@@ -250,9 +258,9 @@ export default function ScaleSheetPage({ params }) {
               {mine.map(s => (
                 <li key={s.concertKey.slug}>
                   {s.concertKey.slug === keySlug ? (
-                    <span aria-current="page" className="block text-sm font-semibold px-4 py-3 rounded-lg border border-accent bg-accent-light text-accent">{scaleLabel(meta, s)}</span>
+                    <span aria-current="page" className="inline-flex min-h-11 items-center rounded-lg border border-accent bg-accent-light px-4 text-sm font-semibold text-accent">{scaleLabel(meta, s)}</span>
                   ) : (
-                    <Link href={`/scales/${id}/${s.concertKey.slug}`} className={otherCls}>{scaleLabel(meta, s)}</Link>
+                    <Link href={`/scales/${id}/${s.concertKey.slug}`} className={RELATED_LINK}>{scaleLabel(meta, s)}</Link>
                   )}
                 </li>
               ))}
@@ -263,7 +271,7 @@ export default function ScaleSheetPage({ params }) {
             <h2 className={h2Cls}>Practice this scale</h2>
             <div className="flex flex-wrap gap-3">
               <Link href={`/builder?instrument=${id}&mode=fill&notes=${notesParam(scale.ascending.map(n => n.chartWritten))}`}
-                className="bg-accent hover:bg-accent-hover text-white rounded-lg px-5 py-2.5 font-bold text-sm transition-colors">
+                className={secondaryBtn}>
                 Make a fingering quiz from this scale
               </Link>
               <Link href={`/sight-reading?inst=${id}&notes=${notesParam(scale.ascending.map(n => n.written))}`} className={secondaryBtn}>

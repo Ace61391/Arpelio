@@ -2,6 +2,11 @@ import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ChartLinkFromPath from '@/components/ChartLinkFromPath';
+import { BTN_PRIMARY, BTN_SECONDARY } from '@/components/buttons';
+import { OG_BASE } from '@/data/site';
+import { VISIBLE_INSTRUMENTS, chartNameOf } from '@/data/instruments';
+import { pageInstrument } from '@/data/musicPages';
+import { canonicalNoteSlug, noteTitle } from '@/lib/noteSlug';
 
 // Next already adds <meta name="robots" content="noindex"> to not-found responses, so no robots key here
 // (it would print a second tag). openGraph/twitter are replaced so the 404 does not inherit the home page's
@@ -12,38 +17,45 @@ const DESCRIPTION = 'This page does not exist on Arpelio. Try the fingering char
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  openGraph: { title: `${TITLE} | Arpelio`, description: DESCRIPTION, siteName: 'Arpelio', type: 'website' },
+  openGraph: { ...OG_BASE, title: `${TITLE} | Arpelio`, description: DESCRIPTION, type: 'website' },
   twitter: { card: 'summary', title: `${TITLE} | Arpelio`, description: DESCRIPTION },
 };
+
+// Every visible chart's notes (label and note page), so a missing note under /instruments/{id}/ can show its
+// instrument's notes. Computed at build time; the client component picks the one in the URL.
+function chartNotes() {
+  return VISIBLE_INSTRUMENTS.map(inst => {
+    const p = pageInstrument(inst.id);
+    if (!p) return null;
+    return {
+      id: inst.id,
+      chartName: chartNameOf(inst),
+      notes: p.fingerings.map(f => ({
+        href: `/instruments/${inst.id}/${canonicalNoteSlug(f.note.midi, inst.id)}`,
+        label: noteTitle(f.note.midi, inst.id).symbolWithOctave,
+      })),
+    };
+  }).filter(Boolean);
+}
 
 export default function NotFound() {
   return (
     <>
       <Nav />
-      <main className="px-6 md:px-8 py-20 max-w-[600px] mx-auto text-center">
-        <h1 className="text-4xl font-extrabold text-[#1a1d23] mb-4 tracking-tight">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-16 md:py-20 max-w-[760px] mx-auto text-center">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-ink mb-4 tracking-tight">
           Page not found
         </h1>
-        <p className="text-base text-[#4a5060] mb-10">
+        <p className="text-base text-body mb-10 max-w-prose mx-auto">
           Sorry, we could not find the page you were looking for. It may have been moved or no longer exists.
         </p>
-        <ChartLinkFromPath />
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/" className="bg-accent hover:bg-accent-hover text-white rounded-lg px-6 py-3 text-sm font-bold transition-all">
-            Go Home
-          </Link>
-          <Link href="/instruments" className="bg-white text-[#4a5060] border border-[#e5e8ed] hover:border-accent hover:text-accent rounded-lg px-6 py-3 text-sm font-semibold transition-all">
-            Browse Instruments
-          </Link>
-          <Link href="/builder" className="bg-white text-[#4a5060] border border-[#e5e8ed] hover:border-accent hover:text-accent rounded-lg px-6 py-3 text-sm font-semibold transition-all">
-            Worksheet Builder
-          </Link>
-          <Link href="/import" className="bg-white text-[#4a5060] border border-[#e5e8ed] hover:border-accent hover:text-accent rounded-lg px-6 py-3 text-sm font-semibold transition-all">
-            Score Import
-          </Link>
-          <Link href="/faq" className="bg-white text-[#4a5060] border border-[#e5e8ed] hover:border-accent hover:text-accent rounded-lg px-6 py-3 text-sm font-semibold transition-all">
-            FAQ & Help
-          </Link>
+        <ChartLinkFromPath charts={chartNotes()} />
+        <div className="flex flex-wrap gap-3 justify-center">
+          <Link href="/" className={BTN_PRIMARY}>Go home</Link>
+          <Link href="/instruments" className={BTN_SECONDARY}>Browse instruments</Link>
+          <Link href="/builder" className={BTN_SECONDARY}>Worksheet builder</Link>
+          <Link href="/import" className={BTN_SECONDARY}>Score import</Link>
+          <Link href="/faq" className={BTN_SECONDARY}>FAQ and help</Link>
         </div>
       </main>
       <Footer />

@@ -6,7 +6,8 @@ import Footer from '@/components/Footer';
 import { setupEngraving, engraveFingerings } from '@/lib/engraveFingerings';
 import { INSTRUMENTS, getInstrument } from '@/data/instruments';
 import { getInstrumentData } from '@/data/loader';
-import { prepareForInstrument, parseNoteName, withTransposeDeclaration, noteCounts } from '@/lib/instrumentPart';
+import { prepareForInstrument, parseNoteName, withTransposeDeclaration, noteCounts, scoreProblem, cleanScoreText } from '@/lib/instrumentPart';
+import { BTN_PRIMARY, BTN_SECONDARY, LABEL, HELP } from '@/components/buttons';
 import { downloadMusicXml, musicXmlFileName } from '@/lib/download';
 
 // Score-reading (OMR) service: turns PDFs and photos into MusicXML. See /omr in the repo.
@@ -16,6 +17,9 @@ const OMR_EXTS = ['pdf', 'png', 'jpg', 'jpeg', 'mxl'];
 // Whole-band pack: rows in band score order (the library lists recorder first).
 const BAND_ORDER = ['flute', 'bb-trumpet', 'french-horn', 'trombone', 'euphonium', 'bb-tuba', 'recorder'];
 const bandRank = id => (BAND_ORDER.includes(id) ? BAND_ORDER.indexOf(id) : BAND_ORDER.length);
+// The instruments in a default band pack (no recorder): their names set the pack's title length.
+const DL_BTN = 'w-full rounded-lg border border-accent bg-white px-4 py-2 min-h-11 text-left text-sm font-semibold text-accent hover:bg-accent-light transition-colors';
+const PACK_NAMES = INSTRUMENTS.filter(i => !i.hidden && i.id !== 'recorder').map(i => i.name);
 
 function saveBlob(data, fileName, type) {
   const url = URL.createObjectURL(new Blob([data], { type }));
@@ -57,7 +61,8 @@ export default function ImportPage() {
   const [xmlContent, setXmlContent] = useState(null);
   const [fileName, setFileName] = useState('');
   const [osmdReady, setOsmdReady] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState(null); // the file itself: unreadable, empty, cut short...
+  const [renderError, setRenderError] = useState(null); // the view being engraved; cleared when the view changes
   const [loading, setLoading] = useState(false);
   // What is engraved on screen right now, or null: { key, name, shortName, total, matched, octaves, undid,
   // pages, downloadXml(), downloadName }. The toolbar, stats line and "Download part" read only this,
@@ -104,8 +109,23 @@ export default function ImportPage() {
   }, []);
 
   // A MusicXML text is ready: read its title and parts.
-  const loadXmlText = useCallback((text) => {
+  const loadXmlText = useCallback((raw) => {
+    // Stray bytes after </score-partwise> (NUL padding, a DOS end-of-file byte) are trimmed first; the cleaned
+    // text is what is checked, rendered and transposed.
+    const text = cleanScoreText(raw);
     closePack(); // a new file closes the band parts
+    // ...and never builds a pack the teacher did not ask for on this file
+    openWhenLoaded.current = false;
+    setPackBusy(false);
+    // A damaged, empty or cut-short file is never rendered and gets no band pack: say what is wrong instead.
+    const problem = scoreProblem(text);
+    if (problem) {
+      setXmlContent(null); setParts([]); setHasMeasures(false); setScoreTitle('');
+      setError(problem.message);
+      setLoading(false);
+      return;
+    }
+    setError(null);
     setXmlContent(text);
     setFileGen(g => g + 1);
     let title = '', detected = [], measures = false;
@@ -137,11 +157,15 @@ export default function ImportPage() {
   }, [loadXmlText]);
 
   const isMultiPart = parts.length > 1;
+  // A file with no pitched notes at all (a rhythm sheet, or only rests) has no fingerings to add and nothing to
+  // make parts from: it is shown as it is, with no instrument, no transposed part and no band pack.
+  const fileCounts = useMemo(() => { try { return xmlContent ? noteCounts(xmlContent) : null; } catch { return null; } }, [xmlContent]);
+  const filePitchless = Boolean(fileCounts) && fileCounts.pitched === 0;
   // A band-pack part being viewed: its XML is already transposed, octave-fitted and labelled.
   const packPart = (packView && pack?.parts.find(p => p.id === packView && p.ok && p.total > 0)) || null;
   // Which instrument's fingerings to show, and which part to render.
   // Single-part: instrument dropdown + whole file. Multi-part: active part + its chosen instrument.
-  const effectiveInstrument = packPart ? packPart.id : (isMultiPart ? (partInstrument[activePartId] || null) : instrumentId);
+  const effectiveInstrument = packPart ? packPart.id : (isMultiPart ? (partInstrument[activePartId] || null) : (filePitchless ? null : instrumentId));
   const effectivePartId = isMultiPart ? activePartId : null;
   const readyToRender = packPart ? Boolean(xmlContent) : (isMultiPart ? Boolean(activePartId && partInstrument[activePartId]) : Boolean(xmlContent));
 
@@ -163,7 +187,8 @@ export default function ImportPage() {
     const file = e.target.files?.[0];
     e.target.value = ''; // picking the same file again must fire onChange
     if (!file) return;
-    setError(null); setLoading(true); setShown(null); setFileName(file.name);
+    setError(null); setRenderError(null); setLoading(true); setShown(null); setFileName(file.name);
+    openWhenLoaded.current = false; setPackBusy(false);
     setXmlContent(null); setParts([]); setActivePartId(null); setPartInstrument({}); setHasMeasures(false);
     setOmrInfo(null);
     closePack();
@@ -174,7 +199,9 @@ export default function ImportPage() {
     }
     // PDF / photo / compressed MusicXML: the score-reading service turns it into MusicXML.
     if (!OMR_URL) {
-      setError('Reading PDFs and photos is not switched on here yet. Upload a MusicXML file instead.');
+      setError(ext === 'mxl'
+        ? 'This is a compressed MusicXML file (.mxl). Export it as uncompressed MusicXML (.musicxml or .xml) and open that.'
+        : 'Reading PDFs and photos is not switched on here yet. Upload a MusicXML file instead.');
       setLoading(false);
       return;
     }
@@ -222,56 +249,70 @@ export default function ImportPage() {
 
   useEffect(() => {
     setShown(null); // whatever was shown before is gone (or about to be replaced)
+    setRenderError(null); // a new view: an error about the last one no longer applies
     if (!xmlContent || !osmdReady || !containerRef.current || !readyToRender) return;
     let cancelled = false;
     const container = containerRef.current;
     container.innerHTML = '';
+    const fail = err => {
+      console.error('OSMD error:', err);
+      if (!cancelled) setRenderError('Could not render this file. Make sure it is valid, uncompressed MusicXML (.xml or .musicxml).');
+    };
 
-    const OSMD = osmdRef.current;
-    // Paged layout (US Letter): what you see on screen is exactly what prints,
-    // one SVG per sheet, with the fingerings drawn inside the engraving.
-    const osmd = new OSMD(container, {
-      autoResize: false, backend: 'svg',
-      pageFormat: 'Letter_P', pageBackgroundColor: '#FFFFFF',
-      drawTitle: true, drawSubtitle: false, drawComposer: true,
-      drawLyricist: false, drawCredits: false, drawPartNames: true,
-      drawMeasureNumbers: true,
-      drawingParameters: 'default',
-    });
+    // Everything that can throw on a damaged file (OSMD's constructor, the part preparation, load() itself,
+    // which can throw synchronously) runs inside the promise chain, so every failure reaches the one catch
+    // and the error state instead of escaping the effect ("Application error").
+    const prepare = () => {
+      const OSMD = osmdRef.current;
+      // Paged layout (US Letter): what you see on screen is exactly what prints,
+      // one SVG per sheet, with the fingerings drawn inside the engraving.
+      const osmd = new OSMD(container, {
+        autoResize: false, backend: 'svg',
+        pageFormat: 'Letter_P', pageBackgroundColor: '#FFFFFF',
+        drawTitle: true, drawSubtitle: false, drawComposer: true,
+        drawLyricist: false, drawCredits: false, drawPartNames: true,
+        drawMeasureNumbers: true,
+        drawingParameters: 'default',
+      });
 
-    // Single-line concert-pitch file: rewrite it as a proper part for the chosen
-    // instrument (written pitch, playable octave, its clef, readable key).
-    let xmlToLoad = isMultiPart ? filterToPart(xmlContent, effectivePartId) : xmlContent;
-    let partReport = null;
-    if (packPart) {
-      xmlToLoad = packPart.xml;
-      partReport = { octaves: packPart.octaveShift };
-    } else if (!isMultiPart && instData) {
-      try {
-        const prepared = prepareForInstrument(xmlToLoad, instData.instrument, instData.fingerings);
-        xmlToLoad = prepared.xml;
-        partReport = prepared.report;
-      } catch (e) { console.warn('Instrument preparation failed:', e); }
-    }
-    // Title and instrument name engraved on the page, like a real part
-    if (!packPart) xmlToLoad = labelPart(xmlToLoad, displayTitle, instMeta?.name);
-    const engravedXml = xmlToLoad;
-    // No pitched notes (e.g. a rhythm sheet saved from /rhythm-reading): OSMD gives unpitched notes a
-    // display pitch, so without this every note would get that pitch's fingering.
-    const counts = noteCounts(engravedXml);
-    const noPitched = Boolean(counts) && counts.pitched === 0;
-    // The file "Download part" saves: the part as engraved here. A pack part is already declared as a
-    // transposing part; a part picked from a full score keeps the transposition its file declares.
-    const downloadXml = packPart
-      ? () => packPart.downloadXml
-      : () => (isMultiPart ? engravedXml : withTransposeDeclaration(engravedXml, instData?.instrument));
-    const downloadName = packPart ? packPart.filename : musicXmlFileName(displayTitle, instMeta?.name);
-    const key = viewKey;
+      // Single-line concert-pitch file: rewrite it as a proper part for the chosen
+      // instrument (written pitch, playable octave, its clef, readable key).
+      let xmlToLoad = isMultiPart ? filterToPart(xmlContent, effectivePartId) : xmlContent;
+      let partReport = null;
+      if (packPart) {
+        xmlToLoad = packPart.xml;
+        partReport = { octaves: packPart.octaveShift };
+      } else if (!isMultiPart && instData) {
+        try {
+          const prepared = prepareForInstrument(xmlToLoad, instData.instrument, instData.fingerings);
+          xmlToLoad = prepared.xml;
+          partReport = prepared.report;
+        } catch (e) { console.warn('Instrument preparation failed:', e); }
+      }
+      // Title and instrument name engraved on the page, like a real part
+      if (!packPart) xmlToLoad = labelPart(xmlToLoad, displayTitle, instMeta?.name);
+      const engravedXml = xmlToLoad;
+      // No pitched notes (e.g. a rhythm sheet saved from /rhythm-reading): OSMD gives unpitched notes a
+      // display pitch, so without this every note would get that pitch's fingering.
+      const counts = noteCounts(engravedXml);
+      const noPitched = Boolean(counts) && counts.pitched === 0;
+      // The file "Download part" saves: the part as engraved here. A pack part is already declared as a
+      // transposing part; a part picked from a full score keeps the transposition its file declares.
+      const downloadXml = packPart
+        ? () => packPart.downloadXml
+        : () => (isMultiPart ? engravedXml : withTransposeDeclaration(engravedXml, instData?.instrument));
+      const downloadName = packPart ? packPart.filename : musicXmlFileName(displayTitle, instMeta?.name);
+      const key = viewKey;
+      return { osmd, xmlToLoad, partReport, noPitched, downloadXml, downloadName, key };
+    };
 
-    osmd.load(xmlToLoad).then(() => {
+    Promise.resolve().then(() => {
+      const v = prepare();
+      return v.osmd.load(v.xmlToLoad).then(() => v);
+    }).then(({ osmd, partReport, noPitched, downloadXml, downloadName, key }) => {
       if (cancelled) return;
 
-      if (noPitched) setupEngraving(osmd, effectiveInstrument, instData?.fingerings, { marks: false });
+      if (noPitched) setupEngraving(osmd, effectiveInstrument, instData?.fingerings || [], { marks: false });
       else setupEngraving(osmd, effectiveInstrument, instData?.fingerings);
       if (process.env.NODE_ENV !== 'production') window.__arpelioOsmd = osmd; // dev-only QA hook (engraving lint)
       const engraveOpts = {
@@ -291,10 +332,7 @@ export default function ImportPage() {
         octaves: partReport?.octaves || 0, undid: partReport?.undidFileTransposition || false, pages,
         downloadXml, downloadName,
       });
-    }).catch(err => {
-      console.error('OSMD error:', err);
-      if (!cancelled) setError('Could not render this file. Make sure it is valid, uncompressed MusicXML (.xml or .musicxml).');
-    });
+    }).catch(fail);
 
     return () => { cancelled = true; };
   }, [xmlContent, osmdReady, effectiveInstrument, effectivePartId, isMultiPart, readyToRender, filterToPart, fingeringByMidi, instData, instMeta, displayTitle, packPart, viewKey]);
@@ -307,7 +345,15 @@ export default function ImportPage() {
   const downloadOriginal = () => downloadMusicXml(xmlContent, musicXmlFileName(displayTitle, cameViaOmr ? 'as read' : 'original'));
   // ...and the part as engraved here (transposed, octave-fitted, in the instrument's clef, declared as a
   // transposing part). Only ever the file of what is on screen: see `shown`.
-  const downloadPart = () => { if (rendered) downloadMusicXml(shown.downloadXml(), shown.downloadName); };
+  // Outside the band pack the name is made the pack's way (packFileName: ASCII, the instrument never cut off
+  // by a long title, and the same name the pack gives this part); the pack's own parts already carry theirs.
+  const downloadPart = () => {
+    if (!rendered || shown.noPitched) return;
+    const name = !packPart && bandLib && shown.name
+      ? bandLib.packFileName(displayTitle, shown.name, new Set(), { instrumentNames: [...PACK_NAMES, shown.name] })
+      : shown.downloadName;
+    downloadMusicXml(shown.downloadXml(), name);
+  };
 
   // ---- whole-band pack
   xmlRef.current = xmlContent;
@@ -323,7 +369,8 @@ export default function ImportPage() {
       console.error('Band parts could not load:', err);
       if (gone) return;
       setLibFailed(true);
-      setPackError(true);
+      // Say so only if the teacher has asked for parts; otherwise the entry button stays and a click retries.
+      if (openWhenLoaded.current) setPackError(true);
       openWhenLoaded.current = false;
       setPackBusy(false);
     });
@@ -331,9 +378,6 @@ export default function ImportPage() {
   }, [xmlContent, bandLib, libAttempt]);
   const scoreInfo = useMemo(() => (bandLib && xmlContent ? bandLib.inspectScore(xmlContent) : null), [bandLib, xmlContent]);
   const packMultiPart = (scoreInfo?.parts.length || 0) > 1;
-  // A file with no pitched notes at all (a rhythm sheet, or only rests) has nothing to make parts from.
-  const fileCounts = useMemo(() => (xmlContent ? noteCounts(xmlContent) : null), [xmlContent]);
-  const filePitchless = Boolean(fileCounts) && fileCounts.pitched === 0;
   // The entry block: a readable score with at least one measure and some pitched notes (spec 1f).
   // If the band-parts code failed to load it still shows, with the error, so the teacher can try again.
   const showPackEntry = Boolean(xmlContent) && hasMeasures && !filePitchless && (libFailed ? parts.length > 0 : Boolean(scoreInfo?.valid && BandPartsCard));
@@ -443,16 +487,16 @@ export default function ImportPage() {
   return (
     <>
       <Nav />
-      <main className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
         {/* Page chrome: hidden when printing, so the handout is just the music */}
         <div className="no-print mb-6">
-          <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-2">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-2">
             Score Import: Add Fingerings to Your Sheet Music
           </h1>
-          <p className="text-sm text-[#4a5060]">
+          <p className="text-sm text-body max-w-prose">
             {OMR_URL ? 'Upload' : 'Open'} a concert-pitch score. We transpose it for your instrument and print fingering diagrams under every note — ready to hand to students.
           </p>
-          <p className="text-xs text-[#7a8294] mt-2 max-w-[640px]">
+          <p className="text-sm text-body mt-2 max-w-prose">
             {OMR_URL ? (
               <>Upload MusicXML, a PDF, or a clear, straight-on photo of a single-line part. Photos and PDFs are read automatically and can contain wrong notes. Clarinet and saxophone charts are not available yet. Multi-part scores are shown as written, so pick the fingerings that match the part. Always check a page before handing it out.</>
             ) : (
@@ -461,42 +505,43 @@ export default function ImportPage() {
           </p>
         </div>
 
-        <div className="no-print bg-white border border-[#e5e8ed] rounded-2xl p-6 mb-6">
+        <div className="no-print bg-white border border-line rounded-2xl p-4 sm:p-6 mb-6">
           <div className="flex flex-col sm:flex-row gap-4 items-start mb-4">
-            <label className="flex-1 border-2 border-dashed border-[#d0d4dc] rounded-xl p-6 text-center cursor-pointer hover:border-accent hover:bg-accent-light/30 transition-all">
-              <input type="file" accept={OMR_URL ? '.xml,.musicxml,.mxl,.pdf,.png,.jpg,.jpeg' : '.xml,.musicxml'} onChange={handleFileUpload} className="hidden" />
-              <div className="text-sm font-semibold text-[#4a5060]">
+            <label className="relative flex-1 border-2 border-dashed border-[#d0d4dc] rounded-xl p-6 text-center cursor-pointer hover:border-accent hover:bg-accent-light/30 transition-all focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2">
+              {/* Visually hidden but in the tab order (sr-only, not display:none); the label shows the focus ring */}
+              <input type="file" accept={OMR_URL ? '.xml,.musicxml,.mxl,.pdf,.png,.jpg,.jpeg' : '.xml,.musicxml'} onChange={handleFileUpload} className="sr-only" />
+              <div className="text-sm font-semibold text-body">
                 {omrBusy ? 'Reading the music… this can take up to a minute per page' : (fileName || (OMR_URL ? 'Click to upload a score' : 'Click to choose a MusicXML file'))}
               </div>
-              <div className="text-xs text-[#6b7385] mt-1">
+              <div className="text-sm text-muted mt-1">
                 {OMR_URL
                   ? 'MusicXML (.xml, .musicxml, .mxl), a PDF, or a clear photo of a single-line part'
                   : `Uncompressed .musicxml or .xml from ${NOTATION_PROGRAMS}`}
               </div>
             </label>
             {rendered && (
-              <div className="flex flex-col gap-2 sm:w-56">
-                <button onClick={handleExport}
-                  className="bg-accent hover:bg-accent-hover text-white text-sm font-bold px-6 py-3 rounded-lg transition-colors whitespace-nowrap">
+              <div className="flex flex-col gap-2 sm:w-72">
+                <button type="button" onClick={handleExport} className={BTN_PRIMARY}>
                   Print / Export PDF
                 </button>
-                <button onClick={downloadPart} data-download="part"
-                  className="border border-[#d0d4dc] hover:border-accent text-[#1a1d23] text-xs font-semibold px-4 py-2 rounded-lg transition-colors text-left">
-                  Download {shown.shortName || 'the'} part (MusicXML)
-                  <span className="block font-normal text-[#7a8294]">Transposed, ready for {NOTATION_PROGRAMS}</span>
-                </button>
-                <button onClick={downloadOriginal} data-download="original"
-                  className="border border-[#d0d4dc] hover:border-accent text-[#1a1d23] text-xs font-semibold px-4 py-2 rounded-lg transition-colors text-left">
+                {/* No pitched notes: there is no transposed part to save, only the original */}
+                {!shown.noPitched && (
+                  <button type="button" onClick={downloadPart} data-download="part" className={DL_BTN}>
+                    Download {shown.shortName || 'the'} part (MusicXML)
+                    <span className="block font-normal text-body">Transposed, ready for {NOTATION_PROGRAMS}</span>
+                  </button>
+                )}
+                <button type="button" onClick={downloadOriginal} data-download="original" className={DL_BTN}>
                   {/* "As read" and "misread" only make sense when the score came through PDF/photo reading (OMR). */}
                   {cameViaOmr ? (
                     <>
                       Download score as read (MusicXML)
-                      <span className="block font-normal text-[#7a8294]">Concert pitch: fix any misread notes, then upload again</span>
+                      <span className="block font-normal text-body">Concert pitch: fix any misread notes, then upload again</span>
                     </>
                   ) : (
                     <>
                       Download original score (MusicXML)
-                      <span className="block font-normal text-[#7a8294]">Concert pitch, as you opened it</span>
+                      <span className="block font-normal text-body">Concert pitch, as you opened it</span>
                     </>
                   )}
                 </button>
@@ -505,7 +550,7 @@ export default function ImportPage() {
           </div>
 
           {OMR_URL && (
-            <p className="text-[11px] text-[#6b7385] -mt-2 mb-4">
+            <p className="text-sm text-muted -mt-2 mb-4">
               PDF and photo reading uses the open-source engines{' '}
               <a className="underline" href="https://github.com/Audiveris/audiveris" target="_blank" rel="noopener noreferrer">Audiveris</a> and{' '}
               <a className="underline" href="https://github.com/liebharc/homr" target="_blank" rel="noopener noreferrer">homr</a>{' '}
@@ -514,7 +559,7 @@ export default function ImportPage() {
           )}
 
           {omrInfo && omrInfo.engine && (
-            <div className={`text-xs rounded-lg px-3 py-2 mb-4 ${omrInfo.confidence < 0.6 || omrInfo.warnings.length ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-[#f4f6f9] text-[#4a5060]'}`}>
+            <div className={`text-sm rounded-lg px-3 py-2 mb-4 ${omrInfo.confidence < 0.6 || omrInfo.warnings.length ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-[#f4f6f9] text-body'}`}>
               Read from your {fileName.toLowerCase().endsWith('.pdf') ? 'PDF' : 'image'} automatically. Compare it with the original before printing: wrong notes are possible.
               {omrInfo.warnings.map((w, i) => <div key={i} className="mt-1 font-semibold">{w}</div>)}
             </div>
@@ -522,14 +567,18 @@ export default function ImportPage() {
 
           {/* Single-part file: simple instrument picker (concert-pitch mode) */}
           {xmlContent && !isMultiPart && (
-            <div className="max-w-xs">
-              <label className="block text-xs font-semibold text-[#7a8294] mb-1">Instrument (we transpose from concert pitch)</label>
-              <select value={instrumentId} onChange={e => { setPackView(null); setInstrumentId(e.target.value); }}
-                className="w-full border border-[#e5e8ed] rounded-lg px-3 py-2 text-sm text-[#1a1d23] bg-white">
+            <div className="max-w-sm">
+              <label htmlFor="import-instrument" className={LABEL}>Instrument (we transpose from concert pitch)</label>
+              <select id="import-instrument" value={filePitchless ? '' : instrumentId} disabled={filePitchless}
+                aria-describedby={filePitchless ? 'import-instrument-help' : undefined}
+                onChange={e => { setPackView(null); setInstrumentId(e.target.value); }}
+                className="min-h-11 w-full rounded-lg border border-control bg-white px-3 text-base text-ink disabled:bg-[#f3f4f7] disabled:text-muted">
+                {filePitchless && <option value="">No instrument needed</option>}
                 {INSTRUMENTS.filter(i => !i.hidden).map(inst => (
                   <option key={inst.id} value={inst.id}>{inst.name}</option>
                 ))}
               </select>
+              {filePitchless && <p id="import-instrument-help" className={HELP}>This file has no pitched notes, so there is no instrument to choose.</p>}
             </div>
           )}
 
@@ -537,8 +586,8 @@ export default function ImportPage() {
           {isMultiPart && (
             <div>
               <div className="flex items-baseline gap-2 mb-1">
-                <span className="text-sm font-bold text-[#1a1d23]">{parts.length} parts in your score</span>
-                <span className="text-xs text-[#6b7385]">— pick the fingerings for any part to view it (shown as written, no transposition)</span>
+                <span className="text-sm font-bold text-ink">{parts.length} parts in your score</span>
+                <span className="text-sm text-muted">— pick the fingerings for any part to view it (shown as written, no transposition)</span>
               </div>
               <div className="flex flex-col gap-1.5 mt-3">
                 {parts.map(p => {
@@ -547,12 +596,12 @@ export default function ImportPage() {
                   return (
                     <div key={p.id}
                       className={`flex items-center gap-3 rounded-lg border px-3 py-2 transition-all ${
-                        isActive ? 'border-accent bg-accent-light/40' : 'border-[#e5e8ed] bg-white'
+                        isActive ? 'border-accent bg-accent-light/40' : 'border-line bg-white'
                       }`}>
-                      <i className={`text-lg ${chosen ? 'text-accent' : 'text-[#c8ccd4]'}`}>
+                      <i className={`text-xl ${chosen ? 'text-accent' : 'text-[#c8ccd4]'}`}>
                         {chosen ? '●' : '○'}
                       </i>
-                      <span className="text-sm font-semibold text-[#1a1d23] flex-1 min-w-0 truncate">{p.name}</span>
+                      <span className="text-sm font-semibold text-ink flex-1 min-w-0 truncate">{p.name}</span>
                       <select
                         value={chosen || ''}
                         onChange={e => {
@@ -566,53 +615,56 @@ export default function ImportPage() {
                           if (inst) setActivePartId(p.id);
                           else if (activePartId === p.id) setActivePartId(null);
                         }}
-                        className="border border-[#e5e8ed] rounded-md px-2 py-1.5 text-xs text-[#1a1d23] bg-white w-44">
+                        aria-label={`Fingerings for ${p.name}`}
+                        className="min-h-11 rounded-lg border border-control bg-white px-2 text-base sm:text-sm text-ink w-44 max-w-[50%]">
                         <option value="">Choose fingerings…</option>
                         {INSTRUMENTS.filter(i => !i.hidden).map(inst => (
                           <option key={inst.id} value={inst.id}>{inst.name}</option>
                         ))}
                       </select>
                       {chosen && !isActive && (
-                        <button onClick={() => { setPackView(null); setActivePartId(p.id); }}
-                          className="text-xs font-semibold text-accent hover:underline whitespace-nowrap">
+                        <button type="button" onClick={() => { setPackView(null); setActivePartId(p.id); }}
+                          aria-label={`View ${p.name}`}
+                          className="inline-flex items-center min-h-11 text-sm font-semibold text-accent hover:underline whitespace-nowrap">
                           View
                         </button>
                       )}
-                      {isActive && <span className="text-xs font-semibold text-accent whitespace-nowrap">Viewing</span>}
+                      {isActive && <span className="text-sm font-semibold text-accent whitespace-nowrap">Viewing</span>}
                     </div>
                   );
                 })}
               </div>
             </div>
           )}
-          {error && <div className="mt-3 text-sm text-red-600 bg-red-50 rounded-lg px-4 py-2">{error}</div>}
-          {loading && <div className="mt-3 text-sm text-[#7a8294]">Loading…</div>}
-          {rendered && (
-            <div className="mt-3 text-xs text-[#7a8294]" data-import-stats>
+          {(error || renderError) && <div role="alert" data-import-error className="mt-3 text-sm text-error bg-error-light rounded-lg px-4 py-2">{error || renderError}</div>}
+          {loading && <div className="mt-3 text-sm text-muted">Loading…</div>}
+          {rendered && !shown.noPitched && (
+            <div className="mt-3 text-xs text-muted" data-import-stats>
               {shown.name} · {shown.matched}/{shown.total} notes matched
-              {shown.total > shown.matched && <span className="text-[#6b7385]"> · {shown.total - shown.matched} out of range</span>}
-              {!isMultiPart && shown.octaves !== 0 && <span className="text-[#6b7385]"> · moved {Math.abs(shown.octaves)} octave{Math.abs(shown.octaves) > 1 ? 's' : ''} {shown.octaves > 0 ? 'up' : 'down'} to fit the {shown.shortName?.toLowerCase()}</span>}
-              {!isMultiPart && shown.undid && <span className="text-[#6b7385]"> · file was written for a transposing instrument; converted</span>}
-              <span className="text-[#6b7385]"> · {shown.pages} {shown.pages === 1 ? 'page' : 'pages'}</span>
+              {shown.total > shown.matched && <span className="text-muted"> · {shown.total - shown.matched} out of range</span>}
+              {!isMultiPart && shown.octaves !== 0 && <span className="text-muted"> · moved {Math.abs(shown.octaves)} octave{Math.abs(shown.octaves) > 1 ? 's' : ''} {shown.octaves > 0 ? 'up' : 'down'} to fit the {shown.shortName?.toLowerCase()}</span>}
+              {!isMultiPart && shown.undid && <span className="text-muted"> · file was written for a transposing instrument; converted</span>}
+              <span className="text-muted"> · {shown.pages} {shown.pages === 1 ? 'page' : 'pages'}</span>
             </div>
           )}
           {rendered && shown.noPitched && (
-            <p className="mt-2 text-sm text-[#4a5060]" data-no-pitched>
-              This file has no pitched notes (a rhythm sheet?), so there are no fingerings to add.
+            <p className="mt-3 text-sm text-body" data-no-pitched>
+              This file has no pitched notes, so there are no fingerings to add.
+              <span className="text-muted"> · {shown.pages} {shown.pages === 1 ? 'page' : 'pages'}</span>
             </p>
           )}
 
           {showPackEntry && (
             <div className="mt-5 pt-5 border-t border-[#eef0f4] flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-[#1a1d23]">Parts for the whole band</p>
-                <p className="text-xs text-[#7a8294] mt-0.5 max-w-[560px]">
+                <p className="text-sm font-bold text-ink">Parts for the whole band</p>
+                <p className="text-sm text-body mt-0.5 max-w-prose">
                   Flute, trumpet, horn, trombone, euphonium and tuba parts from this melody in one step. Everyone plays the same tune in unison or octaves, each part written in its own key, clef and octave. Clarinet and saxophone are not included yet.
                 </p>
               </div>
               {/* aria-disabled, not disabled, while it builds: a disabled button drops keyboard focus to <body> */}
-              <button ref={entryButtonRef} onClick={openPack} aria-disabled={packBusy ? 'true' : undefined} aria-busy={packBusy ? 'true' : undefined} data-action="band-pack"
-                className={`border border-accent text-accent text-sm font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap self-start sm:self-auto transition-colors ${packBusy ? 'opacity-60 cursor-wait' : 'hover:bg-accent-light'}`}>
+              <button type="button" ref={entryButtonRef} onClick={openPack} aria-disabled={packBusy ? 'true' : undefined} aria-busy={packBusy ? 'true' : undefined} data-action="band-pack"
+                className={`${BTN_SECONDARY} self-start sm:self-auto ${packBusy ? 'opacity-60 cursor-wait' : ''}`}>
                 {packBusy && !pack ? 'Making parts…' : pack ? 'Go to band parts ↓' : 'Make parts for the whole band'}
               </button>
             </div>
@@ -620,7 +672,7 @@ export default function ImportPage() {
         </div>
 
         {packError && !pack && showPackEntry && (
-          <div role="alert" data-pack-error className="no-print rounded-lg border border-warm bg-warm-light px-4 py-3 text-sm text-[#1a1d23] mb-6">
+          <div role="alert" data-pack-error className="no-print rounded-lg border border-warm bg-warm-light px-4 py-3 text-sm text-ink mb-6">
             Could not make the parts for this score.
           </div>
         )}
@@ -636,18 +688,17 @@ export default function ImportPage() {
         {packPart && (
           <div id="band-part-view" className="no-print mx-auto mb-4 max-w-[672px] flex flex-wrap items-center gap-3 rounded-xl border border-accent-border bg-accent-light px-4 py-3">
             <div className="flex-1 min-w-[180px]">
-              <h2 ref={viewTitleRef} tabIndex={-1} className="text-base font-extrabold text-[#1a1d23] focus:outline-none">{packPart.name} part</h2>
-              <p role="status" aria-live="polite" className="text-xs text-[#4a5060]">
+              <h2 ref={viewTitleRef} tabIndex={-1} className="text-base font-extrabold text-ink focus:outline-none">{packPart.name} part</h2>
+              <p role="status" aria-live="polite" className="text-xs text-body">
                 {rendered
                   ? `${shown.pages} ${shown.pages === 1 ? 'page' : 'pages'} · from the band parts`
                   : `Engraving the ${viewMeta?.shortName || packPart.shortName} part…`}
               </p>
             </div>
-            <button onClick={() => window.print()} disabled={!rendered} data-action="print-pack-part"
-              className="bg-accent hover:bg-accent-hover disabled:opacity-50 text-white text-sm font-bold px-5 py-2.5 rounded-lg transition-colors">
+            <button type="button" onClick={() => window.print()} disabled={!rendered} data-action="print-pack-part" className={BTN_PRIMARY}>
               Print the {packPart.shortName} part
             </button>
-            <button onClick={backToPack} className="text-xs font-semibold text-accent hover:underline">Back to band parts</button>
+            <button type="button" onClick={backToPack} className="inline-flex items-center min-h-11 text-sm font-semibold text-accent hover:underline">Back to band parts</button>
           </div>
         )}
 
@@ -661,11 +712,11 @@ export default function ImportPage() {
         )}
 
         {!xmlContent && !loading && (
-          <div className="text-center py-20 text-[#7a8294]">
+          <div className="text-center py-20 text-muted">
             <div className="text-4xl mb-4">🎼</div>
-            <p className="text-lg mb-2">{OMR_URL ? 'Upload' : 'Open'} a concert-pitch score to get started</p>
-            <p className="text-sm text-[#6b7385]">We handle the transposition — you get a print-ready part with fingerings under each note.</p>
-            <p className="text-sm text-[#6b7385] mt-2 max-w-[560px] mx-auto">Teaching the whole band? After you open a score you can make a flute, trumpet, horn, trombone, euphonium and tuba part from it in one step.</p>
+            <p className="text-base font-semibold mb-2">{OMR_URL ? 'Upload' : 'Open'} a concert-pitch score to get started</p>
+            <p className="text-sm text-muted">We handle the transposition — you get a print-ready part with fingerings under each note.</p>
+            <p className="text-sm text-muted mt-2 max-w-[560px] mx-auto">Teaching the whole band? After you open a score you can make a flute, trumpet, horn, trombone, euphonium and tuba part from it in one step.</p>
           </div>
         )}
       </main>

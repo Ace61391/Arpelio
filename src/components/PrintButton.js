@@ -1,10 +1,11 @@
 'use client';
+import { BTN_PRIMARY, BTN_SECONDARY } from './buttons';
 
-// The one interactive bit on the printable sheets.
-export default function PrintButton({ label = 'Print / Save as PDF', className = '' }) {
+// The one interactive bit on the printable sheets. variant: 'primary' (the page's main action) or 'secondary'.
+export default function PrintButton({ label = 'Print / Save as PDF', className = '', variant = 'primary' }) {
   return (
     <button type="button" onClick={() => window.print()}
-      className={`bg-accent hover:bg-accent-hover text-white text-sm font-bold px-5 py-2.5 rounded-lg transition-colors ${className}`}>
+      className={`${variant === 'secondary' ? BTN_SECONDARY : BTN_PRIMARY} ${className}`}>
       {label}
     </button>
   );

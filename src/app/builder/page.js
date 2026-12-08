@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
+import { RELATED_LINK } from '@/components/RelatedLink';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { VISIBLE_INSTRUMENTS, chartNameOf } from '@/data/instruments';
@@ -55,10 +56,10 @@ export default function BuilderPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Nav />
-      <main className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:max-w-none print:px-4">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:max-w-none print:px-4">
         <div className="print:hidden">
-          <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-2">Worksheet Builder</h1>
-          <p className="text-base text-[#4a5060] mb-8">Create reference charts and quiz worksheets. Everything is free.</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight mb-2">Worksheet Builder</h1>
+          <p className="text-base text-body mb-8">Create reference charts and quiz worksheets. Everything is free.</p>
         </div>
 
         <Suspense fallback={<BuilderFallback />}>
@@ -66,33 +67,32 @@ export default function BuilderPage() {
         </Suspense>
 
         {/* Static explainer: what the builder makes and for which instruments */}
-        <section className="print:hidden mt-16 border-t border-[#e5e8ed] pt-10" aria-labelledby="builder-about">
-          <h2 id="builder-about" className="text-xl font-extrabold text-[#1a1d23] tracking-tight mb-2">
+        <section className="print:hidden mt-16 border-t border-line pt-10" aria-labelledby="builder-about">
+          <h2 id="builder-about" className="text-xl sm:text-2xl font-bold text-ink tracking-tight mb-2">
             Three printable worksheets from one list of notes
           </h2>
-          <p className="text-sm text-[#4a5060] mb-6 max-w-[720px]">
+          <p className="text-sm text-body mb-6 max-w-prose">
             Choose an instrument and the notes you are teaching, then print the same list as a study guide or as a quiz.
             Print straight from the browser, or choose &ldquo;Save as PDF&rdquo; in the print dialog. No account needed.
           </p>
           <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
             {WORKSHEET_TYPES.map(w => (
-              <li key={w.mode} className="border border-[#e5e8ed] rounded-xl p-5 bg-white">
-                <h3 className="text-base font-bold text-[#1a1d23] mb-1">
+              <li key={w.mode} className="border border-line rounded-xl p-5 bg-white">
+                <h3 className="text-base font-bold text-ink mb-1">
                   <Link href={`/builder?mode=${w.mode}`} className="hover:text-accent">{w.title}</Link>
                 </h3>
-                <p className="text-sm text-[#4a5060] leading-relaxed">{w.desc}</p>
+                <p className="text-sm text-body leading-relaxed">{w.desc}</p>
               </li>
             ))}
           </ul>
-          <h3 className="text-base font-bold text-[#1a1d23] mb-2">Instruments covered</h3>
-          <p className="text-sm text-[#4a5060] mb-3">
-            Worksheets use the same verified fingerings as the charts. See the full chart for each instrument:
+          <h3 className="text-base font-bold text-ink mb-2">Instruments covered</h3>
+          <p className="text-sm text-body mb-3">
+            Worksheets use the same fingerings as the charts. See the full chart for each instrument:
           </p>
           <ul className="flex flex-wrap gap-2">
             {VISIBLE_INSTRUMENTS.map(inst => (
               <li key={inst.id}>
-                <Link href={`/instruments/${inst.id}`}
-                  className="inline-block text-sm font-semibold text-[#4a5060] px-3 py-1.5 rounded-lg border border-[#e5e8ed] bg-white hover:border-accent hover:text-accent transition-colors">
+                <Link href={`/instruments/${inst.id}`} className={RELATED_LINK}>
                   {chartNameOf(inst)}
                 </Link>
               </li>

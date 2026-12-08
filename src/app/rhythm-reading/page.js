@@ -17,20 +17,20 @@ const COUNT_EXAMPLES = [
   ['Whole note', say([{ dur: 8 }])],
 ];
 
-const h2 = 'text-xl font-extrabold text-[#1a1d23] tracking-tight mb-3';
-const body = 'text-sm text-[#4a5060]';
+const h2 = 'text-xl font-extrabold text-ink tracking-tight mb-3';
+const body = 'text-sm text-body';
 
 export default function RhythmReadingPage() {
   return (
     <>
       <Nav />
-      <main className="px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
+      <main id="main" tabIndex={-1} className="focus:outline-none px-4 sm:px-6 md:px-8 py-8 max-w-[1160px] mx-auto print:p-0 print:max-w-none">
         <div className="no-print mb-6">
-          <h1 className="text-3xl font-extrabold text-[#1a1d23] tracking-tight mb-2 flex items-center gap-3 flex-wrap">
-            Rhythm Reading Builder
-            <span className="text-[11px] font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-2 py-1">Beta</span>
-          </h1>
-          <p className="text-sm text-[#4a5060] max-w-[720px]">
+          <div className="flex items-center gap-3 flex-wrap mb-2">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">Rhythm Reading Builder</h1>
+            <span className="text-xs font-bold uppercase tracking-wide text-accent bg-accent-light rounded px-2 py-1">Beta</span>
+          </div>
+          <p className="text-sm text-body max-w-prose">
             Pick a rhythm level and a time signature. You get fresh rhythm exercises on a one-line staff, for clapping,
             tapping or counting aloud, and an answer key with the counts written under every note. Print a new sheet every
             lesson, or share the link so the whole class gets the same one.
@@ -62,16 +62,16 @@ export default function RhythmReadingPage() {
             </p>
             <table className="mt-4 text-sm border-collapse">
               <thead>
-                <tr className="text-xs uppercase tracking-wide text-[#7a8294]">
+                <tr className="text-xs uppercase tracking-wide text-muted">
                   <th scope="col" className="text-left font-semibold pr-8 pb-2">Rhythm</th>
                   <th scope="col" className="text-left font-semibold pb-2">Count</th>
                 </tr>
               </thead>
               <tbody>
                 {COUNT_EXAMPLES.map(([rhythm, count]) => (
-                  <tr key={rhythm} className="border-t border-[#e5e8ed]">
-                    <th scope="row" className="text-left font-normal text-[#4a5060] pr-8 py-2">{rhythm}</th>
-                    <td className="font-mono text-[#1a1d23] py-2 whitespace-nowrap">{count}</td>
+                  <tr key={rhythm} className="border-t border-line">
+                    <th scope="row" className="text-left font-normal text-body pr-8 py-2">{rhythm}</th>
+                    <td className="font-mono text-ink py-2 whitespace-nowrap">{count}</td>
                   </tr>
                 ))}
               </tbody>
@@ -81,7 +81,7 @@ export default function RhythmReadingPage() {
           <section className="mt-10 md:mt-12 max-w-prose" aria-labelledby="rhythm-key">
             <h2 id="rhythm-key" className={h2}>A student copy and an answer key</h2>
             <p className={body}>
-              Print the sheet with Counts set to None, then choose Answer key and print again. The same sheet code always gives
+              Print the sheet with Counts under the notes set to Student, then choose Answer key and print again. The same sheet code always gives
               the same rhythms, so the two pages match bar for bar.
             </p>
           </section>

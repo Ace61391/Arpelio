@@ -48,10 +48,22 @@ function parseScore(xml, dom) {
  * parts, staves/voices/chords and warnings describe the part the pack would use
  * (opts.partId, default the first), returned as sourcePart; the "several parts"
  * warning is added by prepareBandPack.
+ * Never throws: for anything that is not a readable score-partwise file (empty,
+ * truncated, not XML, other XML) -> { valid: false, parts: [], sourcePart: null,
+ * warnings: [message] }.
  */
 export function inspectScore(xml, dom, opts = {}) {
+  const invalid = () => ({ valid: false, parts: [], sourcePart: null, warnings: [NOT_MUSICXML] });
   const doc = parseScore(xml, dom);
-  if (!doc) return { valid: false, parts: [], sourcePart: null, warnings: [NOT_MUSICXML] };
+  if (!doc) return invalid();
+  try {
+    return inspectDoc(doc, opts);
+  } catch {
+    return invalid();
+  }
+}
+
+function inspectDoc(doc, opts) {
   const names = new Map(Array.from(doc.getElementsByTagName('score-part')).map(sp => [sp.getAttribute('id'), (sp.getElementsByTagName('part-name')[0]?.textContent || '').trim()]));
   const partEls = elementKids(doc.documentElement, 'part');
   const parts = partEls.map(p => ({ id: p.getAttribute('id'), name: names.get(p.getAttribute('id')) || '' }));
@@ -158,6 +170,12 @@ function fitTitle(t, room) {
   return trimName(space > room * 0.6 ? cut.slice(0, space) : cut) || 'Score';
 }
 
+/** An instrument name as it appears in a pack file name: ASCII-safe, at most 40 characters, 'Part' when empty. */
+function packInstrument(instrumentName) {
+  const strip = s => musicXmlFileName(s, '').slice(0, -EXT.length); // same cleaning as the import page
+  return collapseSeparators(asciiFileName(strip(instrumentName || ''))).slice(0, 40).replace(/[\s.-]+$/g, '') || 'Part';
+}
+
 /**
  * "Title - Instrument.musicxml" for a pack part: ASCII-safe, at most
  * PACK_FILENAME_MAX characters, and the instrument name is always whole (a long
@@ -165,11 +183,15 @@ function fitTitle(t, room) {
  * names already taken in this pack (updated); a clash gets " 2", " 3"... on the
  * instrument, never stacked. For ordinary titles this equals
  * asciiFileName(musicXmlFileName(title, instrument)) (tests pin it).
+ * opts.instrumentNames: every instrument name in the pack. The title is then cut
+ * at one length for the whole pack (the room left by the longest name), so every
+ * part shows the same title: packFileName(title, 'Flute', used, { instrumentNames }).
+ * Without it the room is computed from this instrument alone.
  */
-export function packFileName(title, instrumentName, used = new Set()) {
-  const strip = s => musicXmlFileName(s, '').slice(0, -EXT.length); // same cleaning as the import page
-  const inst = collapseSeparators(asciiFileName(strip(instrumentName || ''))).slice(0, 40).replace(/[\s.-]+$/g, '') || 'Part';
-  const room = PACK_FILENAME_MAX - EXT.length - ' - '.length - inst.length - ' 99'.length;
+export function packFileName(title, instrumentName, used = new Set(), opts = {}) {
+  const inst = packInstrument(instrumentName);
+  const longest = Math.max(inst.length, ...(opts.instrumentNames || []).map(n => packInstrument(n).length));
+  const room = PACK_FILENAME_MAX - EXT.length - ' - '.length - longest - ' 99'.length;
   const t = fitTitle(packTitle(title), room);
   const base = `${t} - ${inst}`;
   let name = base;
@@ -215,8 +237,9 @@ function messageFor(p, shortName) {
 }
 
 /**
- * One part per band instrument. Never throws for one instrument: a failure is
- * reported on that part (ok: false). Returns
+ * One part per band instrument. Never throws, for any input: a failure is reported
+ * on each part (ok: false, error: a sentence); for a file that is not a readable
+ * score every part fails and warnings[0] says why. Returns
  * { title, sourcePart, warnings[], empty, parts: [{ id, name, shortName, xml, downloadXml, filename,
  *   octaveShift, matched, total, unmatchedCount, unmatched[], complete, ok, message, error }] }
  *   xml          the part as the import page engraves it (written pitch, clef, key, title, part name)
@@ -234,15 +257,17 @@ export function prepareBandPack(xml, instruments, dom, opts = {}) {
   const sourcePart = info.sourcePart;
   if (info.valid && info.parts.length > 1) {
     warnings.unshift(`The score has ${info.parts.length} parts; the pack was made from "${sourcePart.name || sourcePart.id}" only.`);
-    source = keepPart(xml, sourcePart.id, dom);
+    try { source = keepPart(xml, sourcePart.id, dom); } catch { /* the whole score: each part reports its own result */ }
   }
 
   const list = (instruments || []).filter(i => !i.hidden && (includeNonBand || !NON_BAND_INSTRUMENTS.includes(i.id)));
   const used = new Set();
+  const nameOf = inst => inst.name || inst.instrument?.name || inst.id;
+  const instrumentNames = list.map(nameOf); // one title length for every file in the pack
   const parts = list.map(inst => {
-    const name = inst.name || inst.instrument?.name || inst.id;
+    const name = nameOf(inst);
     const shortName = inst.shortName || name;
-    const filename = packFileName(title, name, used);
+    const filename = packFileName(title, name, used, { instrumentNames });
     const part = { id: inst.id, name, shortName, filename, xml: null, downloadXml: null, octaveShift: 0, matched: 0, total: 0, unmatchedCount: 0, unmatched: [], complete: false, ok: false, error: null };
     try {
       if (!info.valid) throw new Error('not MusicXML');

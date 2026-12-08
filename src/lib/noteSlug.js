@@ -320,8 +320,10 @@ const TITLE_ACC = { '': '', '#': 'Sharp', '##': 'Double Sharp', b: 'Flat', bb: '
 /**
  * ASCII title words for a chart note's PRIMARY spelling (what people type in a search):
  * spokenTitle(fingering, 'bb-trumpet') for C#4 -> { words: 'C Sharp', wordsWithOctave: 'C Sharp 4',
- *   symbol: 'C♯', symbolWithOctave: 'C♯4', written: 'C#4', slug: 'c-sharp-4' }
- * so a page can say "Trumpet C Sharp Fingering (C♯4)". Accepts a chart entry, a
+ *   symbol: 'C♯', symbolWithOctave: 'C♯4', written: 'C#4', slug: 'c-sharp-4',
+ *   secondaryWritten: 'Db4', secondaryWords: 'D Flat', secondaryWordsWithOctave: 'D Flat 4',
+ *   secondarySymbol: 'D♭', secondarySymbolWithOctave: 'D♭4' }
+ * (the secondary* fields are null for white-key notes) so a page can say "Trumpet C Sharp Fingering (C♯4)". Accepts a chart entry, a
  * written MIDI number or a note name in any spelling.
  */
 export function spokenTitle(fingering, instrument) {
@@ -332,7 +334,19 @@ export function spokenTitle(fingering, instrument) {
   const p = parseNote(written);
   const words = TITLE_ACC[p.accidental] ? `${p.step} ${TITLE_ACC[p.accidental]}` : p.step;
   const s = spokenNote(written);
-  return { words, wordsWithOctave: `${words} ${p.octave}`, symbol: s.symbol, symbolWithOctave: s.symbolWithOctave, written, slug: noteSlug(written) };
+  // The other spelling (D-006): B flat's A sharp, trombone D flat's C sharp; null on white keys.
+  const secWritten = secondaryWritten(written, id);
+  const sp = secWritten ? parseNote(secWritten) : null;
+  const ss = secWritten ? spokenNote(secWritten) : null;
+  const secondaryWords = sp ? `${sp.step} ${TITLE_ACC[sp.accidental]}` : null;
+  return {
+    words, wordsWithOctave: `${words} ${p.octave}`, symbol: s.symbol, symbolWithOctave: s.symbolWithOctave, written, slug: noteSlug(written),
+    secondaryWritten: secWritten,
+    secondaryWords,
+    secondaryWordsWithOctave: sp ? `${secondaryWords} ${sp.octave}` : null,
+    secondarySymbol: ss ? ss.symbol : null,
+    secondarySymbolWithOctave: ss ? ss.symbolWithOctave : null,
+  };
 }
 
 /**

@@ -6,7 +6,6 @@ Ordered. The orchestrator picks from the top, and only work that passes the test
 
 | # | Bet | Source | Owner | Measure |
 |---|---|---|---|---|
-| R3 | **Whole-band pack on `/import` and `/rhythm-reading`** (spec: `specs/release-3-band-pack-rhythm-reading.md`). Libraries done; pages being built. | Strategy 2, 5 | web-engineer | Pack: six parts, ZIP, per-part print. Rhythm: own static URL, student copy, practice copy and answer key each print cleanly |
 | R4 | **Readable reference pages** (pillar 1): fingering in words on note pages, titles with "flat"/"sharp" under 60 characters, other octaves linked, accessible diagram names, scale-sheet summaries, false chart prose hidden. Libraries done; spec with the designer. | SEO audit of v43 | web-engineer | 239/239 note pages carry the sentence; every title ≤ 60; every diagram has an accessible name |
 | R5 | **Say what the site is** (all pillars): home, nav and titles restated around "find the fingering"; a `/fingerings` hub (instrument, then note, in two clicks); one image per note page. | STRATEGY.md; SEO H2 | designer, web-engineer | Home states the purpose in the h1 and first sentence; every note reachable in two clicks from the hub; 317 distinct og:image |
 | R6 | **Depth** (pillar 1): alternate-fingering pages and trill pages where data is verified; one page per concert pitch showing every instrument. | STRATEGY.md | music-specialist first | Only verified data printed; pages counted |
@@ -28,6 +27,7 @@ Ordered. The orchestrator picks from the top, and only work that passes the test
 ## Shipped
 
 - **v42 (2026-12-07):** SEO foundations (R1) and the note, scale and concert-chart libraries (R2a).
+- **v44 (2026-12-08):** whole-band pack on import; rhythm reading (beta); strategy and design principles written.
 - **v43 (2026-12-08):** one page per note (239), scale sheets (78), first-five-notes chart, alias redirects (R2b-d).
 
 ## Waiting on the owner

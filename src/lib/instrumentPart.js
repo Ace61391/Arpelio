@@ -2,7 +2,13 @@
 // instrument: written pitch, the right octave for that instrument's range, its
 // clef, and a sensible key signature. Pure MusicXML -> MusicXML; no rendering.
 //
-//   prepareForInstrument(xmlString, instrumentMeta, fingerings, dom?) -> { xml, report }
+//   prepareForInstrument(xmlString, instrumentMeta, fingerings, dom?) -> { xml, report, ok, error }
+//   cleanScoreText(xmlString, dom?) -> the text to use (stray bytes after </score-partwise> trimmed)
+//   scoreProblem(xmlString, dom?) -> null, or { code, message } when the file cannot be engraved
+//   Page usage: const text = cleanScoreText(raw); then scoreProblem(text) and render text.
+//
+// Every function here that takes an uploaded file is total: malformed, truncated,
+// empty or non-MusicXML input gives a failure value (documented on each), never a throw.
 //
 // instrumentMeta is the `instrument` block of src/data/<id>.json
 // (concert_pitch_offset, clef, range, ...); fingerings is its `fingerings` list.
@@ -33,7 +39,9 @@ export function transposePitch({ step, alter, octave }, dia, chrom) {
 }
 
 function fifthsAfter(fifths, dia, chrom) {
-  const [s, a] = TONICS[fifths + 7];
+  const tonic = TONICS[fifths + 7]; // undefined for a key signature outside -7..7 (a damaged file)
+  if (!tonic) return null;
+  const [s, a] = tonic;
   const t = transposePitch({ step: s, alter: a, octave: 4 }, dia, chrom);
   const i = TONICS.findIndex(([ts, ta]) => ts === t.step && ta === t.alter);
   return i < 0 ? null : i - 7;
@@ -89,6 +97,26 @@ function getDom(dom) {
   return { DOMParser: globalThis.DOMParser, XMLSerializer: globalThis.XMLSerializer };
 }
 
+/**
+ * Parse without throwing: @xmldom (Node) throws on malformed XML, a browser DOMParser
+ * returns a document holding a <parsererror> (Chrome puts it inside whatever root was
+ * read so far, Firefox makes it the root). Either way: null when unreadable.
+ */
+function parseXml(xml, dom) {
+  const { DOMParser } = getDom(dom);
+  let doc;
+  try {
+    // onError (xmldom only; the browser ignores it) keeps a bad upload from logging to the console
+    doc = new DOMParser({ onError() {} }).parseFromString(String(xml ?? ''), 'application/xml');
+  } catch {
+    return null;
+  }
+  if (!doc || !doc.documentElement || doc.getElementsByTagName('parsererror').length) return null;
+  return doc;
+}
+
+const toInt = (s, fallback = 0) => { const n = parseInt(s ?? '', 10); return Number.isFinite(n) ? n : fallback; };
+
 const kids = (el, tag) => Array.from(el.childNodes).filter(n => n.nodeType === 1 && n.nodeName === tag);
 const kid = (el, tag) => kids(el, tag)[0] || null;
 const all = (el, tag) => Array.from(el.getElementsByTagName(tag));
@@ -114,26 +142,52 @@ function writePitch(doc, pitchEl, p) {
   [step, alter, octave].filter(Boolean).forEach(e => pitchEl.appendChild(e));
 }
 
+/**
+ * The part for one instrument. -> { xml, report, ok, error }.
+ * ok: true and error: null when the part was made. Otherwise ok: false, xml is the
+ * input unchanged, report is all zeros, and error is one of
+ *   'no-instrument'  no instrument meta given
+ *   'unreadable'     not XML, or cut short / damaged (a parse error)
+ *   'not-partwise'   XML, but its root is not <score-partwise>
+ *   'failed'         anything else that went wrong while rewriting
+ * Never throws. Notes whose <pitch> has no readable step or octave are left as they
+ * are and counted in report.unreadablePitches (not in total).
+ */
 export function prepareForInstrument(xml, meta, fingerings, dom) {
-  const { DOMParser, XMLSerializer } = getDom(dom);
-  const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  const report = { semitones: 0, octaves: 0, clef: meta?.clef || null, onChart: 0, total: 0, offChart: [], keyFifths: null, undidFileTransposition: false };
-  if (!meta || doc.getElementsByTagName('parsererror').length) return { xml, report };
+  const freshReport = () => ({ semitones: 0, octaves: 0, clef: meta?.clef || null, onChart: 0, total: 0, offChart: [], keyFifths: null, undidFileTransposition: false, unreadablePitches: 0 });
+  const fail = error => ({ xml, report: freshReport(), ok: false, error });
+  if (!meta) return fail('no-instrument');
+  const doc = parseXml(xml, dom);
+  if (!doc) return fail('unreadable');
+  if (doc.documentElement.nodeName !== 'score-partwise') return fail('not-partwise');
+  try {
+    return { ...rewritePart(doc, meta, fingerings, dom, freshReport()), ok: true, error: null };
+  } catch {
+    return fail('failed');
+  }
+}
+
+function rewritePart(doc, meta, fingerings, dom, report) {
+  const { XMLSerializer } = getDom(dom);
 
   // 1) undo any written-pitch transposition already in the file -> concert pitch
   let fileDia = 0, fileChrom = 0;
   for (const t of all(doc, 'transpose')) {
-    fileChrom = parseInt(text(t, 'chromatic') || '0', 10) + 12 * parseInt(text(t, 'octave-change') || '0', 10);
-    const chromOnly = parseInt(text(t, 'chromatic') || '0', 10);
+    fileChrom = toInt(text(t, 'chromatic')) + 12 * toInt(text(t, 'octave-change'));
+    const chromOnly = toInt(text(t, 'chromatic'));
     // no <diatonic>: use the conventional letter distance, with the right sign for downward intervals
-    const dia = text(t, 'diatonic') != null ? parseInt(text(t, 'diatonic'), 10) : DIATONIC_FOR_SEMIS[mod(chromOnly, 12)] + 7 * Math.floor(chromOnly / 12);
-    fileDia = dia + 7 * parseInt(text(t, 'octave-change') || '0', 10);
+    const dia = text(t, 'diatonic') != null ? toInt(text(t, 'diatonic')) : DIATONIC_FOR_SEMIS[mod(chromOnly, 12)] + 7 * Math.floor(chromOnly / 12);
+    fileDia = dia + 7 * toInt(text(t, 'octave-change'));
     t.parentNode.removeChild(t);
     report.undidFileTransposition = true;
   }
 
-  const pitches = all(doc, 'pitch').filter(p => p.parentNode && p.parentNode.nodeName === 'note');
-  const read = p => ({ step: text(p, 'step'), alter: Math.round(parseFloat(text(p, 'alter') || '0')), octave: parseInt(text(p, 'octave'), 10) });
+  const read = p => ({ step: text(p, 'step'), alter: Math.round(parseFloat(text(p, 'alter') || '0')) || 0, octave: parseInt(text(p, 'octave'), 10) });
+  // a <pitch> without a step A-G or a whole-number octave cannot be moved or fingered: left as it is
+  const readable = p => { const r = read(p); return STEPS.includes(r.step) && Number.isFinite(r.octave); };
+  const notePitches = all(doc, 'pitch').filter(p => p.parentNode && p.parentNode.nodeName === 'note');
+  const pitches = notePitches.filter(readable);
+  report.unreadablePitches = notePitches.length - pitches.length;
 
   // 2) concert -> written for this instrument
   const instChrom = -(meta.concert_pitch_offset || 0);
@@ -149,7 +203,7 @@ export function prepareForInstrument(xml, meta, fingerings, dom) {
 
   // key signature decides the enharmonic spelling of the whole transposition
   const firstKey = all(doc, 'key')[0];
-  const fifths0 = firstKey ? parseInt(text(firstKey, 'fifths') || '0', 10) : 0;
+  const fifths0 = firstKey ? toInt(text(firstKey, 'fifths')) : 0;
   const fileUndo = fileChrom !== 0 ? { dia: fileDia, chrom: fileChrom } : null;
   // file transposition uses its own stated spelling; instrument part is chosen for readability
   let concertFifths = fifths0;
@@ -161,7 +215,7 @@ export function prepareForInstrument(xml, meta, fingerings, dom) {
 
   if (chrom !== 0) {
     for (const keyEl of all(doc, 'key')) {
-      const f = parseInt(text(keyEl, 'fifths') || '0', 10);
+      const f = toInt(text(keyEl, 'fifths'));
       const concertF = fileUndo ? (fifthsAfter(f, fileUndo.dia, fileUndo.chrom) ?? f) : f;
       const nf = fifthsAfter(concertF, inst.dia, inst.chrom);
       if (nf !== null) setChild(doc, keyEl, 'fifths', nf);
@@ -178,17 +232,22 @@ export function prepareForInstrument(xml, meta, fingerings, dom) {
       for (const [stepTag, alterTag, parentTag] of [['root-step', 'root-alter', 'root'], ['bass-step', 'bass-alter', 'bass']]) {
         const parent = kid(h, parentTag);
         if (!parent || !text(parent, stepTag)) continue;
-        const np = transposePitch({ step: text(parent, stepTag), alter: parseInt(text(parent, alterTag) || '0', 10), octave: 4 }, dia, chrom);
+        if (!STEPS.includes(text(parent, stepTag))) continue;
+        const np = transposePitch({ step: text(parent, stepTag), alter: toInt(text(parent, alterTag)), octave: 4 }, dia, chrom);
         setChild(doc, parent, stepTag, np.step);
         setChild(doc, parent, alterTag, np.alter === 0 ? null : np.alter);
       }
     }
   }
-  report.keyFifths = parseInt(text(all(doc, 'key')[0], 'fifths') || '0', 10);
+  report.keyFifths = toInt(text(all(doc, 'key')[0], 'fifths'));
 
   // 3b) a part moved by whole octaves must not also show the source's 8va/8vb lines:
   //     drop <octave-shift> (start and stop), and any <direction-type> / <direction>
   //     left empty. With no octave move the directions stay exactly as they were.
+  //     A <sound> in the same direction (a tempo, a dynamics value) is kept: when no
+  //     direction-type remains it moves to the measure, at the direction's place
+  //     (MusicXML allows <sound> directly in a measure), taking the direction's
+  //     <offset> along if it has none of its own.
   report.removedOctaveShifts = 0;
   if (k !== 0) {
     for (const os of all(doc, 'octave-shift')) {
@@ -198,7 +257,14 @@ export function prepareForInstrument(xml, meta, fingerings, dom) {
       if (dt.nodeName !== 'direction-type' || Array.from(dt.childNodes).some(n => n.nodeType === 1)) continue;
       const dir = dt.parentNode;
       dir.removeChild(dt);
-      if (dir.nodeName === 'direction' && !kids(dir, 'direction-type').length) dir.parentNode.removeChild(dir);
+      if (dir.nodeName !== 'direction' || kids(dir, 'direction-type').length) continue;
+      const parent = dir.parentNode;
+      const offset = kid(dir, 'offset');
+      for (const sound of kids(dir, 'sound')) {
+        if (offset && !kid(sound, 'offset')) sound.appendChild(offset.cloneNode(true));
+        parent.insertBefore(sound, dir);
+      }
+      parent.removeChild(dir);
     }
   }
 
@@ -230,10 +296,8 @@ export function prepareForInstrument(xml, meta, fingerings, dom) {
  * A rhythm sheet re-opened on the import page is all unpitched: nothing to finger.
  */
 export function noteCounts(xml, dom) {
-  const { DOMParser } = getDom(dom);
-  let doc;
-  try { doc = new DOMParser({ onError() {} }).parseFromString(String(xml ?? ''), 'application/xml'); } catch { return null; }
-  if (!doc || doc.getElementsByTagName('parsererror').length || !doc.documentElement) return null;
+  const doc = parseXml(xml, dom);
+  if (!doc) return null;
   const out = { pitched: 0, unpitched: 0, rests: 0 };
   for (const n of all(doc, 'note')) {
     if (kid(n, 'pitch')) out.pitched++;
@@ -250,14 +314,14 @@ const BEFORE_TRANSPOSE = ['footnote', 'level', 'divisions', 'key', 'time', 'stav
  * Declare a written-pitch part as a transposing instrument (e.g. B♭ trumpet:
  * diatonic -1, chromatic -2), as MusicXML requires. Notation programs then play it
  * and show concert pitch correctly, and importing it here again does not transpose
- * it twice. Non-transposing instruments are returned unchanged.
+ * it twice. Non-transposing instruments, and XML that does not parse, are returned unchanged.
  */
 export function withTransposeDeclaration(xml, meta, dom) {
   const chrom = meta?.concert_pitch_offset || 0; // written -> sounding, in semitones
   if (!chrom) return xml;
-  const { DOMParser, XMLSerializer } = getDom(dom);
-  const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  if (doc.getElementsByTagName('parsererror').length) return xml;
+  const { XMLSerializer } = getDom(dom);
+  const doc = parseXml(xml, dom); // unreadable: returned unchanged, never a throw
+  if (!doc) return xml;
   const dia = DIATONIC_FOR_SEMIS[mod(chrom, 12)] + 7 * Math.floor(chrom / 12);
   for (const part of all(doc, 'part')) {
     const measure = kid(part, 'measure');
@@ -278,4 +342,80 @@ export function withTransposeDeclaration(xml, meta, dom) {
     attrs.insertBefore(t, after ? after.nextSibling : attrs.firstChild);
   }
   return new XMLSerializer().serializeToString(doc);
+}
+
+const CLOSE_TAG = '</score-partwise>';
+
+/**
+ * The text to engrave from an uploaded file. A complete score can carry stray bytes
+ * after </score-partwise> (NUL padding, a 0x1A DOS end-of-file byte, one stray
+ * character) that make the whole file unreadable XML in a browser. When anything other
+ * than whitespace, comments or processing instructions follows the last </score-partwise>
+ * and the text up to it parses, that trimmed text is returned; otherwise the input is
+ * returned unchanged (a non-string gives ''). Never throws.
+ * The page should clean first and use the cleaned text everywhere:
+ *   const text = cleanScoreText(raw); const p = scoreProblem(text); ... render(text)
+ */
+export function cleanScoreText(xml, dom) {
+  const src = typeof xml === 'string' ? xml : '';
+  const end = src.lastIndexOf(CLOSE_TAG);
+  if (end < 0) return src;
+  // only whitespace, comments or processing instructions after the score: already valid.
+  // Anything else is trimmed even when this parser tolerates it (@xmldom accepts trailing
+  // NULs, a browser does not, and the page renders with the browser's parser).
+  if (/^(?:\s+|<!--(?:(?!-->)[\s\S])*-->|<\?(?:(?!\?>)[\s\S])*\?>)*$/.test(src.slice(end + CLOSE_TAG.length))) return src;
+  const trimmed = src.slice(0, end + CLOSE_TAG.length);
+  return parseXml(trimmed, dom) ? trimmed : src;
+}
+
+/**
+ * Why an uploaded file cannot be engraved, or null when it can. Run it before giving
+ * the file to OSMD: OSMD's load() throws synchronously (not a rejected promise) on a
+ * file cut short mid-score or a note without <duration>, and silently draws only the
+ * first part of a file cut short early. -> null | { code, message }, codes:
+ *   'empty'          nothing in the file
+ *   'truncated'      MusicXML that stops part-way (no closing </score-partwise>)
+ *   'unreadable'     not XML, or damaged XML
+ *   'not-partwise'   XML, but not a <score-partwise> score (e.g. score-timewise, HTML)
+ *   'no-parts'       a score with no <part>
+ *   'no-measures'    parts with no <measure>
+ *   'no-duration'    a note (not a grace note) without a <duration>
+ *   'bad-pitch'      a <pitch> without a step A-G or an octave
+ * message is a sentence the page can show as it is. Never throws.
+ */
+export function scoreProblem(xml, dom) {
+  const problem = (code, message) => ({ code, message });
+  const raw = typeof xml === 'string' ? xml : '';
+  if (!raw.trim()) return problem('empty', 'This file is empty.');
+  // stray bytes after a complete score are not a problem (the page renders cleanScoreText(raw))
+  const src = cleanScoreText(raw, dom);
+  const doc = parseXml(src, dom);
+  if (!doc) {
+    // no closing tag, or stray bytes after it that trimming could not rescue
+    if (/<score-partwise[\s>]/.test(src) && !/<\/score-partwise>\s*$/.test(src)) {
+      return problem('truncated', 'This MusicXML file stops part-way through, so it may not have finished downloading or saving. Export it again from your notation program and open the new file.');
+    }
+    return problem('unreadable', 'This file is not readable MusicXML. Export the score again as uncompressed MusicXML (.musicxml or .xml).');
+  }
+  try {
+    const root = doc.documentElement;
+    if (root.nodeName !== 'score-partwise') {
+      return problem('not-partwise', root.nodeName === 'score-timewise'
+        ? 'This is a "timewise" MusicXML file, which this page cannot read. Export it again as standard (partwise) MusicXML.'
+        : 'This file is XML but not a MusicXML score. Export the score again as uncompressed MusicXML (.musicxml or .xml).');
+    }
+    const parts = kids(root, 'part');
+    if (!parts.length) return problem('no-parts', 'This MusicXML file has no parts, so there is nothing to show.');
+    if (!parts.some(p => kids(p, 'measure').length)) return problem('no-measures', 'This MusicXML file has no measures, so there is nothing to show.');
+    for (const n of all(doc, 'note')) {
+      if (!kid(n, 'grace') && !kid(n, 'duration')) return problem('no-duration', 'This file has a note with no length, so it cannot be drawn. Export it again from your notation program as MusicXML.');
+      const p = kid(n, 'pitch');
+      if (p && (!STEPS.includes(text(p, 'step')) || !Number.isFinite(parseInt(text(p, 'octave'), 10)))) {
+        return problem('bad-pitch', 'This MusicXML file has a note with an incomplete pitch, so it cannot be read correctly. Export it again from your notation program.');
+      }
+    }
+    return null;
+  } catch {
+    return problem('unreadable', 'This file is not readable MusicXML. Export the score again as uncompressed MusicXML (.musicxml or .xml).');
+  }
 }

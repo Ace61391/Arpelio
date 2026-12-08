@@ -11,9 +11,9 @@
   --bg-dark: #1a1d23;
   --text: #1a1d23;
   --text-2: #4a5060;
-  --text-3: #7a8294;
-  --accent: #4f6df5;
-  --accent-hover: #3d5be3;
+  --text-3: #6b7385;
+  --accent: #3d5be3;
+  --accent-hover: #2f4bc9;
   --accent-light: #eef1fe;
   --warm: #d4a843;
   --border: #e5e8ed;
@@ -35,6 +35,22 @@ body {
   color: var(--text);
   background: var(--bg);
 }
+
+/* Page frame: the footer always reaches the bottom of the window, even on short pages (404, contact).
+   Every page renders <Nav/> <main id="main"> <Footer/> straight into <body> (src/app/layout.js). */
+@media screen {
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  body > nav, body > main, body > footer { width: 100%; }
+  body > main { flex: 1 0 auto; }
+}
+
+/* Fingering shorthand is notation: JetBrains Mono's ligatures turn "-|" and "|-" into single glyphs
+   (design review v45 H1), so monospace text is set without ligatures. */
+.font-mono, code, kbd, samp { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+
+/* One focus ring for the whole site (DESIGN-PRINCIPLES "Focus and page frame"); components with their own
+   ring (focus-visible:ring-*) keep it. */
+:focus-visible { outline: 2px solid #3d5be3; outline-offset: 2px; }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
@@ -89,3 +105,13 @@ main [id] { scroll-margin-top: 88px; }
    (src/app/builder/page.js, BuilderFallback). */
 #builder-fallback[data-instrument] .builder-steps { display: none; }
 #builder-fallback[data-instrument] { min-height: 100vh; }
+
+/* Fallback for Plus Jakarta Sans while it loads (src/app/layout.js): Arial, one face per weight band, each
+   scaled to the web font's measured width at that weight (ratios measured in Chrome on long mixed-case text,
+   within about 1%). Ascent and descent are Plus Jakarta Sans's own (103.8% / 22.2% of the font size), divided
+   by the face's size-adjust, so line boxes match too. Re-measure if the font or its weights change. */
+@font-face { font-family: ArpelioSansFallback; src: local("Arial"), local("ArialMT"); font-weight: 100 449; size-adjust: 103.2%; ascent-override: 100.6%; descent-override: 21.5%; line-gap-override: 0%; }
+@font-face { font-family: ArpelioSansFallback; src: local("Arial"), local("ArialMT"); font-weight: 450 549; size-adjust: 104.6%; ascent-override: 99.2%; descent-override: 21.2%; line-gap-override: 0%; }
+@font-face { font-family: ArpelioSansFallback; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 550 649; size-adjust: 99.2%; ascent-override: 104.6%; descent-override: 22.4%; line-gap-override: 0%; }
+@font-face { font-family: ArpelioSansFallback; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 650 749; size-adjust: 100.4%; ascent-override: 103.4%; descent-override: 22.1%; line-gap-override: 0%; }
+@font-face { font-family: ArpelioSansFallback; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 750 1000; size-adjust: 101.6%; ascent-override: 102.2%; descent-override: 21.9%; line-gap-override: 0%; }

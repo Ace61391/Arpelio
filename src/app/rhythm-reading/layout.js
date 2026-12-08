@@ -1,14 +1,16 @@
-import { SITE_URL } from '@/data/site';
+import { SITE_URL, OG_BASE } from '@/data/site';
 import { asJsonLd, RHYTHM_READING_APP } from '@/data/structuredData';
 
-const TITLE = 'Rhythm Worksheet Generator – Printable Rhythm Reading with Answer Key';
+const TITLE = 'Rhythm Worksheet Generator with Answer Key';
 const DESCRIPTION =
-  'Print fresh rhythm reading exercises in 2/4, 3/4 or 4/4, from whole notes to eighth notes, rests and dotted rhythms, with an answer key that shows the counts. Free, no account.';
+  'Print fresh rhythm reading exercises in 2/4, 3/4 or 4/4, whole notes to eighths, with rests and dotted rhythms and an answer key that shows the counts.';
 
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
+    ...OG_BASE,
+    type: 'website',
     title: 'Rhythm Reading Builder (Beta) | Arpelio',
     description: DESCRIPTION,
     url: `${SITE_URL}/rhythm-reading`,

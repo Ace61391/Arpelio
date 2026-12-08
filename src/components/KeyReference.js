@@ -137,6 +137,14 @@ const FluteReference = () => <FluteDiagram blank labels size="md" />;
 const ValveReference = () => <div className="max-w-[300px] mx-auto"><ValveDiagram blank labels size="lg" /></div>;
 const SlideReference = () => <div className="max-w-[440px] mx-auto"><SlideDiagram blank labels size="lg" /></div>;
 
+// Accessible name of the reference drawing: what it shows, in words (the key names are inside the drawing).
+const REFERENCE_LABEL = {
+  recorder: 'Recorder key reference: the thumb hole and holes 1 to 7, labelled',
+  flute: 'Flute key reference: every key, labelled',
+  trombone: 'Trombone key reference: slide positions 1 to 7, labelled',
+};
+const referenceLabel = id => REFERENCE_LABEL[id] || 'Key reference: valves 1, 2 and 3, labelled';
+
 const REFERENCE_MAP = {
   'recorder': RecorderReference,
   'flute': FluteReference,
@@ -154,9 +162,9 @@ export default function KeyReference({ instrumentId }) {
   if (!Component) return null;
 
   return (
-    <div className="border border-[#e5e8ed] rounded-card p-5 mb-8 bg-white">
-      <h3 className="text-sm font-bold text-[#4a5060] mb-3 text-center">Key Reference</h3>
-      <div className="max-w-lg mx-auto">
+    <div className="border border-line rounded-card p-5 mb-8 bg-white">
+      <h2 className="text-sm font-bold text-body mb-3 text-center">Key Reference</h2>
+      <div className="max-w-lg mx-auto" role="img" aria-label={referenceLabel(instrumentId)}>
         <Component />
       </div>
     </div>

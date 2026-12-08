@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/data/site';
+import { SITE_URL, OG_BASE } from '@/data/site';
 import { asJsonLd, IMPORT_APP, NOTATION_PROGRAMS } from '@/data/structuredData';
 
 // What works in production today: MusicXML in, a part with a fingering under every note out.
@@ -6,12 +6,14 @@ import { asJsonLd, IMPORT_APP, NOTATION_PROGRAMS } from '@/data/structuredData';
 const TITLE = 'Add Fingerings to Sheet Music – Free Score Import';
 // The file is opened in the browser, not uploaded (privacy page), so the copy says "open", not "upload".
 const DESCRIPTION =
-  'Open an uncompressed MusicXML (.musicxml or .xml) file from MuseScore, Finale, Sibelius or Dorico and print the part with a fingering under every note. Free.';
+  'Open an uncompressed MusicXML (.musicxml or .xml) file from MuseScore, Finale, Sibelius or Dorico and print the part with a fingering under every note.';
 
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
+    ...OG_BASE,
+    type: 'website',
     title: `${TITLE} | Arpelio`,
     description: DESCRIPTION,
     url: `${SITE_URL}/import`,

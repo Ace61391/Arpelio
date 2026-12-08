@@ -1,4 +1,5 @@
 'use client';
+import { cloneElement } from 'react';
 import RecorderDiagram from './diagrams/RecorderDiagram';
 import ValveDiagram from './diagrams/ValveDiagram';
 import SlideDiagram from './diagrams/SlideDiagram';
@@ -27,21 +28,14 @@ const COMPONENTS = {
   slide: SlideDiagram,
 };
 
-export default function FingeringDiagram({ instrumentId, elements = [], textNotation = '', size = 'md', blank = false, holeStyle }) {
-  const type = DIAGRAM_MAP[instrumentId] || 'valve';
-  const Component = COMPONENTS[type];
-
-  if (!Component) {
-    return (
-      <div className="font-mono text-center px-3 py-2 rounded-lg bg-[#f8f9fb] border border-[#e5e8ed] text-sm text-[#4a5060]">
-        {textNotation || 'No diagram available'}
-      </div>
-    );
-  }
-
-  return <Component elements={elements} size={size} blank={blank} holeStyle={holeStyle} />;
-}
-
-export function getDiagramType(instrumentId) {
-  return DIAGRAM_MAP[instrumentId] || 'valve';
+// Accessible name (orchestrator decision 1, Release 4): the diagram files in ./diagrams are not edited. With a
+// `label` the drawing is wrapped in an element with role="img" and that label (in words, no ♯/♭), and the SVG
+// inside is aria-hidden. Without one the SVG itself is aria-hidden (a decorative copy of text shown nearby).
+// The diagram components have no hooks, so they are called as functions and their root <svg> gets the
+// attributes through cloneElement; the geometry is untouched. Every id maps to a component (valve by default).
+export default function FingeringDiagram({ instrumentId, elements = [], size = 'md', blank = false, holeStyle, label }) {
+  const Component = COMPONENTS[DIAGRAM_MAP[instrumentId] || 'valve'];
+  const svg = cloneElement(Component({ elements, size, blank, holeStyle }), { 'aria-hidden': 'true', focusable: 'false' });
+  if (!label) return svg;
+  return <span role="img" aria-label={label} className="flex justify-center w-full">{svg}</span>;
 }
