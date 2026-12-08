@@ -25,10 +25,10 @@ const KEYS = [[0, 0], [1, 7], [-1, 5], [2, 2], [-2, 10], [3, 9], [-3, 3], [4, 4]
 
 export const TIME_SIGNATURES = ['2/4', '3/4', '4/4'];
 export const RHYTHM_LEVELS = [
-  { level: 1, label: 'Whole, half, quarter notes' },
+  { level: 1, label: 'Whole, half, dotted half, quarter notes' },
   { level: 2, label: '+ quarter and half rests' },
   { level: 3, label: '+ eighth-note pairs' },
-  { level: 4, label: '+ dotted rhythms' },
+  { level: 4, label: '+ dotted quarter and eighth' },
 ];
 
 /**
@@ -44,9 +44,9 @@ export const RHYTHM_VALUES = [
   { id: 'quarter', group: 'note', word: 'quarter', level: 1, times: ['2/4', '3/4', '4/4'] },
   { id: 'quarter-rest', group: 'rest', word: 'quarter', level: 2, times: ['2/4', '3/4', '4/4'] },
   { id: 'half-rest', group: 'rest', word: 'half', level: 2, times: ['3/4', '4/4'] },
-  { id: 'bar-rest', group: 'rest', word: 'whole-bar', level: 2, times: ['2/4'] },
+  { id: 'bar-rest', group: 'rest', word: 'whole', level: 2, times: ['2/4'] },
   { id: 'eighth-pair', group: 'pair', word: 'eighth-note pairs', level: 3, times: ['2/4', '3/4', '4/4'] },
-  { id: 'dotted-quarter-eighth', group: 'pair', word: 'dotted quarter + eighth', level: 4, times: ['2/4', '3/4', '4/4'] },
+  { id: 'dotted-quarter-eighth', group: 'pair', word: 'dotted quarter and eighth', level: 4, times: ['2/4', '3/4', '4/4'] },
 ];
 
 const listWords = ws => (ws.length < 2 ? ws.join('') : `${ws.slice(0, -1).join(', ')} and ${ws[ws.length - 1]}`);
@@ -60,7 +60,7 @@ export function rhythmValuesFor(level, time) {
  * Everything a rhythm-only sheet at this level and time can contain, in words:
  * rhythmLevelDescription(1, '2/4') -> 'Half and quarter notes'
  * rhythmLevelDescription(4, '4/4') -> 'Whole, dotted half, half and quarter notes; quarter and half rests;
- *   eighth-note pairs; dotted quarter + eighth'
+ *   eighth-note pairs; dotted quarter and eighth'
  */
 export function rhythmLevelDescription(level, time) {
   const vs = RHYTHM_VALUES.filter(v => v.level <= level && v.times.includes(time));
@@ -75,7 +75,7 @@ export function rhythmLevelDescription(level, time) {
 
 // Labels for rhythm-only use (Product Designer's Release 3 proposal), each naming what
 // its level adds; rhythmAdds is what the label names (bar-rest counts as a half rest).
-// The existing `label` strings are left as they are: the live pitched page shows them.
+// `label` (shown on the pitched page) is the same text (Music Specialist ruling, Release 3).
 const RHYTHM_ONLY_LABELS = {
   1: ['Whole, half, dotted half, quarter notes', ['whole', 'half', 'dotted-half', 'quarter']],
   2: ['+ quarter and half rests', ['quarter-rest', 'half-rest']],

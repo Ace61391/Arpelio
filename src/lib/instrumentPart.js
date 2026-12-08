@@ -186,6 +186,22 @@ export function prepareForInstrument(xml, meta, fingerings, dom) {
   }
   report.keyFifths = parseInt(text(all(doc, 'key')[0], 'fifths') || '0', 10);
 
+  // 3b) a part moved by whole octaves must not also show the source's 8va/8vb lines:
+  //     drop <octave-shift> (start and stop), and any <direction-type> / <direction>
+  //     left empty. With no octave move the directions stay exactly as they were.
+  report.removedOctaveShifts = 0;
+  if (k !== 0) {
+    for (const os of all(doc, 'octave-shift')) {
+      const dt = os.parentNode;
+      dt.removeChild(os);
+      report.removedOctaveShifts++;
+      if (dt.nodeName !== 'direction-type' || Array.from(dt.childNodes).some(n => n.nodeType === 1)) continue;
+      const dir = dt.parentNode;
+      dir.removeChild(dt);
+      if (dir.nodeName === 'direction' && !kids(dir, 'direction-type').length) dir.parentNode.removeChild(dir);
+    }
+  }
+
   // 4) the instrument's clef everywhere (single-line parts)
   const clef = meta.clef === 'bass' ? ['F', '4'] : ['G', '2'];
   for (const c of all(doc, 'clef')) {
@@ -195,7 +211,9 @@ export function prepareForInstrument(xml, meta, fingerings, dom) {
     if (oc) c.removeChild(oc);
   }
 
-  // 5) report what is (not) playable
+  // 5) report what is (not) playable. Only <pitch> notes count: <unpitched> notes (a
+  //    rhythm sheet) are never matched to a fingering and are reported separately.
+  report.unpitched = all(doc, 'unpitched').filter(u => u.parentNode && u.parentNode.nodeName === 'note').length;
   for (const p of pitches) {
     const r = read(p);
     const m = midiOf(r.step, r.alter, r.octave);
@@ -204,6 +222,25 @@ export function prepareForInstrument(xml, meta, fingerings, dom) {
     else report.offChart.push(noteName(m));
   }
   return { xml: new XMLSerializer().serializeToString(doc), report };
+}
+
+/**
+ * Notes in a MusicXML string by kind: { pitched, unpitched, rests } (grace and cue
+ * notes included, chord notes counted one by one). null when it does not parse.
+ * A rhythm sheet re-opened on the import page is all unpitched: nothing to finger.
+ */
+export function noteCounts(xml, dom) {
+  const { DOMParser } = getDom(dom);
+  let doc;
+  try { doc = new DOMParser({ onError() {} }).parseFromString(String(xml ?? ''), 'application/xml'); } catch { return null; }
+  if (!doc || doc.getElementsByTagName('parsererror').length || !doc.documentElement) return null;
+  const out = { pitched: 0, unpitched: 0, rests: 0 };
+  for (const n of all(doc, 'note')) {
+    if (kid(n, 'pitch')) out.pitched++;
+    else if (kid(n, 'unpitched')) out.unpitched++;
+    else if (kid(n, 'rest')) out.rests++;
+  }
+  return out;
 }
 
 // Children of <attributes> that come before <transpose> in the MusicXML schema.

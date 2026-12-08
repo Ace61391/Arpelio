@@ -1,24 +1,22 @@
 # Backlog
 
-Ordered. The orchestrator picks from the top. Sources: SEO audit, strategy report and QA baseline of 2026-12-07 (summarised in `DECISIONS.md`).
+Ordered. The orchestrator picks from the top, and only work that passes the test in `STRATEGY.md` (it must serve finding, reading or using a fingering). Sources: SEO audit, strategy report and QA baseline of 2026-12-07 (summarised in `DECISIONS.md`).
 
 ## Now
 
 | # | Bet | Source | Owner | Measure |
 |---|---|---|---|---|
-| R1 | **SEO foundations.** One site-URL constant on the host that really serves pages (www); builder shell server-rendered; tool links crawlable in nav and footer; `/import` in sitemap; search-worded instrument titles and a title template; JSON-LD on tool pages; sibling-chart links and Home breadcrumb; `<main>` landmarks; icons and manifest; fonts through `next/font`. | SEO A1-A5, A7-A10 | web-engineer | Live: every canonical returns 200; `/builder` HTML has an h1; `href="/sight-reading"` and `href="/import"` appear in every page's HTML |
-| R2a | **Libraries for new pages:** note slugs and facts, concert major scales per instrument, every-instrument concert chart. | SEO B1, B3; Strategy 1, 3 | notation-engineer | Tests pass for every instrument; Music Specialist signs off the scale spellings and octaves |
-| R2b | **One page per note** for recorder, flute and trumpet first, then all visible instruments. | SEO B1 | web-engineer | ~239 static pages in the sitemap, each with unique title and server-rendered fingering |
-| R2c | **Scale pages with fingerings** per instrument and concert key, printable. | Strategy 1; SEO B3 | web-engineer | One static page per fitting scale; prints on one US Letter page |
-| R2d | **Every-instrument first-five-notes chart**, printable. | Strategy 3 | web-engineer | Page live and printable; states which instruments it covers |
+| R3 | **Whole-band pack on `/import` and `/rhythm-reading`** (spec: `specs/release-3-band-pack-rhythm-reading.md`). Libraries done; pages being built. | Strategy 2, 5 | web-engineer | Pack: six parts, ZIP, per-part print. Rhythm: own static URL, student copy, practice copy and answer key each print cleanly |
+| R4 | **Readable reference pages** (pillar 1): fingering in words on note pages, titles with "flat"/"sharp" under 60 characters, other octaves linked, accessible diagram names, scale-sheet summaries, false chart prose hidden. Libraries done; spec with the designer. | SEO audit of v43 | web-engineer | 239/239 note pages carry the sentence; every title ≤ 60; every diagram has an accessible name |
+| R5 | **Say what the site is** (all pillars): home, nav and titles restated around "find the fingering"; a `/fingerings` hub (instrument, then note, in two clicks); one image per note page. | STRATEGY.md; SEO H2 | designer, web-engineer | Home states the purpose in the h1 and first sentence; every note reachable in two clicks from the hub; 317 distinct og:image |
+| R6 | **Depth** (pillar 1): alternate-fingering pages and trill pages where data is verified; one page per concert pitch showing every instrument. | STRATEGY.md | music-specialist first | Only verified data printed; pages counted |
+| R3b | Move the trombone same-position grouping (exact position text) from the note page into `noteFacts`; skip `redirects.json` by name in `validate-fingerings.mjs`; `/scales` hub uses the shared transposing check. | Reviewer, v43 | notation-engineer, web-engineer | Reviewer notes closed |
 
 ## Next
 
 | # | Bet | Source | Size |
 |---|---|---|---|
 | N1 | Instrument page as a server component with per-instrument data loading (stops shipping hidden clarinet and saxophone data to every visitor) | SEO A6 | M |
-| N2 | Import "whole-band pack": one score, a fingered part for every visible instrument | Strategy 2 | M |
-| N3 | Rhythm-only sight reading | Strategy 5; roadmap | S-M |
 | N4 | Student practice quiz on a phone from a teacher link | Strategy 4 | M |
 | N5 | Sight-reading and import landing pages per instrument, with a server-rendered sample | SEO B4, B5 | M |
 | N6 | Per-instrument Open Graph images | SEO A10 | S-M |
@@ -27,12 +25,17 @@ Ordered. The orchestrator picks from the top. Sources: SEO audit, strategy repor
 | N9 | Guides section ("How to read a fingering chart", "Concert pitch vs written pitch") | SEO B6 | M |
 | N10 | Belt and level path for beginners; embeddable charts | Strategy 7, 8 | M, S |
 
+## Shipped
+
+- **v42 (2026-12-07):** SEO foundations (R1) and the note, scale and concert-chart libraries (R2a).
+- **v43 (2026-12-08):** one page per note (239), scale sheets (78), first-five-notes chart, alias redirects (R2b-d).
+
 ## Waiting on the owner
 
 These are decisions only the owner can make. Work continues around them.
 
-1. **Primary domain.** `arpelio.com` answers with a 307 (temporary) redirect to `www.arpelio.com`. Tonight the code is being pointed at `www` so canonicals stop pointing at a redirect. In Vercel > Domains, either keep `www` primary and change the apex redirect to 308 (permanent), or make the apex primary. If the apex becomes primary, change one line: `SITE_URL` in `src/data/site.js`. Recommendation: keep `www`, switch the redirect to 308.
-2. **Search Console.** Submit `https://www.arpelio.com/sitemap.xml` after tonight's release, and check whether the site is indexed at all (a search for the brand returns piano-arpeggio pages).
+1. ~~**Primary domain.**~~ Done by the owner, 2026-12-08: the apex now answers 308 to `www` (checked with curl: `https://arpelio.com/` and a deep path both return 308 to the same path on www, served through Cloudflare with a Vercel id). Canonicals, sitemap and redirect now agree.
+2. ~~**Search Console.**~~ Sitemap submitted by the owner, 2026-12-08. Still open for the owner: run "Validate fix" on "Alternate page with proper canonical tag" (Search Console data predates the v42 canonical change of 2026-12-07), and watch the Pages report for indexing. `/instruments/saxophone` will stay "not found": it is a hidden instrument and returns 404 by design.
 3. **AI crawlers.** Cloudflare's managed robots block disallows GPTBot, ClaudeBot, Google-Extended and others, while `public/llms.txt` invites AI assistants to use the site. Pick one. Recommendation: allow them; a teacher asking an assistant for a fingering chart is a visitor.
 4. **Clarinet and saxophone.** Every rival covers them and they are probably the highest-volume woodwind searches after recorder and flute. They stay hidden until you say otherwise; the Music Specialist can produce a verification report on what stands in the way.
 5. **PDF and photo import in production.** The live import page reads MusicXML only; the PDF/photo path waits on hosting the Python service (`OMR_URL`), which means a paid host.

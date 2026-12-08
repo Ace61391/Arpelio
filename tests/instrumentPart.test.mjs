@@ -140,3 +140,74 @@ test('downloaded transposing parts declare their transposition and round-trip', 
   const fl = prepareForInstrument(concert, f.instrument, f.fingerings, dom).xml;
   assert.equal(withTransposeDeclaration(fl, f.instrument, dom), fl);
 });
+
+// ---------------------------------------------------------------- 8va lines and unpitched notes (Release 3 fix round)
+
+import { createHash } from 'node:crypto';
+import { noteCounts } from '../src/lib/instrumentPart.js';
+
+const truth = name => readFileSync(new URL(`../omr/qa/fixtures/truth/${name}`, import.meta.url), 'utf8');
+const sha = s => createHash('sha256').update(s).digest('hex');
+const VISIBLE7 = ['recorder', 'flute', 'bb-trumpet', 'french-horn', 'trombone', 'euphonium', 'bb-tuba'];
+const prep = (xml, id) => { const d = data(id); return prepareForInstrument(xml, d.instrument, d.fingerings, dom); };
+const lowered = drop => truth('20_ottava.musicxml').replace(/<octave>(\d)<\/octave>/g, (m, o) => `<octave>${Number(o) - drop}</octave>`);
+
+test('octave-shift lines are dropped from a part moved by whole octaves; pitches unchanged', () => {
+  const src = truth('20_ottava.musicxml');
+  assert.equal((src.match(/<octave-shift/g) || []).length, 2);
+  // the same file without its 8va directions: the notes must come out the same
+  const noShift = src.replace(/<direction placement="above">\s*<direction-type>\s*<octave-shift[^>]*\/>\s*<\/direction-type>\s*<\/direction>/g, '');
+  assert.equal((noShift.match(/<octave-shift/g) || []).length, 0);
+  for (const id of VISIBLE7) {
+    const { xml, report } = prep(src, id);
+    assert.notEqual(report.octaves, 0, id);
+    assert.equal(report.removedOctaveShifts, 2, id);
+    assert.doesNotMatch(xml, /octave-shift/, id);
+    assert.doesNotMatch(xml, /<direction-type\s*\/>|<direction-type>\s*<\/direction-type>|<direction[^>]*\/>|<direction[^>]*>\s*<\/direction>/, id);
+    const ref = prep(noShift, id);
+    assert.deepEqual(pitchesOf(xml), pitchesOf(ref.xml), id);
+    assert.deepEqual({ ...report, removedOctaveShifts: 0 }, ref.report, id);
+  }
+  assert.equal(prep(src, 'bb-trumpet').report.octaves, -2);
+  assert.equal(prep(src, 'bb-tuba').report.octaves, -4);
+});
+
+test('octave-shift lines stay exactly as they were when the part is not moved by octaves', () => {
+  let zero = 0;
+  for (const drop of [1, 2, 3]) {
+    const xml = lowered(drop);
+    for (const id of VISIBLE7) {
+      const { xml: out, report } = prep(xml, id);
+      if (report.octaves !== 0) continue;
+      zero++;
+      assert.equal(report.removedOctaveShifts, 0);
+      assert.deepEqual(out.match(/<octave-shift[^>]*\/>/g), ['<octave-shift number="1" size="8" type="down"/>', '<octave-shift number="1" size="8" type="stop"/>'], `${drop} ${id}`);
+    }
+  }
+  assert.ok(zero >= 5, `zero-shift cases: ${zero}`);
+  // byte-identical to the output before this change (hashes taken from the committed instrumentPart.js)
+  assert.equal(sha(prep(lowered(1), 'flute').xml), 'a357e8fc8adb92450e1263965f1fa2633d815c010d03ae803a2d157985c871d0');
+  assert.equal(sha(prep(lowered(2), 'bb-trumpet').xml), '6f3976569fa91063411d79de2beccbf05c9d21d72c9055a045d010e288103fc5');
+});
+
+const RHYTHM_ONLY = `<?xml version="1.0"?><score-partwise><part-list><score-part id="P1"><part-name>Rhythm</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>percussion</sign></clef><staff-details><staff-lines>1</staff-lines></staff-details></attributes>`
+  + '<note><unpitched><display-step>B</display-step><display-octave>4</display-octave></unpitched><duration>1</duration><type>quarter</type></note>'.repeat(3)
+  + '<note><rest/><duration>1</duration><type>quarter</type></note></measure></part></score-partwise>';
+
+test('unpitched notes are never matched to a fingering, nor counted', () => {
+  for (const id of VISIBLE7) {
+    const { report } = prep(RHYTHM_ONLY, id);
+    assert.equal(report.total, 0, id);
+    assert.equal(report.onChart, 0, id);
+    assert.equal(report.unpitched, 3, id);
+    assert.deepEqual(report.offChart, []);
+  }
+  // mixed: only the pitched note counts
+  const mixed = RHYTHM_ONLY.replace('<note><rest/>', '<note><pitch><step>C</step><octave>5</octave></pitch><duration>1</duration><type>quarter</type></note><note><rest/>');
+  const r = prep(mixed, 'flute').report;
+  assert.equal(r.total, 1);
+  assert.equal(r.unpitched, 3);
+  assert.deepEqual(noteCounts(RHYTHM_ONLY, dom), { pitched: 0, unpitched: 3, rests: 1 });
+  assert.deepEqual(noteCounts(mixed, dom), { pitched: 1, unpitched: 3, rests: 1 });
+  assert.equal(noteCounts('<not xml', dom), null);
+});

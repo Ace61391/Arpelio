@@ -36,6 +36,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/import`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/builder`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${SITE_URL}/sight-reading`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${SITE_URL}/rhythm-reading`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/scales`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/first-five-notes`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/faq`, changeFrequency: 'monthly', priority: 0.5 },

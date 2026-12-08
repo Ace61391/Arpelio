@@ -298,3 +298,32 @@ export function scaleKeyAliasRedirects(instrumentMeta, fingerings) {
   }
   return out;
 }
+
+// ---------------------------------------------------------------- summary sentence
+
+const SUMMARY_NOUN = {
+  recorder: 'soprano recorder', flute: 'flute', 'bb-trumpet': 'trumpet', 'french-horn': 'French horn',
+  trombone: 'trombone', euphonium: 'euphonium', 'bb-tuba': 'tuba', clarinet: 'clarinet', saxophone: 'alto saxophone',
+};
+
+/**
+ * One sentence about a scale sheet, built from the computed scale (scaleFor):
+ *   concert-pitch instrument: 'The B♭ major scale for tuba has 2 flats (B♭, E♭). This sheet runs
+ *     from B♭1 to B♭2: B♭, C, D, E♭, F, G, A, B♭.'
+ *   transposing instrument: 'Concert B♭ major is written C major for trumpet: no sharps or flats.
+ *     This sheet runs from C4 to C5: C, D, E, F, G, A, B, C.'
+ *   recorder never says "concert".
+ */
+export function scaleSummary(scale, instrumentMeta) {
+  if (!scale) throw new TypeError('scaleSummary needs a scale from scaleFor');
+  const id = instrumentMeta?.id ?? scale.instrument?.id;
+  const noun = SUMMARY_NOUN[id] || String(instrumentMeta?.name || id || 'this instrument').toLowerCase();
+  const asc = scale.ascending;
+  const notes = asc.map(n => n.spoken.symbol).join(', ');
+  const runs = `This sheet runs from ${asc[0].spoken.symbolWithOctave} to ${asc[asc.length - 1].spoken.symbolWithOctave}: ${notes}.`;
+  const sig = scale.writtenKey.signatureWords;
+  if (scale.transposes && id !== 'recorder') {
+    return `Concert ${scale.concertKey.name} is written ${scale.writtenKey.name} for ${noun}: ${sig}. ${runs}`;
+  }
+  return `The ${scale.writtenKey.name} scale for ${noun} has ${sig}. ${runs}`;
+}

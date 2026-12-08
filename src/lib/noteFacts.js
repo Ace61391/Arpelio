@@ -182,7 +182,12 @@ export function noteFacts(instrumentMeta, fingering, fingerings = []) {
     facts.slide = {
       position: pos.length === 1 ? pos[0] : null,
       text: fingering.primary.text_notation,
-      samePositionNotes: others(fingering.primary.elements),
+      // Grouped by the exact position text: the data draws a raised position (♯2nd,
+      // ♯3rd) with the same element as the plain one, but they are different positions.
+      samePositionNotes: fingerings
+        .filter(f => f !== fingering && sameElements(f.primary.elements, fingering.primary.elements)
+          && f.primary.text_notation === fingering.primary.text_notation)
+        .map(ref),
     };
   }
   return facts;

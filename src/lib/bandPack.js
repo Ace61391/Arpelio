@@ -6,6 +6,7 @@
 //   const pack = prepareBandPack(xml, instruments, dom?, { title, includeNonBand, partId })
 //   bandPackSummary(pack)  -> totals for the results table
 //   bandPackZip(pack)      -> Uint8Array, a ZIP (STORE, no compression) of every part + README.txt
+//   packZipFileName(title) -> 'Title - band parts.zip' (same cleaning as the part file names)
 //
 // instruments: [{ id, name, shortName, hidden, instrument, fingerings }], i.e. each
 // INSTRUMENTS entry spread with getInstrumentData(id) (the shape concertChart uses).
@@ -70,12 +71,15 @@ export function inspectScore(xml, dom, opts = {}) {
   }
   const voices = Math.max(0, ...[...voicesByStaff.values()].map(s => s.size));
   const chords = all('chord').length;
+  // notes with a <pitch>; an all-<unpitched> rhythm sheet has none, so there is nothing to make parts from
+  const pitched = all('note').filter(n => elementKids(n, 'pitch').length).length;
+  const unpitched = all('note').filter(n => elementKids(n, 'unpitched').length).length;
   const warnings = [];
   const where = parts.length > 1 ? 'That part has' : 'The score has';
   if (staves > 1) warnings.push(`${where} ${staves} staves (piano-style). Every staff is rewritten in the instrument's clef; the pack works best with a single melody line.`);
   if (voices > 1) warnings.push(`${where} more than one voice on a staff. Every voice is transposed, but each instrument can play only one line.`);
   if (chords) warnings.push(`${where} ${chords} chord note${chords > 1 ? 's' : ''}. Chords are kept as written; wind instruments play one note at a time.`);
-  return { valid: true, parts, sourcePart, staves, voices, chords, warnings };
+  return { valid: true, parts, sourcePart, staves, voices, chords, pitched, unpitched, warnings };
 }
 
 /** Only one <part> (and its <score-part>) kept. */
@@ -135,6 +139,24 @@ export function asciiFileName(name) {
 export const PACK_FILENAME_MAX = 120;
 const EXT = '.musicxml';
 const trimName = s => s.replace(/[\s.-]+$/g, '');
+// Stripped punctuation can leave separator runs ("A - & - B" -> "A - - B"): one separator per run.
+const collapseSeparators = s => s.replace(/ -(?: -)+(?= |$)/g, ' -');
+
+/** The title part of a pack file name: ASCII-safe, separators collapsed, 'Score' when empty. */
+function packTitle(title) {
+  const strip = s => musicXmlFileName(s, '').slice(0, -EXT.length); // same cleaning as the import page
+  let t = collapseSeparators(asciiFileName(strip(title || '')));
+  if (t === 'Part') t = 'Score'; // asciiFileName's fallback; strip already gives 'Score' for no title
+  return t;
+}
+
+/** Shorten a title to at most room characters, at a word break when one is near. */
+function fitTitle(t, room) {
+  if (t.length <= room) return t;
+  const cut = t.slice(0, room);
+  const space = cut.lastIndexOf(' ');
+  return trimName(space > room * 0.6 ? cut.slice(0, space) : cut) || 'Score';
+}
 
 /**
  * "Title - Instrument.musicxml" for a pack part: ASCII-safe, at most
@@ -146,20 +168,25 @@ const trimName = s => s.replace(/[\s.-]+$/g, '');
  */
 export function packFileName(title, instrumentName, used = new Set()) {
   const strip = s => musicXmlFileName(s, '').slice(0, -EXT.length); // same cleaning as the import page
-  const inst = asciiFileName(strip(instrumentName || '')).slice(0, 40).replace(/[\s.-]+$/g, '') || 'Part';
-  let t = asciiFileName(strip(title || ''));
-  if (t === 'Part') t = 'Score'; // asciiFileName's fallback; strip already gives 'Score' for no title
+  const inst = collapseSeparators(asciiFileName(strip(instrumentName || ''))).slice(0, 40).replace(/[\s.-]+$/g, '') || 'Part';
   const room = PACK_FILENAME_MAX - EXT.length - ' - '.length - inst.length - ' 99'.length;
-  if (t.length > room) {
-    const cut = t.slice(0, room);
-    const space = cut.lastIndexOf(' ');
-    t = trimName(space > room * 0.6 ? cut.slice(0, space) : cut) || 'Score';
-  }
+  const t = fitTitle(packTitle(title), room);
   const base = `${t} - ${inst}`;
   let name = base;
   for (let k = 2; used.has(name.toLowerCase()); k++) name = `${base} ${k}`;
   used.add(name.toLowerCase());
   return name + EXT;
+}
+
+const ZIP_SUFFIX = ' - band parts.zip';
+
+/**
+ * The ZIP's own file name: "Title - band parts.zip", cleaned exactly as packFileName
+ * cleans the title (so the ZIP and its parts agree), ASCII, at most PACK_FILENAME_MAX
+ * characters (title shortened at a word break), "Score - band parts.zip" for no title.
+ */
+export function packZipFileName(title) {
+  return fitTitle(packTitle(title), PACK_FILENAME_MAX - ZIP_SUFFIX.length) + ZIP_SUFFIX;
 }
 
 const lower = s => String(s || '').toLowerCase();
@@ -190,7 +217,7 @@ function messageFor(p, shortName) {
 /**
  * One part per band instrument. Never throws for one instrument: a failure is
  * reported on that part (ok: false). Returns
- * { title, sourcePart, warnings[], parts: [{ id, name, shortName, xml, downloadXml, filename,
+ * { title, sourcePart, warnings[], empty, parts: [{ id, name, shortName, xml, downloadXml, filename,
  *   octaveShift, matched, total, unmatchedCount, unmatched[], complete, ok, message, error }] }
  *   xml          the part as the import page engraves it (written pitch, clef, key, title, part name)
  *   downloadXml  the file to save: declared as a transposing part, with the XML declaration
@@ -240,7 +267,9 @@ export function prepareBandPack(xml, instruments, dom, opts = {}) {
     part.message = messageFor(part, shortName);
     return part;
   });
-  return { title, sourcePart, warnings, parts };
+  // empty: the chosen part has no pitched notes at all (e.g. an all-<unpitched> rhythm
+  // sheet), so the page can hide the ZIP button. false for a file that is not MusicXML.
+  return { title, sourcePart, warnings, parts, empty: info.valid && info.pitched === 0 };
 }
 
 /** Totals for a results table. */
@@ -320,6 +349,20 @@ export function zipStore(files) {
   return out;
 }
 
+/**
+ * A part's line in README.txt. The files carry no fingering diagrams, so it says
+ * whether the notes are on the instrument's chart, not that they "have a fingering".
+ */
+function readmeLine(p) {
+  const inst = instrumentInSentence(p.shortName || p.name);
+  const out = [];
+  if (p.octaveShift) out.push(`Moved ${p.octaveShift > 0 ? 'up' : 'down'} ${plural(Math.abs(p.octaveShift), 'octave')} to fit the ${inst}.`);
+  if (!p.total) out.push('No notes found to fit.');
+  else if (p.unmatchedCount) out.push(`${p.matched} of ${p.total} notes are on the ${inst} fingering chart; not on the chart: ${p.unmatched.join(', ')}.`);
+  else out.push(`All ${p.total} notes are on the ${inst} fingering chart.`);
+  return out.join(' ');
+}
+
 /** README.txt text listing the parts. */
 export function bandPackReadme(pack) {
   const lines = [
@@ -327,6 +370,7 @@ export function bandPackReadme(pack) {
     '',
     'Each file is one instrument\'s part in MusicXML, at written pitch, in its clef.',
     'Open them in MuseScore, Finale, Sibelius, Dorico or any notation program.',
+    'These files do not contain fingering diagrams. Print each part from arpelio.com/import to get them.',
     '',
   ];
   for (const w of pack.warnings || []) lines.push(`Note: ${w}`);
@@ -334,7 +378,7 @@ export function bandPackReadme(pack) {
   lines.push('Parts:');
   for (const p of pack.parts) {
     if (!p.ok) { lines.push(`- ${asciiFileName(p.name)}: not included. ${p.message}`); continue; }
-    lines.push(`- ${p.filename}: ${p.message.replace(/♭/g, 'b').replace(/♯/g, '#')}`);
+    lines.push(`- ${p.filename}: ${readmeLine(p).replace(/♭/g, 'b').replace(/♯/g, '#')}`);
   }
   return lines.join('\r\n') + '\r\n';
 }

@@ -19,6 +19,7 @@ export default function Footer() {
             { label: 'Worksheet builder', href: '/builder' },
             { label: 'Score import', href: '/import' },
             { label: 'Sight-reading builder', href: '/sight-reading' },
+            { label: 'Rhythm reading', href: '/rhythm-reading' },
             { label: 'FAQ', href: '/faq' },
             { label: 'Contact', href: '/contact' },
           ].map(item => (

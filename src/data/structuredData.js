@@ -46,6 +46,15 @@ export const SIGHT_READING_APP = {
   ...freeWebApp,
 };
 
+export const RHYTHM_READING_APP = {
+  '@type': 'WebApplication',
+  '@id': `${SITE_URL}/#rhythm-reading`,
+  url: `${SITE_URL}/rhythm-reading`,
+  name: 'Arpelio Rhythm Reading Builder',
+  description: 'Pick a rhythm level and a time signature, and print fresh rhythm reading exercises on a one-line staff, with an answer key that shows the counts.',
+  ...freeWebApp,
+};
+
 // A single node as a standalone JSON-LD document.
 export const asJsonLd = node => ({ '@context': 'https://schema.org', ...node });
 

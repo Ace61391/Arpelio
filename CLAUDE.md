@@ -4,6 +4,7 @@ A Next.js 14 (app router) + Tailwind site for band directors and general-music t
 
 ## Start here
 - `docs/team/README.md`: the agent team, the work loop, who decides what, and the standing constraints. Read it before changing anything.
+- `docs/team/STRATEGY.md`: the site's one purpose (the place to find a fingering) and the test every piece of work must pass.
 - `docs/team/DECISIONS.md`: what was decided and why. `docs/team/BACKLOG.md`: what is next and what is waiting on the owner.
 - Agent definitions: `.claude/agents/`. The main session acts as `orchestrator`.
 

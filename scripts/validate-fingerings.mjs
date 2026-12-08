@@ -49,10 +49,17 @@ const declaredCounts = Object.fromEntries(
 );
 
 let total = 0;
-for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json')).sort()) {
+// Every JSON file in src/data is an instrument chart except these, skipped by name so that an
+// instrument file saved in the wrong shape (an array, say) still fails below.
+const NOT_INSTRUMENTS = new Set(['redirects.json']); // written by scripts/generate-redirects.mjs
+
+for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json') && !NOT_INSTRUMENTS.has(f)).sort()) {
   const inst = file.replace('.json', '');
   const data = JSON.parse(fs.readFileSync(path.join(DATA, file), 'utf8'));
-  if (Array.isArray(data)) continue; // not an instrument: src/data/redirects.json (scripts/generate-redirects.mjs)
+  if (!data || typeof data !== 'object' || Array.isArray(data) || !data.instrument || !data.diagram || !Array.isArray(data.fingerings)) {
+    err(inst, '(file)', `${file} is not an instrument chart (expected an object with instrument, diagram and fingerings)`);
+    continue;
+  }
   const drawn = new Set(KEYS_BY_INSTRUMENT[inst] || []);
   const modelled = new Set(data.diagram.elements.map((e) => e.id));
   if (inst === 'recorder') ['thumb-half', 'R3-half', 'R4-half'].forEach((k) => modelled.add(k));

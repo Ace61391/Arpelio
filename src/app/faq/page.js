@@ -137,6 +137,10 @@ const FAQS = [
         q: 'How do I export MusicXML from MuseScore?',
         a: 'Open the score in MuseScore and choose File → Export. Pick MusicXML as the format and choose the uncompressed option (.musicxml or .xml), not compressed .mxl. Save the file, then open it in Arpelio score import.',
       },
+      {
+        q: 'Can I make parts for my whole band from one score?',
+        a: 'Yes, from one melody line. After you open a MusicXML score, choose Make parts for the whole band: you get a flute, trumpet, horn, trombone, euphonium and tuba part of the same tune, each in its own key, clef and octave. When you print a part, every note on that instrument’s chart has its fingering under it; any note outside the chart is marked n/a. You can download all the parts as MusicXML in one ZIP file. Arpelio does not split a full band score into separate parts, and clarinet and saxophone are not included yet.',
+      },
     ],
   },
   {
@@ -149,6 +153,14 @@ const FAQS = [
       {
         q: 'Can the whole class use the same sight-reading sheet?',
         a: 'Yes. Every sheet has a code and a shareable link that opens exactly the same exercises. You can also play an exercise back or download it as MusicXML.',
+      },
+      {
+        q: 'Can I print rhythm-only worksheets?',
+        a: 'Yes. Rhythm reading makes fresh exercises on a one-line staff, with no pitches and no fingerings, at four rhythm levels in 2/4, 3/4 or 4/4. Choose Answer key to print the same sheet with the counts under every note.',
+      },
+      {
+        q: 'How are the counts written on the answer key?',
+        a: 'Beats are 1, 2, 3, 4 and the eighth after a beat is “+” (“and”). The count is written where each note starts; beats that are held or rested are in parentheses, counted silently. For example, a half note on beat 1 is “1 (2)”.',
       },
     ],
   },

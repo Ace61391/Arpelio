@@ -57,8 +57,8 @@ test('rhythmLabel names exactly what its level adds (over all time signatures)',
   assert.deepEqual(RHYTHM_LEVELS.map(l => l.rhythmLabel), [
     'Whole, half, dotted half, quarter notes', '+ quarter and half rests', '+ eighth-note pairs', '+ dotted quarter and eighth',
   ]);
-  // the live page's labels are untouched
-  assert.deepEqual(RHYTHM_LEVELS.map(l => l.label), ['Whole, half, quarter notes', '+ quarter and half rests', '+ eighth-note pairs', '+ dotted rhythms']);
+  // Music Specialist ruling (Release 3): the pitched page's labels are the same text
+  assert.deepEqual(RHYTHM_LEVELS.map(l => l.label), RHYTHM_LEVELS.map(l => l.rhythmLabel));
   assert.ok(RHYTHM_VALUES.every(v => v.times.every(t => TIME_SIGNATURES.includes(t))));
 });
 
@@ -66,8 +66,10 @@ test('descriptions read naturally', () => {
   assert.equal(rhythmLevelDescription(1, '2/4'), 'Half and quarter notes');
   assert.equal(rhythmLevelDescription(1, '3/4'), 'Dotted half, half and quarter notes');
   assert.equal(rhythmLevelDescription(1, '4/4'), 'Whole, dotted half, half and quarter notes');
-  assert.equal(rhythmLevelDescription(2, '2/4'), 'Half and quarter notes; quarter and whole-bar rests');
-  assert.equal(rhythmLevelDescription(4, '4/4'), 'Whole, dotted half, half and quarter notes; quarter and half rests; eighth-note pairs; dotted quarter + eighth');
+  assert.equal(rhythmLevelDescription(2, '2/4'), 'Half and quarter notes; quarter and whole rests');
+  assert.equal(rhythmLevelDescription(4, '4/4'), 'Whole, dotted half, half and quarter notes; quarter and half rests; eighth-note pairs; dotted quarter and eighth');
+  // vocabulary: no "whole-bar", no "+" inside a description
+  for (const l of RHYTHM_LEVELS) for (const t of TIME_SIGNATURES) assert.ok(!/whole-bar|[+]/.test(l.rhythmDescription[t]), l.rhythmDescription[t]);
 });
 
 test('rhythmSheetTitle', () => {

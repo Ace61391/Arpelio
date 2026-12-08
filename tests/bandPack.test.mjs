@@ -330,3 +330,79 @@ test('messages keep proper names capitalised (French horn, B♭ trumpet)', () =>
   const fail = prepareBandPack('<not xml', instruments, dom).parts.find(p => p.id === 'french-horn');
   assert.equal(fail.message, 'Could not make the French horn part from this file.');
 });
+
+// ---------------------------------------------------------------- Release 3 fix round
+
+import { bandPackReadme, packZipFileName } from '../src/lib/bandPack.js';
+import { generateRhythmSheet } from '../src/lib/sightReading.js';
+
+test('README: notes are "on the chart" (the files have no diagrams), and says where to get diagrams', () => {
+  const pack = prepareBandPack(fixture('04_bb_major_bass.musicxml'), instruments, dom, { title: 'Bass Tune' });
+  const readme = bandPackReadme(pack);
+  const lines = readme.split('\r\n');
+  const open = lines.findIndex(l => l.startsWith('Open them in'));
+  assert.equal(lines[open + 1], 'These files do not contain fingering diagrams. Print each part from arpelio.com/import to get them.');
+  assert.doesNotMatch(readme, /have a fingering|has a fingering/);
+  for (const p of pack.parts) {
+    const line = lines.find(l => l.startsWith(`- ${p.filename}: `));
+    assert.ok(line, p.filename);
+    if (p.complete) assert.ok(line.endsWith(`All ${p.total} notes are on the ${instrumentInSentence(p.shortName).replace(/♭/g, 'b')} fingering chart.`), line);
+  }
+  // the on-screen message is unchanged
+  assert.ok(pack.parts.filter(p => p.complete).every(p => p.message.endsWith(`All ${p.total} notes have a fingering.`)));
+  // partial wording, from the six-octave score used above
+  const notes = [36, 48, 60, 72, 84, 96].map(m => `<note><pitch><step>C</step><octave>${m / 12 - 1}</octave></pitch><duration>1</duration><type>quarter</type></note>`).join('');
+  const wide = `<?xml version="1.0"?><score-partwise><part-list><score-part id="P1"><part-name>x</part-name></score-part></part-list><part id="P1"><measure number="1"><attributes><divisions>1</divisions><key><fifths>0</fifths></key><time><beats>6</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>${notes}</measure></part></score-partwise>`;
+  const wp = prepareBandPack(wide, instruments, dom, { title: 'Wide' });
+  const r2 = bandPackReadme(wp);
+  for (const p of wp.parts) {
+    assert.ok(p.unmatchedCount > 0);
+    const inst = instrumentInSentence(p.shortName).replace(/♭/g, 'b');
+    assert.ok(r2.includes(`${p.filename}: ${p.octaveShift ? `Moved ${p.octaveShift > 0 ? 'up' : 'down'} ` : ''}`), p.id);
+    assert.ok(r2.includes(`${p.matched} of ${p.total} notes are on the ${inst} fingering chart; not on the chart: ${p.unmatched.join(', ')}.`), `${p.id}\n${r2}`);
+  }
+});
+
+test('packZipFileName: same cleaning as the part names, ASCII, at most 120 characters', () => {
+  assert.equal(packZipFileName('Waltz'), 'Waltz - band parts.zip');
+  assert.equal(packZipFileName(''), 'Score - band parts.zip');
+  assert.equal(packZipFileName(undefined), 'Score - band parts.zip');
+  assert.equal(packZipFileName('♪♪'), 'Score - band parts.zip');
+  for (const title of ['Waltz', 'A/B: "Waltz"?', 'x * y | z < w > v', 'Étude in F♯', 'Ode / To Joy: Part #2 / & / Q * test', 'March # 3 & more', '']) {
+    const zip = packZipFileName(title);
+    const part = packFileName(title, 'Flute');
+    assert.equal(zip.replace(/ - band parts\.zip$/, ''), part.replace(/ - Flute\.musicxml$/, ''), title);
+    assert.match(zip, /^[A-Za-z0-9 ._()-]+\.zip$/);
+  }
+  const words = Array.from({ length: 40 }, (_, i) => `Word${i}`).join(' ');
+  const z = packZipFileName(words);
+  assert.ok(z.length <= PACK_FILENAME_MAX, z);
+  assert.match(z, /^Word0 .* Word\d+ - band parts\.zip$/);
+  assert.ok(packZipFileName('A'.repeat(500)).length <= PACK_FILENAME_MAX);
+});
+
+test('file names: stripped punctuation never leaves " - - " runs', () => {
+  assert.equal(packFileName('Ode / To Joy: Part #2 / & / Q * test', 'Flute'), 'Ode - To Joy - Part No 2 - Q - test - Flute.musicxml');
+  assert.equal(packFileName('x & - & y', 'B♭ Trumpet'), 'x - y - Bb Trumpet.musicxml');
+  for (const t of ['a - & - b', 'a / & / b', 'a: & : b', '& - &', 'a - - b']) {
+    for (const i of visibleBand) assert.doesNotMatch(packFileName(t, i.name), / - - |^- | -\.musicxml$/, `${t} / ${i.name}`);
+    assert.doesNotMatch(packZipFileName(t), / - - /, t);
+  }
+});
+
+test('empty: a part with no pitched notes (an Arpelio rhythm sheet re-opened) has nothing to pack', () => {
+  const rhythm = generateRhythmSheet({ time: '4/4', rhythm: 2, bars: 4, exercises: 1, seed: 'R' }).xml;
+  assert.ok(/<unpitched>/.test(rhythm) && !/<pitch>/.test(rhythm));
+  const pack = prepareBandPack(rhythm, instruments, dom);
+  assert.equal(pack.empty, true);
+  assert.equal(inspectScore(rhythm, dom).pitched, 0);
+  assert.ok(inspectScore(rhythm, dom).unpitched > 0);
+  for (const p of pack.parts) {
+    assert.equal(p.total, 0, p.id);
+    assert.equal(p.matched, 0, p.id);
+    assert.equal(p.complete, false, p.id);
+  }
+  assert.equal(bandPackSummary(pack).notes, 0);
+  assert.equal(prepareBandPack(fixture('01_c_major_quarters.musicxml'), instruments, dom).empty, false);
+  assert.equal(prepareBandPack('<not xml', instruments, dom).empty, false);
+});

@@ -86,6 +86,13 @@ Uncompressed MusicXML (.xml or .musicxml) only. Compressed .mxl files, PDFs
 and photos are not supported. Works for the instruments listed above; clarinet
 and saxophone charts are not available yet.
 
+Band parts: after opening a single-melody score, "Make parts for the whole
+band" gives a flute, trumpet, French horn, trombone, euphonium and tuba part of
+the same melody (each in its own key and a comfortable octave, with a fingering
+under every note when printed), plus an optional soprano recorder part. All
+parts download as MusicXML in one ZIP file. It copies one melody line to every
+instrument; it does not split a full score into separate parts.
+
 ## Beta
 
 - [Sight-reading builder](https://www.arpelio.com/sight-reading): pick the notes a
@@ -93,6 +100,13 @@ and saxophone charts are not available yet.
   printable sight-reading exercises that use only those notes, with fingering
   diagrams under every note, under the first appearance only, or none.
   Exercises have playback, a MusicXML download, and a shareable link/sheet code.
+- [Rhythm reading](https://www.arpelio.com/rhythm-reading): rhythm-only
+  exercises on a one-line staff (no pitches, no fingerings) at four rhythm
+  levels in 2/4, 3/4 or 4/4, from whole notes to eighth-note pairs, rests and
+  dotted quarter + eighth. Counts can be shown under the notes, and an answer
+  key prints the counts (1 + 2 +, with held or rested beats in parentheses).
+  Playback (woodblock with a beat click), MusicXML download, shareable
+  link/sheet code.
 
 ## Usage
 

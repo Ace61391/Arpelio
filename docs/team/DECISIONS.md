@@ -2,6 +2,30 @@
 
 Newest first. Each entry: what was decided, why, how success is measured, and (added later) the result. Pushes to `main` are logged here too.
 
+## 2026-12-08
+
+### D-007: One purpose: the place to find a fingering
+**Decision (owner's direction, 2026-12-08; strategy written by the orchestrator in `STRATEGY.md`).** Every bet must answer a fingering question, put fingerings where the player is looking, or make an existing fingering answer more correct, readable or findable. Work that passes none of the three is not built.
+**Consequences.** Rhythm reading ships in Release 3 because it is finished and verified, then gets no further investment and no place in the headline. Backlog items N7 (composing worksheets), N10 (belt path) and the saved rhythm ideas drop below everything that serves the three pillars. Release 5 restates the home page, navigation and titles around the purpose. Coverage (clarinet and saxophone first) is named as the largest gap and remains the owner's decision.
+**Measure.** Each release names its pillar and a countable measure; Search Console queries containing "fingering", "slide position" or "how to play" once data exists.
+
+### O-001: Owner made the apex redirect permanent and submitted the sitemap
+**Owner, 2026-12-08.** Vercel now redirects `arpelio.com` to `www.arpelio.com` with 308 (was 307), and `https://www.arpelio.com/sitemap.xml` is submitted in Search Console.
+**Checked.** curl: apex root and a deep path return one 308 to the same path on www; `http://` apex takes two hops (308 to https apex, 308 to www); www pages name themselves as canonical (home, a chart, a scale sheet, a note page).
+**Follows.** D-004 stands as built: www is the canonical host and `SITE_URL` needs no change. Nobody should edit `metadataBase` or canonicals for this.
+
+### P-002: Push v43 to main (note pages, scale sheets, first-five chart)
+**Pushed.** `af7b7fe` on top of v42: 239 note pages, 78 scale sheets with `/scales` and one index per instrument, `/first-five-notes`, 211 generated alias redirects (`src/data/redirects.json`, written in `prebuild`), a builder URL that mirrors what is shown, and the band-pack and rhythm-reading libraries (no page uses them yet).
+**Gate.** validate pass (312), 110/110 tests, lint 0 errors, build 350 static pages. QA round 1 failed on print (first-five on two pages, 11 note pages on two pages); after the fix round QA passed: 341 sitemap URLs clean, 211 redirects each one 308 to a live page, 318/318 printable pages on exactly one sheet, 1,194 staff rows aligned, `sight_check` 23/23, engraving lint clean (14 import cases, 36 sight-reading cases), import and sight-reading pixel-identical to production. Reviewer passed web and libraries (8,640 pitched sheets and 720 playback runs identical to the previous commit). Music Specialist failed twice, each time on text taken from chart data, and passed everything computed.
+**Decisions taken on the way.**
+- New pages print no tips and no alternate descriptions; recorder pages print no fingering description and no alternates. The chart data's prose is not reliable enough to repeat on pages that rank (backlog, owner item 11).
+- No register label on note pages (the data called trumpet third-space C sharp "high register").
+- D-006 corrected: the recorder pinched-thumb note goes on every scale above D5 (G, F, B flat, A), not only B flat and A.
+- `/sight-reading` First Load JS rose from 137 to 139 kB from library code for rhythm reading that ships before its page. Accepted for one release because Release 3 uses it.
+- Hidden instruments could be opened on `/sight-reading` by URL since v40; now they fall back to recorder.
+**After the push (applied after the last QA run, checked by the orchestrator: build, tests, page counts for the 78 sheets and first-five, built HTML).** Live check on www: new routes 200 with one "| Arpelio" and own canonical, three alias URLs 308 to the right page, hidden instruments and unknown notes 404, sitemap 341.
+**Not verified.** Printing outside Chrome; which Node version Vercel builds with (the redirect generator needs 20.19+ or 22.7+; the deploy succeeded, so it is new enough today).
+
 ## 2026-12-07
 
 ### P-001: Push v41 + v42 to main (SEO foundations)

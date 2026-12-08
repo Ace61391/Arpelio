@@ -312,3 +312,44 @@ export function transpositionInterval(concertPitchOffset) {
 export function prettyInstrumentName(name) {
   return String(name || '').replace(/([A-G])b(?=\s|$)/g, '$1♭');
 }
+
+// ---------------------------------------------------------------- titles in words
+
+const TITLE_ACC = { '': '', '#': 'Sharp', '##': 'Double Sharp', b: 'Flat', bb: 'Double Flat' };
+
+/**
+ * ASCII title words for a chart note's PRIMARY spelling (what people type in a search):
+ * spokenTitle(fingering, 'bb-trumpet') for C#4 -> { words: 'C Sharp', wordsWithOctave: 'C Sharp 4',
+ *   symbol: 'C♯', symbolWithOctave: 'C♯4', written: 'C#4', slug: 'c-sharp-4' }
+ * so a page can say "Trumpet C Sharp Fingering (C♯4)". Accepts a chart entry, a
+ * written MIDI number or a note name in any spelling.
+ */
+export function spokenTitle(fingering, instrument) {
+  const id = idOf(instrument);
+  const src = typeof fingering === 'object' && fingering ? fingering.note?.midi : fingering;
+  if (src == null) throw new TypeError('spokenTitle needs a chart entry with note.midi, a MIDI number or a note name');
+  const written = primaryWritten(src, id);
+  const p = parseNote(written);
+  const words = TITLE_ACC[p.accidental] ? `${p.step} ${TITLE_ACC[p.accidental]}` : p.step;
+  const s = spokenNote(written);
+  return { words, wordsWithOctave: `${words} ${p.octave}`, symbol: s.symbol, symbolWithOctave: s.symbolWithOctave, written, slug: noteSlug(written) };
+}
+
+/**
+ * The chart's other notes with the same written pitch class (primary spelling), ascending:
+ * otherOctaves(fingerings, c4, 'bb-trumpet') -> [{ slug: 'c-5', title: 'C5', titleWords: 'C 5',
+ *   fingeringText: 'Open', fingering }, ...]. The note itself is left out.
+ */
+export function otherOctaves(fingerings, fingering, instrument) {
+  const id = idOf(instrument);
+  const midi = fingering?.note?.midi;
+  if (midi == null) throw new TypeError('otherOctaves needs a chart entry with note.midi');
+  const seen = new Set([midi]);
+  return (fingerings || [])
+    .filter(f => mod(f.note.midi - midi, 12) === 0 && !seen.has(f.note.midi) && seen.add(f.note.midi))
+    .sort((a, b) => a.note.midi - b.note.midi)
+    .map(f => {
+      const t = spokenTitle(f, id);
+      return { slug: t.slug, title: t.symbolWithOctave, titleWords: t.wordsWithOctave, fingeringText: f.primary.text_notation, fingering: f };
+    });
+}

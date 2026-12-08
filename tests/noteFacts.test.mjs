@@ -191,3 +191,24 @@ test('brass: same valves / same position lists, approved instrument flags', () =
   }
   assert.ok(compared >= 25);
 });
+
+test('trombone: samePositionNotes groups by the exact position text (♯2nd is not 2nd)', () => {
+  const g4 = factsFor('trombone', 'G4'); // ♯2nd
+  assert.equal(g4.slide.text, '♯2nd');
+  assert.deepEqual(g4.slide.samePositionNotes, []);
+  const fs4 = factsFor('trombone', 'F#4'); // ♯3rd
+  assert.deepEqual(fs4.slide.samePositionNotes, []);
+  const a2 = factsFor('trombone', 'A2'); // 2nd: the other plain 2nds, never G4
+  const names = a2.slide.samePositionNotes.map(n => n.written);
+  assert.ok(!names.includes('G4'), names.join(' '));
+  assert.deepEqual(names, ['E3', 'A3', 'Db4', 'E4', 'A4']);
+  assert.ok(!factsFor('trombone', 'Ab2').slide.samePositionNotes.map(n => n.written).includes('F#4'));
+  // every trombone note: the list carries only its own position text, so the page-side
+  // filter (n.fingeringText === text) keeps every entry
+  const d = data('trombone');
+  for (const f of d.fingerings) {
+    const s = noteFacts(d.instrument, f, d.fingerings).slide;
+    assert.ok(s.samePositionNotes.every(n => n.fingeringText === s.text), f.note.written);
+    assert.deepEqual(s.samePositionNotes.filter(n => n.fingeringText === s.text), s.samePositionNotes);
+  }
+});

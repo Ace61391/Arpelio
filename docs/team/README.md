@@ -23,7 +23,7 @@ Every brief leaves the orchestrator and every report returns to it. Teammates do
 2. **Choose.** Pick one bet from `BACKLOG.md`. Write in `DECISIONS.md` how success will be measured, before any code exists.
 3. **Specify.** Product Designer and Music Specialist say what right looks like (skip for work with no design or musical content).
 4. **Build.** Engineers work in parallel, each inside its own territory. They do not commit.
-5. **Verify.** QA and Reviewer check separately. Failures go back to the engineer. After five rounds without a pass, stop and rethink the bet.
+5. **Verify.** QA and Reviewer check separately. The Product Designer looks at every page type of the built site at three widths and in print, and reports UX and visual findings (owner's instruction, 2026-12-08); Critical and High design findings are fixed before the push, the rest go to the backlog. Failures go back to the engineer. After five rounds without a pass, stop and rethink the bet.
 6. **Gate.** On the branch merged with `origin/main`: `npm run validate`, `npm test`, `npm run lint`, `npm run build` all pass, QA passes, Reviewer passes.
 7. **Ship.** The orchestrator commits (`vNN: description`), merges to `main` and pushes. Vercel deploys within about a minute.
 8. **Learn.** Check https://arpelio.com after the deploy; revert the push if it broke something. Log the result against the measure from step 2.
